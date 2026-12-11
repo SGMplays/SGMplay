@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGMplay — Voice Room, Gifting & Games</title>
+  <style>
+    :root {
+      --bg: #0c0a1d;
+      --card: #171333;
+      --card-2: #221c4a;
+      --accent: #ff4d8d;
+      --accent-2: #7c5cff;
+      --gold: #ffd15c;
+      --text: #f7f6ff;
+      --muted: #a6a1c8;
+      --ok: #2bd47d;
+      --danger: #ff5c5c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: radial-gradient(circle at top, #231a4d, var(--bg) 65%); color: var(--text); min-height: 100vh; }
+
+    .app { max-width: 920px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; color: var(--gold); }
+    .wallet { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { background: var(--card-2); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
+    .gold { color: var(--gold); }
+
+    button {
+      cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 600;
+      background: var(--accent-2); color: #fff; transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.97); }
+    button.pink { background: var(--accent); }
+    button.gold-btn { background: var(--gold); color: #1b1404; }
+    button.danger { background: var(--danger); }
+    button.ok { background: var(--ok); color: #072214; }
+
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .section-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+    .login-box { display: flex; gap: 10px; flex-wrap: wrap; }
+    input, select {
+      background: var(--card-2); color: var(--text); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.95rem; outline: none;
+    }
+
+    .seats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px;
+    }
+    .seat {
+      background: var(--card-2); border-radius: 14px; padding: 12px 8px; text-align: center;
+      border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .seat.active-talk { border-color: var(--ok); box-shadow: 0 0 12px rgba(43, 212, 125, 0.35); }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+    }
+    .seat-name { font-size: 0.85rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .seat-sub { font-size: 0.75rem; color: var(--muted); }
+
+    .voice-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    .status-note { font-size: 0.85rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+    .chat-log {
+      height: 220px; overflow-y: auto; background: var(--card-2); border-radius: 12px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;
+    }
+    .msg { background: rgba(255,255,255,0.05); padding: 8px 10px; border-radius: 10px; font-size: 0.9rem; }
+    .msg strong { color: var(--gold); }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input { flex: 1; }
+
+    .gift-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .leaderboard { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+
+    .game-box { display: flex; flex-direction: column; gap: 10px; }
+    .dice-result { font-size: 1.1rem; font-weight: 800; color: var(--gold); min-height: 28px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">🎙️ SGMplay</div>
+      <div class="wallet">
+        <span class="pill">User: <span id="uiUsername">Guest</span></span>
+        <span class="pill gold">🪙 Gold: <span id="uiGold">1000</span></span>
+        <span class="pill">✨ Charm: <span id="uiCharm">0</span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Profile & Room Entry</div>
+      <div class="login-box">
+        <input id="nameInput" type="text" placeholder="Apna naam likhein..." maxlength="18" />
+        <button class="pink" onclick="saveProfile()">Set Name & Join</button>
+        <button class="gold-btn" onclick="claimDailyGold()">+500 Free Test Gold</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>Voice Room Seats</span>
+        <span class="status-note" id="voiceStatus">Mic: OFF | Speaker: ON</span>
+      </div>
+      <div class="seats-grid" id="seatsGrid"></div>
+      <div class="voice-controls">
+        <button id="micBtn" class="ok" onclick="toggleMic()">🎙️ Turn Mic ON</button>
+        <button id="spkBtn" onclick="toggleSpeaker()">🔊 Mute Speaker</button>
+        <button class="danger" onclick="leaveSeat()">Leave Seat</button>
+        <span class="status-note" id="micHint">HTTPS link par mic permission allow karein.</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-title">Live Room Chat & Gifting</div>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-form" onsubmit="sendChat(event)">
+          <input id="chatInput" type="text" placeholder="Message likhein..." required />
+          <button type="submit">Send</button>
+        </form>
+
+        <div style="margin-top: 14px;">
+          <div class="section-title">Send Gift</div>
+          <div class="gift-row">
+            <select id="giftTarget"></select>
+            <button class="pink" onclick="sendGift('🌹 Rose', 50)">🌹 50</button>
+            <button class="pink" onclick="sendGift('🚗 Sports Car', 250)">🚗 250</button>
+            <button class="gold-btn" onclick="sendGift('👑 Crown', 500)">👑 500</button>
+          </div>
+          <div class="leaderboard" id="giftStats">Abhi tak koi gift nahi bheja gaya.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Mini Game — Lucky Dice</div>
+        <div class="game-box">
+          <p class="status-note">Stake lagayein: 4, 5, ya 6 aaye to 2x Gold jeetein!</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input id="stakeInput" type="number" min="10" max="500" value="50" style="width: 110px;" />
+            <button class="gold-btn" onclick="playDice()">🎲 Roll Dice</button>
+          </div>
+          <div class="dice-result" id="diceResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "sgmplay_state_v1";
+
+    const defaultState = {
+      me: { name: "Player1", gold: 1000, charm: 0, micOn: false },
+      seats: Array.from({ length: 6 }, (_, i) => ({ seatNo: i + 1, name: null, muted: false })),
+      messages: [
+        { sender: "System", text: "SGMplay room mein swagat hai! Seat lein, chat karein ya gift bhejein." }
+      ],
+      giftTotalSent: 0
+    };
+
+    let state = loadState();
+    let localStream = null;
+    let speakerMuted = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function saveProfile() {
+      const val = document.getElementById("nameInput").value.trim();
+      if (!val) return;
+      state.me.name = val;
+      pushSystemMsg(`${val} room mein join hue.`);
+      saveState();
+    }
+
+    function claimDailyGold() {
+      state.me.gold += 500;
+      pushSystemMsg(`${state.me.name} ko +500 Test Gold mila!`);
+      saveState();
+    }
+
+    function takeSeat(index) {
+      state.seats.forEach(s => { if (s.name === state.me.name) s.name = null; });
+      state.seats[index].name = state.me.name;
+      pushSystemMsg(`${state.me.name} Seat #${index + 1} par baith gaye.`);
+      saveState();
+    }
+
+    function leaveSeat() {
+      let left = false;
+      state.seats.forEach(s => {
+        if (s.name === state.me.name) {
+          s.name = null;
+          left = true;
+        }
+      });
+      if (left) {
+        if (state.me.micOn) toggleMic();
+        pushSystemMsg(`${state.me.name} ne seat chhod di.`);
+        saveState();
+      }
+    }
+
+    async function toggleMic() {
+      if (!state.me.micOn) {
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            document.getElementById("micHint").textContent = "Is browser mein mic API available nahi hai.";
+            return;
+          }
+          localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+          state.me.micOn = true;
+          document.getElementById("micHint").textContent = "Mic active hai (browser audio capture ON).";
+        } catch (err) {
+          document.getElementById("micHint").textContent = "Mic permission allow karein (HTTPS zaroori hai).";
+          return;
+        }
+      } else {
+        if (localStream) {
+          localStream.getTracks().forEach(t => t.stop());
+          localStream = null;
+        }
+        state.me.micOn = false;
+        document.getElementById("micHint").textContent = "Mic band kar diya gaya.";
+      }
+      saveState();
+    }
+
+    function toggleSpeaker() {
+      speakerMuted = !speakerMuted;
+      document.getElementById("spkBtn").textContent = speakerMuted ? "🔇 Unmute Speaker" : "🔊 Mute Speaker";
+      updateVoiceStatusText();
+    }
+
+    function updateVoiceStatusText() {
+      document.getElementById("voiceStatus").textContent =
+        `Mic: ${state.me.micOn ? "ON" : "OFF"} | Speaker: ${speakerMuted ? "MUTED" : "ON"}`;
+    }
+
+    function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.messages.push({ sender: state.me.name, text });
+      if (state.messages.length > 60) state.messages.shift();
+      input.value = "";
+      saveState();
+    }
+
+    function pushSystemMsg(text) {
+      state.messages.push({ sender: "System", text });
+      if (state.messages.length > 60) state.messages.shift();
+    }
+
+    function sendGift(giftName, cost) {
+      const target = document.getElementById("giftTarget").value || state.me.name;
+      if (state.me.gold < cost) {
+        pushSystemMsg(`${state.me.name} ke paas ${giftName} ke liye kaafi Gold nahi hai.`);
+        saveState();
+        return;
+      }
+      state.me.gold -= cost;
+      state.giftTotalSent += cost;
+      if (target === state.me.name) state.me.charm += cost;
+      pushSystemMsg(`${state.me.name} ne ${target} ko ${giftName} (${cost} Gold) bheja!`);
+      saveState();
+    }
+
+    function playDice() {
+      const stake = Math.max(10, Math.min(500, Number(document.getElementById("stakeInput").value) || 50));
+      if (state.me.gold < stake) {
+        document.getElementById("diceResult").textContent = "Gold kam hai! Free Test Gold lein.";
+        return;
+      }
+      state.me.gold -= stake;
+      const roll = Math.floor(Math.random() * 6) + 1;
+      if (roll >= 4) {
+        const win = stake * 2;
+        state.me.gold += win;
+        document.getElementById("diceResult").textContent = `🎲 Roll: ${roll} — Aapne ${win} Gold jeeta!`;
+        pushSystemMsg(`${state.me.name} ne Dice mein ${roll} laakar ${win} Gold jeeta!`);
+      } else {
+        document.getElementById("diceResult").textContent = `🎲 Roll: ${roll} — Is baar ${stake} Gold gaya.`;
+      }
+      saveState();
+    }
+
+    function renderAll() {
+      document.getElementById("uiUsername").textContent = state.me.name;
+      document.getElementById("uiGold").textContent = state.me.gold;
+      document.getElementById("uiCharm").textContent = state.me.charm;
+      document.getElementById("nameInput").value = state.me.name;
+
+      const micBtn = document.getElementById("micBtn");
+      micBtn.textContent = state.me.micOn ? "🎙️ Turn Mic OFF" : "🎙️ Turn Mic ON";
+      micBtn.className = state.me.micOn ? "danger" : "ok";
+      updateVoiceStatusText();
+
+      const grid = document.getElementById("seatsGrid");
+      grid.innerHTML = "";
+      const seatedNames = new Set([state.me.name]);
+
+      state.seats.forEach((seat, idx) => {
+        const isMe = seat.name === state.me.name;
+        const talking = isMe && state.me.micOn;
+        if (seat.name) seatedNames.add(seat.name);
+
+        const div = document.createElement("div");
+        div.className = `seat ${talking ? "active-talk" : ""}`;
+        const initial = seat.name ? seat.name[0].toUpperCase() : "+";
+        div.innerHTML = `
+          <div class="avatar">${initial}</div>
+          <div class="seat-name">${seat.name || `Seat ${seat.seatNo}`}</div>
+          <div class="seat-sub">${seat.name ? (talking ? "Speaking..." : "Seated") : "Empty"}</div>
+          <button onclick="takeSeat(${idx})">${isMe ? "My Seat" : "Join"}</button>
+        `;
+        grid.appendChild(div);
+      });
+
+      const select = document.getElementById("giftTarget");
+      const prevTarget = select.value;
+      select.innerHTML = "";
+      seatedNames.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+      if (prevTarget && [...seatedNames].includes(prevTarget)) select.value = prevTarget;
+
+      const log = document.getElementById("chatLog");
+      log.innerHTML = state.messages
+        .map(m => `<div class="msg"><strong>${escapeHtml(m.sender)}:</strong> ${escapeHtml(m.text)}</div>`)
+        .join("");
+      log.scrollTop = log.scrollHeight;
+
+      document.getElementById("giftStats").textContent =
+        `Total Gifts Sent: ${state.giftTotalSent} Gold`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) {
+        state = loadState();
+        renderAll();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
