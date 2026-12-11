@@ -108,7 +108,6 @@
       margin-left: 5px;
     }
 
-    /* HOME / GAMES */
     .home-hero-bar {
       display: flex;
       align-items: center;
@@ -278,7 +277,6 @@
       overflow: hidden;
     }
 
-    /* VOICE ROOM LOBBY */
     .vr-top-bar {
       display: flex;
       align-items: center;
@@ -452,7 +450,6 @@
       font-weight: 700;
     }
 
-    /* ACTIVE VOICE ROOM STAGE */
     .stage-canvas {
       border-radius: 20px;
       padding: 12px;
@@ -544,7 +541,6 @@
       padding: 0 4px;
     }
 
-    /* 3-DOT MENU SHEET */
     .menu-popover-sheet {
       margin-top: 8px;
       background: rgba(12, 16, 26, 0.96);
@@ -627,7 +623,6 @@
       background: rgba(255, 255, 255, 0.07);
     }
 
-    /* SEATS GRIDS + MUTED BADGE + OWNER PARTNER SEAT */
     .owner-center-stage {
       text-align: center;
       margin-top: 12px;
@@ -726,7 +721,6 @@
       color: #f4f7ff;
     }
 
-    /* AUCTION MODE BLOCK */
     .auction-top-row {
       display: grid;
       grid-template-columns: 1fr 1.15fr 1fr;
@@ -769,7 +763,6 @@
       margin-top: 8px;
     }
 
-    /* VIDEO MODE BLOCK */
     .yt-stage-box {
       margin-top: 10px;
       background: rgba(5, 11, 16, 0.72);
@@ -779,7 +772,6 @@
       text-align: center;
     }
 
-    /* GAMES MODE BLOCK */
     .game-picker-sheet {
       margin-top: 10px;
       background: rgba(246, 248, 255, 0.96);
@@ -996,7 +988,6 @@
       min-width: 0;
     }
 
-    /* MODALS / SHEETS */
     .seat-action-backdrop {
       position: fixed;
       inset: 0;
@@ -1100,7 +1091,6 @@
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
     }
 
-    /* ROOM INFO SHEET (1000147660.png) */
     .room-info-sheet {
       width: 100%;
       max-width: 460px;
@@ -1268,7 +1258,6 @@
       cursor: pointer;
     }
 
-    /* ROOM SETTINGS (1000147652.png) & PARTNER SEAT (1000147658.png) */
     .room-settings-page {
       background: #f8fafc;
       color: #0f172a;
@@ -1302,7 +1291,6 @@
       gap: 6px;
     }
 
-    /* MEMBERS PER-ROW LINE + 3-DOT (1000147669.png) */
     .member-dir-row {
       display: flex;
       align-items: center;
@@ -1328,7 +1316,6 @@
       cursor: pointer;
     }
 
-    /* GENERAL PANELS / TABS */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1787,7 +1774,7 @@
     </div>
   </div>
 
-  <!-- ROOM LEVEL / INFO CARD SHEET (1000147660.png) -->
+  <!-- ROOM LEVEL / INFO CARD SHEET -->
   <div id="roomInfoModal" class="seat-action-backdrop hidden" onclick="closeRoomInfoModal()">
     <div class="room-info-sheet" onclick="event.stopPropagation()">
       <div class="seat-action-handle"></div>
@@ -1806,11 +1793,11 @@
 
       <div class="info-stat-boxes">
         <div class="info-stat-card" style="background:#ecfdf5;color:#065f46;" onclick="closeRoomInfoModal(); setRoomSheetTab('members');">
-          <div style="font-size:11px;">Online</div>
+          <div style="font-size:11px;">Online in Room</div>
           <div style="font-size:16px;font-weight:900;" id="riOnlineCount">1</div>
         </div>
         <div class="info-stat-card" style="background:#fffbeb;color:#92400e;" onclick="closeRoomInfoModal(); setRoomSheetTab('members');">
-          <div style="font-size:11px;">Members</div>
+          <div style="font-size:11px;">Room Members</div>
           <div style="font-size:16px;font-weight:900;" id="riMemberCount">1</div>
         </div>
       </div>
@@ -1819,11 +1806,11 @@
       <div class="rset-row" style="cursor:default;"><span>Region</span><span class="rset-sub" id="riRegion">India</span></div>
       <div class="rset-row" style="cursor:default;"><span>Announcement</span><span class="rset-sub" id="riAnnouncement">-</span></div>
 
-      <button type="button" class="btn btn-ghost" style="color:#0f172a;background:#e2e8f0;margin-top:10px;" onclick="closeRoomInfoModal()">Joined</button>
+      <button type="button" class="btn btn-ghost" style="color:#0f172a;background:#e2e8f0;margin-top:10px;" onclick="closeRoomInfoModal()">Close</button>
     </div>
   </div>
 
-  <!-- ROOM OWNER MEMBER ACTION SHEET (Make Admin / Remove Member — 1000147669.png) -->
+  <!-- ROOM OWNER MEMBER ACTION SHEET -->
   <div id="ownerMemberActionModal" class="seat-action-backdrop hidden" onclick="closeOwnerMemberAction()">
     <div class="seat-action-sheet" onclick="event.stopPropagation()">
       <div class="seat-action-handle"></div>
@@ -1834,7 +1821,7 @@
     </div>
   </div>
 
-  <!-- ROOM GRID TOOLBOX SHEET (Order + Room Tools) -->
+  <!-- ROOM GRID TOOLBOX SHEET -->
   <div id="roomToolboxModal" class="seat-action-backdrop hidden" onclick="closeRoomToolbox()">
     <div class="dark-sheet-card" onclick="event.stopPropagation()">
       <div class="seat-action-handle" style="background:#475569;"></div>
@@ -1873,11 +1860,14 @@
     </div>
   </div>
 
-  <!-- GIFT DRAWER WITH QTY PICKER 1 / 3 / 10 / 66 / 99 -->
+  <!-- GIFT DRAWER WITH RECIPIENT SELECTOR + QTY PICKER -->
   <div id="giftDrawerModal" class="seat-action-backdrop hidden" onclick="closeGiftDrawer()">
     <div class="gift-drawer-card" onclick="event.stopPropagation()">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <div style="font-size:13px;font-weight:800;">Gift <span class="muted" id="gdTargetLabel">• Room</span></div>
+        <select id="gdRecipientSelect" style="width:auto;padding:4px 8px;font-size:11px;border-radius:10px;" onchange="onDrawerRecipientChange()">
+          <option value="">Room / Host</option>
+        </select>
         <button type="button" class="btn btn-ghost btn-sm" onclick="closeGiftDrawer()">✕</button>
       </div>
 
@@ -1903,7 +1893,6 @@
     </div>
   </div>
 
-  <!-- HIDDEN FILE INPUT FOR COVER PHOTO UPLOAD -->
   <input type="file" id="coverPhotoFileInput" accept="image/*" class="hidden" onchange="handleCoverPhotoUpload(event)" />
 
   <div class="app-shell">
@@ -2056,7 +2045,6 @@
 
       <!-- 2. VOICE ROOM LOBBY & ACTIVE ROOM VIEW -->
       <div id="mViewRoom" class="hidden">
-        <!-- LOBBY LIST MODE -->
         <div id="vrLobbyMode">
           <div class="vr-top-bar">
             <div class="vr-top-tabs">
@@ -2126,10 +2114,8 @@
           <div id="lobbyStatusMsg" class="msg"></div>
         </div>
 
-        <!-- ACTIVE ROOM STAGE MODE -->
         <div id="vrActiveStageMode" class="hidden">
           <div id="roomStageCanvas" class="stage-canvas stage-theme-normal">
-            <!-- Top Header Bar: Level Badge + Heart Follow/Join + Title/ID + Online + 3-Dot -->
             <div class="room-top-bar">
               <div style="display:flex;align-items:center;gap:5px;min-width:0;">
                 <button type="button" class="icon-circle-btn" onclick="exitToRoomLobby()" title="Back">&lt;</button>
@@ -2147,7 +2133,6 @@
               </div>
             </div>
 
-            <!-- 3-DOT MENU SHEET -->
             <div id="roomThreeDotSheet" class="menu-popover-sheet hidden">
               <div style="font-size:12px;font-weight:800;">Room mode</div>
               <div class="menu-mode-grid">
@@ -2175,7 +2160,6 @@
               </div>
             </div>
 
-            <!-- ROOM SETTINGS SCREEN (1000147652.png — Owner & Room Admin Only) -->
             <div id="roomSettingsPanel" class="room-settings-page hidden">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">
                 <button type="button" class="btn btn-ghost btn-sm" style="color:#0f172a;background:#e2e8f0;" onclick="closeRoomSettingsPage()">&lt; Back</button>
@@ -2236,7 +2220,6 @@
               </div>
             </div>
 
-            <!-- PARTNER SEAT SUB-SCREEN (1000147658.png) -->
             <div id="partnerSeatSubPage" class="room-settings-page hidden">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">
                 <button type="button" class="btn btn-ghost btn-sm" style="color:#0f172a;background:#e2e8f0;" onclick="closePartnerSeatSubPage()">&lt; Back</button>
@@ -2254,7 +2237,6 @@
               </div>
             </div>
 
-            <!-- MODE 1: NORMAL ROOM -->
             <div id="modeViewNormal">
               <div class="owner-center-stage">
                 <div>
@@ -2276,7 +2258,6 @@
               <div class="seats-4x2" id="normalMainSeatsGrid"></div>
             </div>
 
-            <!-- MODE 2: AUCTION ROOM -->
             <div id="modeViewAuction" class="hidden">
               <div class="row" style="border:none;padding:6px 0 2px;font-size:11px;">
                 <span>You can choose to switch the room mode</span>
@@ -2308,7 +2289,6 @@
               <div class="seats-6-row" id="auctionBottom6Seats"></div>
             </div>
 
-            <!-- MODE 3: VIDEO ROOM -->
             <div id="modeViewVideo" class="hidden">
               <div class="yt-stage-box">
                 <div style="font-size:14px;font-weight:800;color:#ff4d4d;">▶ YouTube</div>
@@ -2319,7 +2299,6 @@
               <div class="seats-6-row" id="videoBottom6Seats"></div>
             </div>
 
-            <!-- MODE 4: GAMES ROOM -->
             <div id="modeViewGames" class="hidden">
               <div class="seats-6-row" id="gamesMiniTopRow"></div>
 
@@ -2368,14 +2347,12 @@
               </div>
             </div>
 
-            <!-- System Regulation Notice + Mic Order Queue Button + Live Chat Feed -->
             <div class="system-notice-card">
               🔔 <strong>system:</strong> Welcome to SGMplay Voice Room. Erotic, cursing and illegal contents are strictly forbidden in the voice room. Please report whenever you find any violations and abide by Regulations Of The Voice Room.
               <button type="button" class="queue-float-btn hidden" id="micQueueFloatBtn" onclick="openMicQueueModal()">🛋️ Queue (<span id="mqBadgeCount">0</span>)</button>
               <div class="room-chat-feed" id="stageChatFeed"></div>
             </div>
 
-            <!-- Quick Emoji Bar -->
             <div id="emojiQuickStrip" class="emoji-quick-strip hidden">
               <button type="button" class="emoji-pick-btn" onclick="insertEmojiToChat('😊')">😊</button>
               <button type="button" class="emoji-pick-btn" onclick="insertEmojiToChat('😂')">😂</button>
@@ -2385,7 +2362,6 @@
               <button type="button" class="emoji-pick-btn" onclick="insertEmojiToChat('👏')">👏</button>
             </div>
 
-            <!-- Bottom Bar -->
             <div class="room-bottom-bar">
               <button type="button" class="media-icon-btn" id="speakerMuteBtn" onclick="toggleSpeakerMute()" title="Speaker">🔊</button>
               <button type="button" class="media-icon-btn muted-state" id="micMuteBtn" onclick="toggleMicMute()" title="Mic">🎙️✕</button>
@@ -2398,7 +2374,6 @@
             <div id="roomStatusMsg" class="msg"></div>
           </div>
 
-          <!-- Room Contribution & Members Sheet (Saved Permanently) -->
           <div class="panel">
             <div class="tabs">
               <button type="button" class="tab-btn active" id="rtTabContrib" onclick="setRoomSheetTab('contrib')">Contribution</button>
@@ -2416,13 +2391,17 @@
             </div>
 
             <div id="rtViewMembers" class="hidden">
-              <div id="roomMembersList" class="muted">No members yet.</div>
+              <div id="roomMembersList" class="muted">No members in this room yet.</div>
             </div>
 
             <div id="rtViewGifts" class="hidden">
               <div class="panel-title">
                 <span>Send Gift</span>
                 <button type="button" class="btn btn-gold btn-sm" onclick="sendSelectedGift()" id="comboBtn">Combo x1</button>
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label>Gift Receiver (Room Member)</label>
+                <select id="giftTabReceiverSelect" onchange="onGiftTabReceiverChange()"></select>
               </div>
               <div class="gift-grid" id="giftList"></div>
             </div>
@@ -2524,7 +2503,7 @@
         </div>
 
         <div class="panel">
-          <div class="panel-title">Registered Members Directory</div>
+          <div class="panel-title">Registered Members Directory (Same Browser)</div>
           <div id="membersDirectoryList" class="muted">No members yet.</div>
         </div>
 
@@ -2786,7 +2765,7 @@
           if (!u || !u.email || byEmail.has(u.email)) return;
           let uid = String(u.id || "");
           if (!uid || byId.has(uid)) {
-            let nextNum = 100001 + byId.size;
+            let nextNum = 100001;
             while (byId.has(String(nextNum))) nextNum++;
             uid = String(nextNum);
           }
@@ -2878,6 +2857,7 @@
         permanentPaid,
         adminIds: [],
         joinedUserIds: ownerId ? [ownerId] : [],
+        activeRoomUserIds: ownerId ? [ownerId] : [],
         recentUserIds: ownerId ? [ownerId] : [],
         followerUserIds: ownerId ? [ownerId] : [],
         contributions: ownerId
@@ -2944,6 +2924,7 @@
         permanentPaid: Boolean(r?.permanentPaid),
         adminIds: Array.isArray(r?.adminIds) ? r.adminIds : [],
         joinedUserIds: Array.isArray(r?.joinedUserIds) ? r.joinedUserIds : [],
+        activeRoomUserIds: Array.isArray(r?.activeRoomUserIds) ? r.activeRoomUserIds : [],
         recentUserIds: Array.isArray(r?.recentUserIds) ? r.recentUserIds : [],
         followerUserIds: Array.isArray(r?.followerUserIds) ? r.followerUserIds : [],
         contributions: r?.contributions && typeof r.contributions === "object" ? r.contributions : {},
@@ -2953,6 +2934,9 @@
       if (merged.ownerId && !merged.seats[0].holderId) {
         merged.seats[0].holderId = merged.ownerId;
         merged.seats[0].holderName = merged.ownerName;
+      }
+      if (merged.ownerId && !merged.activeRoomUserIds.includes(merged.ownerId)) {
+        merged.activeRoomUserIds.push(merged.ownerId);
       }
       return merged;
     }
@@ -3111,10 +3095,14 @@
       document.getElementById("authMsg").className = "msg";
     }
 
+    // Strict unique ID generator: never repeats an existing user ID
     function generateStandardId(existingUsers) {
       const used = new Set(existingUsers.map(u => String(u.id)));
-      let nextNum = 100001 + existingUsers.length;
-      while (used.has(String(nextNum))) nextNum++;
+      used.add(ADMIN_CONFIG.id);
+      let nextNum = 100001;
+      while (used.has(String(nextNum))) {
+        nextNum++;
+      }
       return String(nextNum);
     }
 
@@ -3130,7 +3118,7 @@
       }
 
       const users = getUsers();
-      if (users.some(u => u.email === email)) {
+      if (users.some(u => u.email.toLowerCase() === email)) {
         showMsg("authMsg", "Account with this Gmail already exists. Please login.", "err");
         return;
       }
@@ -3152,7 +3140,7 @@
 
       users.push(newUser);
       saveUsers(users);
-      showMsg("authMsg", `Account created! ID: ${newUser.id} with starting Gold: 0.`);
+      showMsg("authMsg", `Account created! Unique ID: ${newUser.id} with starting Gold: 0.`);
       e.target.reset();
       switchAuthTab("login");
     }
@@ -3173,7 +3161,7 @@
       }
 
       const users = syncVipExpirations(getUsers());
-      const user = users.find(u => u.email === email && u.pass === pass);
+      const user = users.find(u => u.email.toLowerCase() === email && u.pass === pass);
       if (!user) {
         showMsg("authMsg", "Invalid Gmail or password.", "err");
         return;
@@ -3286,6 +3274,7 @@
         existingOwned.title = title;
         existingOwned.tag = tag;
         existingOwned.ownerName = user.name;
+        if (!existingOwned.activeRoomUserIds.includes(user.id)) existingOwned.activeRoomUserIds.push(user.id);
         saveRooms(rooms);
         localStorage.setItem(ACTIVE_ROOM_ID_KEY, existingOwned.roomId);
         closeCreateRoomPanel();
@@ -3362,11 +3351,12 @@
       }
 
       if (!r.joinedUserIds.includes(user.id)) r.joinedUserIds.push(user.id);
+      if (!r.activeRoomUserIds.includes(user.id)) r.activeRoomUserIds.push(user.id);
       r.recentUserIds = [user.id, ...r.recentUserIds.filter(id => id !== user.id)];
       if (!r.contributions[user.id]) {
         r.contributions[user.id] = { userId: user.id, name: user.name, daily: 0, weekly: 0, total: 0 };
       }
-      r.chats.push({ text: `🔔 system: ${user.name} entered` });
+      r.chats.push({ text: `🔔 system: ${user.name} (${user.id}) entered` });
       saveRooms(getRooms(user).map(item => (item.roomId === r.roomId ? r : item)));
       localStorage.setItem(ACTIVE_ROOM_ID_KEY, r.roomId);
       vrInsideStage = true;
@@ -3388,7 +3378,6 @@
       enterRoomVerified(r, user);
     }
 
-    // Heart-arrow button: 1st click = Follow room; 2nd click (already followed) = Join room
     function onHeartFollowJoinClick() {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
@@ -3405,6 +3394,7 @@
       } else {
         if (!room.joinedUserIds.includes(user.id)) {
           room.joinedUserIds.push(user.id);
+          if (!room.activeRoomUserIds.includes(user.id)) room.activeRoomUserIds.push(user.id);
           room.chats.push({ text: `🔔 system: ${user.name} joined the room` });
           saveActiveRoom(room);
         }
@@ -3413,19 +3403,19 @@
       }
     }
 
-    // Room Level badge click -> Room Info Card with Owner ID, Admins, Stats (1000147660.png)
     function openRoomInfoModal() {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const users = getUsers();
       const room = getActiveRoom(user);
 
+      const activeIds = Array.from(new Set([...(room.activeRoomUserIds || []), ...room.seats.filter(s => s.holderId).map(s => s.holderId)]));
       document.getElementById("riCoverAvatar").textContent = (room.title || "SG").slice(0, 2).toUpperCase();
       document.getElementById("riTitle").textContent = room.title;
       document.getElementById("riOwnerId").textContent = room.ownerId;
       document.getElementById("riRoomId").textContent = room.roomId;
-      document.getElementById("riOnlineCount").textContent = String(Math.max(1, room.seats.filter(s => s.holderId).length));
-      document.getElementById("riMemberCount").textContent = String(Math.max(1, room.joinedUserIds.length || users.length));
+      document.getElementById("riOnlineCount").textContent = String(Math.max(1, activeIds.length));
+      document.getElementById("riMemberCount").textContent = String(Math.max(1, activeIds.length));
       document.getElementById("riFans").textContent = String(room.fans || 0);
       document.getElementById("riRegion").textContent = room.region || "India";
       document.getElementById("riAnnouncement").textContent = room.announcement || "-";
@@ -3452,6 +3442,20 @@
     }
 
     function exitToRoomLobby() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      const user = getUsers().find(u => u.id === session?.id);
+      if (user) {
+        const room = getActiveRoom(user);
+        room.activeRoomUserIds = (room.activeRoomUserIds || []).filter(id => id !== user.id || id === room.ownerId);
+        room.seats.forEach(s => {
+          if (s.seatNo !== 1 && s.holderId === user.id) {
+            s.holderId = null;
+            s.holderName = "";
+            s.muted = false;
+          }
+        });
+        saveActiveRoom(room);
+      }
       vrInsideStage = false;
       threeDotMenuOpen = false;
       roomSettingsOpen = false;
@@ -3467,6 +3471,7 @@
       renderMemberViews();
     }
 
+    // Strict check: ONLY Room Owner or Room Admin can handle/configure the room
     function isRoomOwnerOrAdmin(room, userId) {
       if (!room || !userId) return false;
       return room.ownerId === userId || (Array.isArray(room.adminIds) && room.adminIds.includes(userId));
@@ -3480,7 +3485,7 @@
       const room = getActiveRoom(user);
 
       if (!isRoomOwnerOrAdmin(room, user?.id)) {
-        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin hi Room Settings open kar sakta hai.", "err");
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin hi Room Settings handle kar sakta hai.", "err");
         renderMemberViews();
         return;
       }
@@ -3495,6 +3500,13 @@
     }
 
     function openPartnerSeatSubPage() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      const user = getUsers().find(u => u.id === session?.id);
+      const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin hi Partner Seat badal sakta hai.", "err");
+        return;
+      }
       roomSettingsOpen = false;
       partnerSeatSubOpen = true;
       renderMemberViews();
@@ -3527,7 +3539,10 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
-      if (!isRoomOwnerOrAdmin(room, user?.id)) return;
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin title badal sakta hai.", "err");
+        return;
+      }
 
       const nextTitle = prompt("Enter room title:", room.title || "");
       if (nextTitle && nextTitle.trim()) {
@@ -3537,8 +3552,14 @@
       }
     }
 
-    // Cover photo can be uploaded anytime by members
     function triggerCoverPhotoUpload() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      const user = getUsers().find(u => u.id === session?.id);
+      const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin cover upload kar sakta hai.", "err");
+        return;
+      }
       document.getElementById("coverPhotoFileInput").click();
     }
 
@@ -3550,8 +3571,9 @@
         const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
         const user = getUsers().find(u => u.id === session?.id);
         const room = getActiveRoom(user);
+        if (!isRoomOwnerOrAdmin(room, user?.id)) return;
         room.coverDataUrl = String(reader.result || "");
-        room.chats.push({ text: `🖼️ ${user?.name || "Member"} updated room cover photo` });
+        room.chats.push({ text: `🖼️ ${user?.name || "Admin"} updated room cover photo` });
         saveActiveRoom(room);
         showMsg("roomStatusMsg", "Room cover photo updated.");
         renderMemberViews();
@@ -3572,7 +3594,7 @@
       room.banRedPacket = document.getElementById("rsetBanRedToggle").checked;
       room.passwordEnabled = document.getElementById("rsetPassToggle").checked;
       if (room.passwordEnabled && !room.passwordCode) {
-        const code = prompt("Set 4+ digit room password for private chat:");
+        const code = prompt("Set room password:");
         if (code && code.trim()) room.passwordCode = code.trim();
         else room.passwordEnabled = false;
       }
@@ -3599,9 +3621,12 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
-      if (!isRoomOwnerOrAdmin(room, user?.id)) return;
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin announcement badal sakta hai.", "err");
+        return;
+      }
 
-      const nextText = prompt("Change room announcement anytime:", room.announcement || "");
+      const nextText = prompt("Change room announcement:", room.announcement || "");
       if (nextText !== null) {
         room.announcement = nextText.trim();
         room.chats.push({ text: `📢 Announcement: ${room.announcement}` });
@@ -3640,11 +3665,17 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        threeDotMenuOpen = false;
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin room mode badal sakta hai.", "err");
+        renderMemberViews();
+        return;
+      }
       room.mode = mode;
       roomSettingsOpen = false;
       partnerSeatSubOpen = false;
       gameTableEntered = false;
-      room.chats.push({ text: `🔔 system: Owner changed the mode` });
+      room.chats.push({ text: `🔔 system: Owner/Admin changed mode to ${mode}` });
       saveActiveRoom(room);
       threeDotMenuOpen = false;
       renderMemberViews();
@@ -3654,6 +3685,10 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin category badal sakta hai.", "err");
+        return;
+      }
       room.tag = tag;
       saveActiveRoom(room);
       renderMemberViews();
@@ -3664,7 +3699,7 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
-      room.chats.push({ text: `🔔 system: Owner switched to ${sub} mode` });
+      room.chats.push({ text: `🔔 system: Switched to ${sub} mode` });
       saveActiveRoom(room);
       renderMemberViews();
     }
@@ -3707,11 +3742,13 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
-      room.mode = "Games";
+      if (isRoomOwnerOrAdmin(room, user?.id)) {
+        room.mode = "Games";
+        saveActiveRoom(room);
+      }
       roomSettingsOpen = false;
       partnerSeatSubOpen = false;
       gameTableEntered = false;
-      saveActiveRoom(room);
       switchMemberTab("room");
       vrInsideStage = true;
       renderMemberViews();
@@ -3722,7 +3759,7 @@
       const user = getUsers().find(u => u.id === session?.id);
       if (!user) return;
       const room = getActiveRoom(user);
-      room.chats.push({ text: `🔔 system: ${user.name} sat down at ${pickedRoomGameName} table` });
+      room.chats.push({ text: `🔔 system: ${user.name} (${user.id}) sat down at ${pickedRoomGameName} table` });
       saveActiveRoom(room);
       showMsg("roomStatusMsg", `Seated at ${pickedRoomGameName} table.`);
       renderMemberViews();
@@ -3732,10 +3769,10 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
-      room.chats.push({ text: `🔔 system: Invite link sent to friends for Room #${room.roomId}` });
+      room.chats.push({ text: `🔔 system: ${user?.name || "Member"} shared invite for Room #${room.roomId}` });
       saveActiveRoom(room);
       threeDotMenuOpen = false;
-      showMsg("roomStatusMsg", "Room invite ready for friends.");
+      showMsg("roomStatusMsg", "Room invite sent.");
       renderMemberViews();
     }
 
@@ -3747,7 +3784,7 @@
 
     function funcReportRoom() {
       threeDotMenuOpen = false;
-      showMsg("roomStatusMsg", "Room report submitted for moderation review.");
+      showMsg("roomStatusMsg", "Room report submitted.");
     }
 
     function toggleSpeakerMute() {
@@ -3772,6 +3809,11 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        closeRoomToolbox();
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin Mic Order toggle kar sakta hai.", "err");
+        return;
+      }
       room.micOrder = !room.micOrder;
       room.chats.push({
         text: `🔔 system: ${room.micOrder ? "Admin enabled Mic Request (Mic Order ON)" : "Mic Order turned OFF"}`
@@ -3794,7 +3836,7 @@
 
       document.getElementById("mqTitleText").textContent = `Waiting (${queue.length} pp)`;
       document.getElementById("mqStatusHint").textContent = room.micOrder
-        ? "Mic Order ON: random direct sitting blocked; members request mic here."
+        ? "Mic Order ON: only Owner/Admin seats from queue."
         : "Mic Order OFF: members can request or sit directly.";
 
       document.getElementById("mqQueueList").innerHTML = queue.length
@@ -3896,7 +3938,7 @@
       }
 
       if (room.micOrder) {
-        showMsg("roomStatusMsg", "Mic Order active hai: random direct seat nahi le sakte. Queue mein request dalein.", "err");
+        showMsg("roomStatusMsg", "Mic Order active hai: queue mein request dalein.", "err");
         openMicQueueModal();
         return;
       }
@@ -3950,8 +3992,8 @@
       const seat = room.seats.find(s => s.seatNo === profileSeatNo);
       if (!seat) return;
 
-      if (seat.holderId !== me?.id && !isRoomOwnerOrAdmin(room, me?.id)) {
-        showMsg("roomStatusMsg", "Sirf Room Admin/Owner ya khud member mute/unmute kar sakta hai.", "err");
+      if (!isRoomOwnerOrAdmin(room, me?.id)) {
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin kisi seat ko mute/unmute kar sakta hai.", "err");
         return;
       }
 
@@ -3969,7 +4011,7 @@
       if (!seat) return;
 
       if (seat.holderId !== me?.id && !isRoomOwnerOrAdmin(room, me?.id)) {
-        showMsg("roomStatusMsg", "Sirf Room Admin/Owner seat khali kara sakta hai.", "err");
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin seat khali kara sakta hai.", "err");
         return;
       }
 
@@ -3981,7 +4023,6 @@
       renderMemberViews();
     }
 
-    // Room Owner per-member 3-dot actions (1000147669.png): Make/Remove Admin & Remove from Room
     function openOwnerMemberAction(targetUserId) {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const me = getUsers().find(u => u.id === session?.id);
@@ -4036,6 +4077,7 @@
       if (!me || room.ownerId !== me.id || !ownerTargetMemberId) return;
 
       room.joinedUserIds = room.joinedUserIds.filter(id => id !== ownerTargetMemberId);
+      room.activeRoomUserIds = room.activeRoomUserIds.filter(id => id !== ownerTargetMemberId);
       room.adminIds = room.adminIds.filter(id => id !== ownerTargetMemberId);
       room.seats.forEach(s => {
         if (s.holderId === ownerTargetMemberId) {
@@ -4050,25 +4092,80 @@
       renderMemberViews();
     }
 
+    function getRoomPeerRecipients(room, meId, allUsers) {
+      const candidateIds = Array.from(new Set([
+        room.ownerId,
+        ...(room.activeRoomUserIds || []),
+        ...room.seats.filter(s => s.holderId).map(s => s.holderId),
+        ...allUsers.map(u => u.id)
+      ])).filter(id => id && id !== meId);
+
+      return candidateIds
+        .map(id => allUsers.find(u => u.id === id))
+        .filter(Boolean);
+    }
+
+    function populateGiftRecipientControls(room, me, allUsers) {
+      const peers = getRoomPeerRecipients(room, me.id, allUsers);
+      const selDrawer = document.getElementById("gdRecipientSelect");
+      const selTab = document.getElementById("giftTabReceiverSelect");
+
+      const currentVal = giftTargetUser?.id || "";
+      const optionsHtml =
+        `<option value="">Room / Host (${room.ownerName || "Owner"})</option>` +
+        peers.map(p => `<option value="${p.id}">${p.name} (ID: ${p.id})</option>`).join("");
+
+      if (selDrawer) {
+        selDrawer.innerHTML = optionsHtml;
+        selDrawer.value = peers.some(p => p.id === currentVal) ? currentVal : "";
+      }
+      if (selTab) {
+        selTab.innerHTML = optionsHtml;
+        selTab.value = peers.some(p => p.id === currentVal) ? currentVal : "";
+      }
+    }
+
+    function onDrawerRecipientChange() {
+      const val = document.getElementById("gdRecipientSelect").value;
+      const u = getUsers().find(x => x.id === val);
+      giftTargetUser = u ? { id: u.id, name: u.name } : null;
+      document.getElementById("gdTargetLabel").textContent = giftTargetUser ? `• ${giftTargetUser.name} (${giftTargetUser.id})` : "• Room";
+      const tabSel = document.getElementById("giftTabReceiverSelect");
+      if (tabSel) tabSel.value = val;
+    }
+
+    function onGiftTabReceiverChange() {
+      const val = document.getElementById("giftTabReceiverSelect").value;
+      const u = getUsers().find(x => x.id === val);
+      giftTargetUser = u ? { id: u.id, name: u.name } : null;
+      const drSel = document.getElementById("gdRecipientSelect");
+      if (drSel) drSel.value = val;
+    }
+
     function openGiftDrawerForTarget(explicitTarget = null) {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const me = getUsers().find(u => u.id === session?.id);
+      const allUsers = getUsers();
+      const me = allUsers.find(u => u.id === session?.id);
       if (!me) return;
+      const room = getActiveRoom(me);
 
       if (explicitTarget) {
         giftTargetUser = explicitTarget;
       } else if (profileSeatNo) {
-        const room = getActiveRoom(me);
         const seat = room.seats.find(s => s.seatNo === profileSeatNo);
-        giftTargetUser = seat?.holderId ? { id: seat.holderId, name: seat.holderName } : null;
+        giftTargetUser = (seat?.holderId && seat.holderId !== me.id)
+          ? { id: seat.holderId, name: seat.holderName }
+          : null;
         closeMemberCardModal();
-      } else {
-        giftTargetUser = null;
+      } else if (!giftTargetUser) {
+        const otherInRoom = getRoomPeerRecipients(room, me.id, allUsers)[0];
+        giftTargetUser = otherInRoom ? { id: otherInRoom.id, name: otherInRoom.name } : null;
       }
 
       drawerGiftQty = 1;
       qtyMenuOpen = false;
-      document.getElementById("gdTargetLabel").textContent = giftTargetUser ? `• ${giftTargetUser.name}` : "• Room";
+      populateGiftRecipientControls(room, me, allUsers);
+      document.getElementById("gdTargetLabel").textContent = giftTargetUser ? `• ${giftTargetUser.name} (${giftTargetUser.id})` : "• Room";
       document.getElementById("gdGoldBalance").textContent = `🪙 ${me.gold} +`;
       document.getElementById("gdQtyDisplay").textContent = String(drawerGiftQty);
       document.getElementById("qtyPopoverMenu").classList.add("hidden");
@@ -4114,44 +4211,57 @@
       if (!session || session.role !== "member") return;
 
       const users = syncVipExpirations(getUsers());
-      const user = users.find(u => u.id === session.id);
-      if (!user) return;
+      const sender = users.find(u => u.id === session.id);
+      if (!sender) return;
 
       const gift = GIFTS[selectedGiftIndex] || GIFTS[0];
       const totalCost = gift.cost * drawerGiftQty;
 
-      if (user.gold < totalCost) {
+      if (sender.gold < totalCost) {
         alert(`Insufficient Gold for ${drawerGiftQty}x ${gift.name} (${totalCost} Gold).`);
         return;
       }
 
-      user.gold -= totalCost;
-      user.charm = (user.charm || 0) + Math.floor(totalCost / 5);
-      if (user.vipActive) {
-        user.growthPts = (user.growthPts || 0) + Math.floor(totalCost / 100);
+      sender.gold -= totalCost;
+      sender.charm = (sender.charm || 0) + Math.floor(totalCost / 5);
+      if (sender.vipActive) {
+        sender.growthPts = (sender.growthPts || 0) + Math.floor(totalCost / 100);
       }
 
       const safeMax = Math.min(gift.actualReturnMax * drawerGiftQty, Math.floor(totalCost * 0.54));
       let luckyGold = 0;
       if (Math.random() <= gift.chance && safeMax > 0) {
         luckyGold = Math.floor(Math.random() * (safeMax + 1));
-        user.gold += luckyGold;
+        sender.gold += luckyGold;
+      }
+
+      let receiverLabel = "Room";
+      if (giftTargetUser?.id && giftTargetUser.id !== sender.id) {
+        const rec = users.find(u => u.id === giftTargetUser.id);
+        if (rec) {
+          const gainedGold = Math.max(1, gift.receiverGold * drawerGiftQty);
+          const gainedCharm = Math.max(1, gift.receiverCharm * drawerGiftQty);
+          rec.gold = (rec.gold || 0) + gainedGold;
+          rec.charm = (rec.charm || 0) + gainedCharm;
+          rec.gifts = rec.gifts || [];
+          rec.gifts.push(`${gift.name} x${drawerGiftQty} (from ${sender.name})`);
+          receiverLabel = `${rec.name} (${rec.id})`;
+        }
       }
 
       saveUsers(users);
 
-      const room = getActiveRoom(user);
-      addPermanentContribution(room, user, totalCost);
-      const toLabel = giftTargetUser ? ` to ${giftTargetUser.name}` : "";
+      const room = getActiveRoom(sender);
+      addPermanentContribution(room, sender, totalCost);
       room.chats.push({
-        text: `${user.name} sent ${gift.name} x${drawerGiftQty}${toLabel} (${totalCost} G)${luckyGold > 0 ? ` • Lucky +${luckyGold} G` : ""}`
+        text: `🎁 ${sender.name} (${sender.id}) sent ${gift.name} x${drawerGiftQty} to ${receiverLabel} (${totalCost} G)${luckyGold > 0 ? ` • Lucky +${luckyGold} G` : ""}`
       });
       saveActiveRoom(room);
 
       closeGiftDrawer();
       triggerGiftPopup(
         gift.icon,
-        `Sent ${gift.name} x${drawerGiftQty}!`,
+        `Sent ${gift.name} x${drawerGiftQty} to ${receiverLabel}!`,
         luckyGold > 0 ? `Lucky Return: +${luckyGold} G` : `Contrib +${totalCost} G • Charm +${Math.floor(totalCost / 5)}`,
         "gift"
       );
@@ -4167,6 +4277,10 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        closeSeatActionSheet();
+        return;
+      }
       const seat = room.seats.find(s => s.seatNo === actionSeatNo);
       if (user && seat && !seat.locked) {
         room.seats.forEach(s => {
@@ -4187,6 +4301,11 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        closeSeatActionSheet();
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin seat lock/unlock kar sakta hai.", "err");
+        return;
+      }
       const seat = room.seats.find(s => s.seatNo === actionSeatNo);
       if (seat && seat.seatNo !== 1) {
         seat.locked = !seat.locked;
@@ -4204,6 +4323,11 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
+      if (!isRoomOwnerOrAdmin(room, user?.id)) {
+        closeSeatActionSheet();
+        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin seat mute/unmute kar sakta hai.", "err");
+        return;
+      }
       const seat = room.seats.find(s => s.seatNo === actionSeatNo);
       if (seat) {
         seat.muted = !seat.muted;
@@ -4220,7 +4344,7 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
-      room.chats.push({ text: `🔔 system: Admin invited member to Seat ${actionSeatNo}` });
+      room.chats.push({ text: `🔔 system: Invited member to Seat ${actionSeatNo}` });
       saveActiveRoom(room);
       closeSeatActionSheet();
       showMsg("roomStatusMsg", `Invite sent for Seat ${actionSeatNo}.`);
@@ -4273,7 +4397,7 @@
         return;
       }
 
-      room.chats.push({ text: `${user.name}: ${text}` });
+      room.chats.push({ text: `${user.name} (${user.id}): ${text}` });
       saveActiveRoom(room);
       input.value = "";
       emojiStripOpen = false;
@@ -4290,7 +4414,7 @@
       if (!text || !user) return;
 
       const room = getActiveRoom(user);
-      room.chats.push({ text: `${user.name}: ${text}` });
+      room.chats.push({ text: `${user.name} (${user.id}): ${text}` });
       saveActiveRoom(room);
       input.value = "";
       renderMemberViews();
@@ -4308,8 +4432,8 @@
     function renderGameScopeNote() {
       const scope = document.getElementById("gamePlayScope").value;
       const room = getActiveRoom();
-      const seatedCount = room.seats.filter(s => s.holderId).length;
-      const roomPlayers = Math.min(4, Math.max(1, seatedCount));
+      const roomPlayerIds = new Set([...(room.activeRoomUserIds || []), ...room.seats.filter(s => s.holderId).map(s => s.holderId)]);
+      const roomPlayers = Math.min(4, Math.max(1, roomPlayerIds.size));
       document.getElementById("bingoPlayerCount").textContent = scope === "room" ? String(roomPlayers) : "4";
       document.getElementById("gameScopeNote").textContent = scope === "room"
         ? `Room Only active (Room #${room.roomId}): auto-matching off; up to 4 room players compete.`
@@ -4396,832 +4520,4 @@
       bingoMarked.clear();
       bingoBoardNums = generateBingoBoard();
       document.getElementById("bingoCalledNum").textContent = "-";
-      showMsg("gameResultMsg", `Bingo Win: Earned 2x Gold (${payout} G)!`);
-      renderMemberViews();
-    }
-
-    function toggleCustomRelInput() {
-      const val = document.getElementById("relTagSelect").value;
-      document.getElementById("relCustomWrap").classList.toggle("hidden", val !== "Custom");
-    }
-
-    function bindPermanentRelation() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      if (!session || session.role !== "member") return;
-
-      const q = document.getElementById("relPartnerInput").value.trim().toLowerCase();
-      const selectedTag = document.getElementById("relTagSelect").value;
-      const customTag = document.getElementById("relCustomInput").value.trim();
-      const tag = selectedTag === "Custom" ? (customTag || "Custom") : selectedTag;
-
-      const users = getUsers();
-      const me = users.find(u => u.id === session.id);
-      const partner = users.find(u => u.id.toLowerCase() === q || u.name.toLowerCase().includes(q));
-      if (!me || !partner || partner.id === me.id) {
-        showMsg("relMsg", "Enter a valid registered partner ID or name.", "err");
-        return;
-      }
-
-      const rels = getRelations();
-      const existingIdx = rels.findIndex(r =>
-        (r.aId === me.id && r.bId === partner.id) || (r.aId === partner.id && r.bId === me.id)
-      );
-      if (existingIdx !== -1) rels[existingIdx].tag = tag;
-      else rels.push({ id: "REL-" + Date.now(), aId: me.id, aName: me.name, bId: partner.id, bName: partner.name, tag, permanent: true });
-
-      saveRelations(rels);
-      document.getElementById("relPartnerInput").value = "";
-      document.getElementById("relCustomInput").value = "";
-      showMsg("relMsg", `Permanent ${tag} bond set with ${partner.name} (${partner.id}).`);
-      renderMemberViews();
-    }
-
-    function breakPermanentRelation(relId) {
-      saveRelations(getRelations().filter(r => r.id !== relId));
-      renderMemberViews();
-    }
-
-    function selectPack(idx) {
-      selectedPackIndex = idx;
-      renderMemberViews();
-    }
-
-    function submitUtrRequest() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      if (!session || session.role !== "member") return;
-
-      const utr = document.getElementById("utrInput").value.trim();
-      if (!utr) {
-        showMsg("walletMsg", "Please enter UTR / Transaction ID first.", "err");
-        return;
-      }
-
-      const reqs = getRequests();
-      if (reqs.some(r => r.utr.toLowerCase() === utr.toLowerCase())) {
-        showMsg("walletMsg", "This UTR has already been submitted.", "err");
-        return;
-      }
-
-      const cfg = getConfig();
-      const pack = cfg.packs[selectedPackIndex] || cfg.packs[0];
-      const user = getUsers().find(u => u.id === session.id);
-      if (!user) return;
-
-      reqs.unshift({
-        reqId: "REQ-" + Date.now().toString().slice(-6),
-        userId: user.id,
-        userName: user.name,
-        price: pack.price,
-        gold: pack.gold,
-        utr,
-        status: "Pending Admin Approval"
-      });
-      saveRequests(reqs);
-      document.getElementById("utrInput").value = "";
-      showMsg("walletMsg", "UTR submitted! Status: Pending Admin Approval.");
-      renderMemberViews();
-    }
-
-    function claimGiftDrop() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const drop = getDrop();
-      if (!session || !drop || !drop.active) return;
-
-      const users = getUsers();
-      const user = users.find(u => u.id === session.id);
-      if (!user) return;
-
-      user.claimedDrops = user.claimedDrops || [];
-      if (user.claimedDrops.includes(drop.id)) return;
-
-      user.claimedDrops.push(drop.id);
-      user.gold = (user.gold || 0) + (drop.gold || 0);
-      if (drop.giftName) {
-        user.gifts = user.gifts || [];
-        user.gifts.push(drop.giftName);
-      }
-      saveUsers(users);
-      renderMemberViews();
-    }
-
-    function testSpendGold() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      if (!session || session.role !== "member") return;
-
-      const amt = parseInt(document.getElementById("spendGoldInput").value, 10);
-      const users = syncVipExpirations(getUsers());
-      const user = users.find(u => u.id === session.id);
-      if (!user || !amt || amt <= 0 || user.gold < amt) {
-        showMsg("vipMsg", "Enter valid Gold amount within balance.", "err");
-        return;
-      }
-
-      user.gold -= amt;
-      user.charm = (user.charm || 0) + Math.floor(amt / 5);
-      if (user.vipActive) user.growthPts = (user.growthPts || 0) + Math.floor(amt / 100);
-      saveUsers(users);
-      document.getElementById("spendGoldInput").value = "";
-      showMsg("vipMsg", `Spent ${amt} Gold. Charm & Active VIP Growth updated.`);
-      renderMemberViews();
-    }
-
-    function switchAdminTab(tab) {
-      document.getElementById("aTabGold").classList.toggle("active", tab === "gold");
-      document.getElementById("aTabRates").classList.toggle("active", tab === "rates");
-      document.getElementById("aTabVip").classList.toggle("active", tab === "vip");
-      document.getElementById("aTabDrop").classList.toggle("active", tab === "drop");
-      document.getElementById("aViewGold").classList.toggle("hidden", tab !== "gold");
-      document.getElementById("aViewRates").classList.toggle("hidden", tab !== "rates");
-      document.getElementById("aViewVip").classList.toggle("hidden", tab !== "vip");
-      document.getElementById("aViewDrop").classList.toggle("hidden", tab !== "drop");
-      renderAdminViews();
-    }
-
-    function decideRequest(reqId, approve) {
-      const reqs = getRequests();
-      const target = reqs.find(r => r.reqId === reqId);
-      if (!target || target.status !== "Pending Admin Approval") return;
-      if (approve) {
-        const users = getUsers();
-        const u = users.find(x => x.id === target.userId);
-        if (u) {
-          u.gold = (u.gold || 0) + target.gold;
-          saveUsers(users);
-        }
-        target.status = "Approved & Gold Released";
-      } else {
-        target.status = "Rejected";
-      }
-      saveRequests(reqs);
-      renderAdminViews();
-    }
-
-    function adminAdjustGold(isAdd) {
-      const q = document.getElementById("gTargetId").value.trim();
-      const amt = parseInt(document.getElementById("gAmount").value, 10);
-      const users = getUsers();
-      const idx = users.findIndex(u => u.id.toLowerCase() === q.toLowerCase() || u.name.toLowerCase().includes(q.toLowerCase()));
-      if (idx === -1 || !amt || amt <= 0) {
-        showMsg("adminGoldMsg", "Enter valid member ID/name and Gold amount.", "err");
-        return;
-      }
-      if (isAdd) {
-        users[idx].gold = (users[idx].gold || 0) + amt;
-        showMsg("adminGoldMsg", `Released +${amt} Gold to ${users[idx].name} (${users[idx].id}).`);
-      } else {
-        users[idx].gold = Math.max(0, (users[idx].gold || 0) - amt);
-        showMsg("adminGoldMsg", `Deducted ${amt} Gold from ${users[idx].name} (${users[idx].id}).`);
-      }
-      saveUsers(users);
-      document.getElementById("gAmount").value = "";
-      renderAdminViews();
-    }
-
-    function savePricingConfig() {
-      const cfg = getConfig();
-      cfg.upiId = document.getElementById("cfgUpiId").value.trim();
-      cfg.qrRef = document.getElementById("cfgQrRef").value.trim() || "Editable in Admin";
-      cfg.packs = [
-        { label: "Pack 1", price: Math.max(1, parseInt(document.getElementById("p1Price").value, 10) || 100), gold: Math.max(1, parseInt(document.getElementById("p1Gold").value, 10) || 100) },
-        { label: "Pack 2", price: Math.max(1, parseInt(document.getElementById("p2Price").value, 10) || 500), gold: Math.max(1, parseInt(document.getElementById("p2Gold").value, 10) || 550) }
-      ];
-      saveConfig(cfg);
-      showMsg("adminRatesMsg", "UPI ID, QR reference, and Gold pack rates saved.");
-    }
-
-    function adminSetVip(enable) {
-      const q = document.getElementById("vTargetId").value.trim();
-      const tier = document.getElementById("vTierSelect").value;
-      const days = Math.max(0, parseInt(document.getElementById("vDaysInput").value, 10) || 0);
-      const users = getUsers();
-      const idx = users.findIndex(u => u.id.toLowerCase() === q.toLowerCase() || u.name.toLowerCase().includes(q.toLowerCase()));
-      if (idx === -1) {
-        showMsg("adminVipMsg", "Member not found.", "err");
-        return;
-      }
-      if (!enable || days === 0) {
-        users[idx].vipActive = false;
-        users[idx].vipTier = null;
-        users[idx].vipExpiresAt = null;
-        saveUsers(users);
-        showMsg("adminVipMsg", `VIP disabled for ${users[idx].name} (${users[idx].id}).`);
-        return;
-      }
-      users[idx].vipActive = true;
-      users[idx].vipTier = tier;
-      users[idx].vipExpiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
-      saveUsers(users);
-      showMsg("adminVipMsg", `${tier} activated for ${users[idx].name} (${users[idx].id}) for ${days} day(s).`);
-    }
-
-    function adminAssignUniqueId() {
-      const q = document.getElementById("vTargetId").value.trim();
-      const uid = document.getElementById("vUniqueIdInput").value.trim();
-      const users = getUsers();
-      const idx = users.findIndex(u => u.id.toLowerCase() === q.toLowerCase() || u.name.toLowerCase().includes(q.toLowerCase()));
-      if (idx === -1 || !uid) {
-        showMsg("adminVipMsg", "Enter member ID/name and Unique ID.", "err");
-        return;
-      }
-      users[idx].uniqueId = uid;
-      saveUsers(users);
-      showMsg("adminVipMsg", `Assigned Unique ID ${uid} to ${users[idx].name} (${users[idx].id}).`);
-    }
-
-    function downloadBackupJson() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        users: getUsers(),
-        requests: getRequests(),
-        config: getConfig(),
-        drop: getDrop(),
-        rooms: getRooms(),
-        relations: getRelations()
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `sgmplay-backup-${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showMsg("adminDropMsg", "Backup JSON downloaded safely.");
-    }
-
-    function handleRestoreFile(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (Array.isArray(data.users)) saveUsers(data.users);
-          if (Array.isArray(data.requests)) saveRequests(data.requests);
-          if (data.config) saveConfig(data.config);
-          if (data.drop) saveDrop(data.drop);
-          if (Array.isArray(data.rooms)) saveRooms(data.rooms);
-          if (Array.isArray(data.relations)) saveRelations(data.relations);
-          renderAdminViews();
-          showMsg("adminDropMsg", `Restored ${data.users?.length || 0} member account(s) successfully.`);
-        } catch (_) {
-          showMsg("adminDropMsg", "Invalid backup JSON file.", "err");
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = "";
-    }
-
-    function publishGiftDrop() {
-      const title = document.getElementById("dropTitleInput").value.trim() || "SGMplay Gift Drop";
-      const gold = Math.max(0, parseInt(document.getElementById("dropGoldInput").value, 10) || 0);
-      const giftName = document.getElementById("dropGiftInput").value.trim();
-      saveDrop({ id: "DROP-" + Date.now(), title, gold, giftName, active: true });
-      showMsg("adminDropMsg", `Gift drop "${title}" published for all users.`);
-    }
-
-    function renderVoiceRoomLobby(rooms, user) {
-      const ownedPerm = findOwnedPermanentRoom(rooms, user.id);
-      if (ownedPerm) {
-        document.getElementById("createBannerTitle").textContent = `My Permanent Room: ${ownedPerm.title}`;
-        document.getElementById("createBannerSub").textContent = "Already paid once (2999 Gold) • Tap to open free";
-        document.getElementById("createBannerBadge").textContent = "Owned ✓";
-      } else {
-        document.getElementById("createBannerTitle").textContent = "Create Voice Room";
-        document.getElementById("createBannerSub").textContent = "One-time 2999 Gold • Room stays permanent on your ID";
-        document.getElementById("createBannerBadge").textContent = "2999 G +";
-      }
-
-      document.getElementById("vrTopRelated").classList.toggle("active", vrTopTab === "Related");
-      document.getElementById("vrTopAll").classList.toggle("active", vrTopTab === "All");
-      document.getElementById("vrTopPopular").classList.toggle("active", vrTopTab === "Popular");
-
-      document.getElementById("vrSubFilterRow").classList.toggle("hidden", vrTopTab !== "Related");
-      document.querySelectorAll(".sub-filter-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.sub === vrSubFilter);
-      });
-
-      document.querySelectorAll(".cat-chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === vrCategory);
-      });
-
-      const q = (document.getElementById("vrSearchInput")?.value || "").trim().toLowerCase();
-      let filtered = [...rooms];
-
-      if (vrTopTab === "Related") {
-        if (vrSubFilter === "Following") filtered = filtered.filter(r => r.followerUserIds.includes(user.id));
-        else if (vrSubFilter === "I joined") filtered = filtered.filter(r => r.joinedUserIds.includes(user.id));
-        else if (vrSubFilter === "Recents") filtered = filtered.filter(r => r.recentUserIds.includes(user.id));
-      } else if (vrTopTab === "Popular") {
-        filtered.sort((a, b) => (b.fans || 0) - (a.fans || 0));
-      }
-
-      if (vrCategory !== "All") {
-        filtered = filtered.filter(r => r.tag.toLowerCase() === vrCategory.toLowerCase());
-      }
-
-      if (q) {
-        filtered = filtered.filter(r =>
-          r.title.toLowerCase().includes(q) ||
-          r.roomId.toLowerCase().includes(q) ||
-          r.tag.toLowerCase().includes(q)
-        );
-      }
-
-      const listEl = document.getElementById("voiceRoomsList");
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="panel muted">No rooms found. Tap + to create your permanent room.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(r => {
-        const isFollowed = r.followerUserIds.includes(user.id);
-        const isJoined = r.joinedUserIds.includes(user.id);
-        const seated = r.seats.filter(s => s.holderId).length;
-        const totalContrib = Object.values(r.contributions || {}).reduce((acc, c) => acc + (c.total || 0), 0);
-        const lockIcon = r.passwordEnabled ? "🔒 " : "";
-        const thumbHtml = r.coverDataUrl
-          ? `<img src="${r.coverDataUrl}" alt="Cover" style="width:100%;height:100%;object-fit:cover;" />`
-          : r.title.slice(0, 2).toUpperCase();
-
-        return `
-          <div class="room-list-card">
-            <div class="room-card-left" onclick="joinRoomById('${r.roomId}')" style="cursor:pointer;">
-              <div class="room-thumb">${thumbHtml}</div>
-              <div style="min-width:0;">
-                <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                  ${lockIcon}${r.title}${r.permanentPaid ? ' <span class="room-tag-pill">Permanent</span>' : ""}
-                </div>
-                <div style="margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="room-tag-pill">Lv.${r.level || 1}</span>
-                  <span class="muted">👥 ${seated} • ${r.mode} • Contrib ${totalContrib}G</span>
-                </div>
-              </div>
-            </div>
-            <div class="btn-row" style="margin-top:0;gap:5px;flex-shrink:0;">
-              <button type="button" class="btn-sm ${isFollowed ? "btn-ok" : "btn-ghost"}" onclick="toggleFollowRoomById('${r.roomId}')">${isFollowed ? "Following" : "Follow"}</button>
-              <button type="button" class="btn-sm btn-primary" onclick="joinRoomById('${r.roomId}')">${isJoined ? "Joined" : "Join"}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderMiniSeatCell(s, labelText = "+") {
-      const txt = s.locked ? "🔒" : (s.holderName ? s.holderName.slice(0, 2).toUpperCase() : labelText);
-      const sub = s.locked ? "Closed" : (s.holderName || labelText);
-      const muteBadge = s.muted ? `<div class="seat-mute-badge">🎙️✕</div>` : "";
-      return `
-        <div class="seat-cell">
-          <div class="seat-wrap-rel mini-w" onclick="onSeatTap(${s.seatNo})">
-            <div class="seat-circle">${txt}</div>
-            ${muteBadge}
-          </div>
-          <div class="seat-name-txt">${sub}</div>
-        </div>
-      `;
-    }
-
-    function renderMemberViews() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      if (!session || session.role !== "member") return;
-
-      const users = syncVipExpirations(getUsers());
-      const user = users.find(u => u.id === session.id);
-      if (!user) return;
-
-      const cfg = getConfig();
-      const drop = getDrop();
-      const rooms = getRooms(user);
-      const room = getActiveRoom(user);
-      saveActiveRoom(room);
-      const rels = getRelations();
-
-      const banner = document.getElementById("giftDropBanner");
-      const alreadyClaimed = (user.claimedDrops || []).includes(drop?.id);
-      if (drop && drop.active && !alreadyClaimed) {
-        banner.classList.remove("hidden");
-        document.getElementById("dropTitle").textContent = drop.title;
-        document.getElementById("dropSub").textContent = `+${drop.gold} Gold${drop.giftName ? " • " + drop.giftName : ""}`;
-      } else {
-        banner.classList.add("hidden");
-      }
-
-      // Home / Games
-      document.getElementById("hAvatar").textContent = (user.name || "SG").slice(0, 2).toUpperCase();
-      document.getElementById("hUserName").textContent = `${user.name} (${user.id})`;
-      document.getElementById("hGold").textContent = String(user.gold);
-
-      document.getElementById("recentlyPlayedBar").innerHTML =
-        `<span>Recently played :</span>` +
-        recentGames.map(gName => {
-          const gObj = SELECTED_GAMES.find(x => x.id === gName) || SELECTED_GAMES[0];
-          return `<button type="button" class="recent-tag" onclick="selectGame('${gObj.id}')"><span>${gObj.icon}</span><span>${gObj.name}</span></button>`;
-        }).join("");
-
-      document.getElementById("selectedGamesList").innerHTML = SELECTED_GAMES.map(g => {
-        const isSel = g.id === selectedGame;
-        return `
-          <div class="ribbon-game-card ${g.cardClass} ${isSel ? "selected" : ""}" onclick="selectGame('${g.id}')">
-            <div>
-              <div style="font-size:16px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,0.45);">${g.name}</div>
-              <div style="font-size:11px;color:rgba(255,255,255,0.92);margin-top:2px;">${g.subtitle}</div>
-            </div>
-            <div class="ribbon-art-icon">
-              <img src="${g.img}" alt="${g.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove(); this.parentElement.textContent='${g.icon}';" />
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("gActiveTitle").textContent = selectedGame;
-      document.getElementById("gBalance").textContent = `${user.gold} G`;
-      renderGameScopeNote();
-      document.getElementById("bingoBoard").innerHTML = bingoBoardNums.map(n => {
-        const isMarked = bingoMarked.has(n);
-        const isCalled = bingoCalled.includes(n);
-        return `<div class="bingo-cell ${isMarked ? "marked" : ""}" onclick="toggleBingoCell(${n})">${n}${isCalled && !isMarked ? "•" : ""}</div>`;
-      }).join("");
-
-      // Voice Room Lobby vs Stage
-      document.getElementById("vrLobbyMode").classList.toggle("hidden", vrInsideStage);
-      document.getElementById("vrActiveStageMode").classList.toggle("hidden", !vrInsideStage);
-
-      if (!vrInsideStage) {
-        renderVoiceRoomLobby(rooms, user);
-      } else {
-        const canvas = document.getElementById("roomStageCanvas");
-        canvas.className = `stage-canvas stage-theme-${room.mode.toLowerCase()}`;
-        if (room.coverDataUrl) {
-          canvas.style.backgroundImage = `linear-gradient(180deg, rgba(10, 18, 28, 0.72), rgba(10, 18, 28, 0.88)), url("${room.coverDataUrl}")`;
-        } else {
-          canvas.style.backgroundImage = "";
-        }
-
-        const seatedCount = Math.max(1, room.seats.filter(s => s.holderId).length);
-        const isFollowed = room.followerUserIds.includes(user.id);
-        const isJoined = room.joinedUserIds.includes(user.id);
-
-        document.getElementById("rLevelBadge").textContent = `Lv.${room.level || 1}`;
-        const hjBtn = document.getElementById("rHeartFollowJoinBtn");
-        hjBtn.classList.toggle("followed", isFollowed);
-        hjBtn.textContent = !isFollowed ? "♡›" : (isJoined ? "♥✓" : "♥+›");
-
-        document.getElementById("rTitleLine").textContent = room.title;
-        document.getElementById("rIdLine").textContent = room.roomId;
-        document.getElementById("rOnlineCountBadge").textContent = String(seatedCount);
-
-        document.getElementById("roomThreeDotSheet").classList.toggle("hidden", !threeDotMenuOpen);
-        document.querySelectorAll(".menu-mode-btn").forEach(b => {
-          b.classList.toggle("active", b.dataset.rmode === room.mode);
-        });
-        document.querySelectorAll(".menu-subtag-btn").forEach(b => {
-          b.classList.toggle("active", b.dataset.rtag === room.tag);
-        });
-
-        // Room Settings Screen (1000147652.png) & Partner Seat Sub-Screen (1000147658.png)
-        document.getElementById("roomSettingsPanel").classList.toggle("hidden", !roomSettingsOpen);
-        document.getElementById("partnerSeatSubPage").classList.toggle("hidden", !partnerSeatSubOpen);
-
-        document.getElementById("rsetTitleSub").textContent = (room.title || "Edit") + " >";
-        document.getElementById("rsetAnnounceSub").textContent = (room.announcement || "Edit") + " >";
-        document.getElementById("rsetModeSub").textContent = room.mode + " >";
-        document.getElementById("rsetBgSub").textContent = (room.backgroundName || "SGMplay") + " >";
-        document.getElementById("rsetPartnerSub").textContent = room.ownerPartnerSeatEnabled ? "Owner Seat ON >" : "Enable Normal Seat >";
-        document.getElementById("rsetHqToggle").checked = Boolean(room.highQuality);
-        document.getElementById("rsetBanChatToggle").checked = Boolean(room.banTextChat);
-        document.getElementById("rsetBanPhotoToggle").checked = Boolean(room.banPhotoChat);
-        document.getElementById("rsetBanRedToggle").checked = Boolean(room.banRedPacket);
-        document.getElementById("rsetPassToggle").checked = Boolean(room.passwordEnabled);
-
-        document.getElementById("psOwnerToggle").checked = Boolean(room.ownerPartnerSeatEnabled);
-        document.getElementById("psNormalToggle").checked = room.normalPartnerSeatEnabled !== false;
-
-        // Switch Mode Views
-        const hideStageModes = roomSettingsOpen || partnerSeatSubOpen;
-        document.getElementById("modeViewNormal").classList.toggle("hidden", hideStageModes || room.mode !== "Normal");
-        document.getElementById("modeViewAuction").classList.toggle("hidden", hideStageModes || room.mode !== "Auction");
-        document.getElementById("modeViewVideo").classList.toggle("hidden", hideStageModes || room.mode !== "Video");
-        document.getElementById("modeViewGames").classList.toggle("hidden", hideStageModes || room.mode !== "Games");
-
-        // Normal Mode + Muted Seat Badge + Optional Owner Partner Seat
-        const ownerSeat = room.seats[0];
-        document.getElementById("normalOwnerAvatar").textContent = ownerSeat.holderName
-          ? ownerSeat.holderName.slice(0, 2).toUpperCase()
-          : "👑";
-        document.getElementById("normalOwnerMuteBadge").classList.toggle("hidden", !ownerSeat.muted);
-        document.getElementById("normalOwnerName").textContent = ownerSeat.holderName || room.ownerName;
-
-        const partnerBox = document.getElementById("ownerPartnerSeatBox");
-        partnerBox.classList.toggle("hidden", !room.ownerPartnerSeatEnabled);
-        if (room.ownerPartnerSeatEnabled) {
-          const pSeat = room.seats[15];
-          document.getElementById("ownerPartnerAvatar").textContent = pSeat.holderName
-            ? pSeat.holderName.slice(0, 2).toUpperCase()
-            : "💞";
-          document.getElementById("ownerPartnerMuteBadge").classList.toggle("hidden", !pSeat.muted);
-          document.getElementById("ownerPartnerName").textContent = pSeat.holderName || "Partner Seat";
-        }
-
-        document.getElementById("normalMainSeatsGrid").innerHTML = room.seats
-          .slice(1, 9)
-          .map(s => {
-            const sym = s.locked ? "🔒" : (s.holderName ? s.holderName.slice(0, 2).toUpperCase() : "+");
-            const lbl = s.locked ? "Closed" : (s.holderName || "");
-            const muteBadge = s.muted ? `<div class="seat-mute-badge">🎙️✕</div>` : "";
-            return `
-              <div class="seat-cell">
-                <div class="seat-wrap-rel" onclick="onSeatTap(${s.seatNo})">
-                  <div class="seat-circle">${sym}</div>
-                  ${muteBadge}
-                </div>
-                <div class="seat-name-txt">${lbl}</div>
-              </div>
-            `;
-          })
-          .join("");
-
-        // Auction Mode
-        document.getElementById("aucTabBidding").classList.toggle("active", auctionSubMode === "Bidding");
-        document.getElementById("aucTabRel").classList.toggle("active", auctionSubMode !== "Bidding");
-        document.getElementById("aucRelLabel").textContent = auctionSubMode === "Bidding" ? "No relationship set" : "Advancement ready";
-        document.getElementById("aucPriceLabel").textContent = auctionSubMode === "Bidding" ? "No price set" : "VIP Bonus";
-
-        document.getElementById("auctionVipSeats").innerHTML = room.seats
-          .slice(2, 5)
-          .map(s => `<div><div class="seat-wrap-rel mini-w" onclick="onSeatTap(${s.seatNo})"><div class="seat-circle">${s.holderName ? s.holderName.slice(0, 2).toUpperCase() : "+"}</div></div></div>`)
-          .join("");
-        document.getElementById("auctionBottom6Seats").innerHTML = room.seats
-          .slice(5, 11)
-          .map(s => renderMiniSeatCell(s, "+"))
-          .join("");
-
-        // Video Mode
-        if (ytCustomTitle) {
-          document.getElementById("ytVideoTitle").textContent = `Now Playing: ${ytCustomTitle}`;
-        }
-        document.getElementById("videoTop6Seats").innerHTML = room.seats
-          .slice(0, 6)
-          .map((s, idx) => renderMiniSeatCell(s, idx === 0 ? (room.ownerName || "Owner") : "+"))
-          .join("");
-        document.getElementById("videoBottom6Seats").innerHTML = room.seats
-          .slice(6, 12)
-          .map(s => renderMiniSeatCell(s, "+"))
-          .join("");
-
-        // Games Mode
-        document.getElementById("gamesMiniTopRow").innerHTML = room.seats
-          .slice(0, 6)
-          .map((s, idx) => renderMiniSeatCell(s, idx === 0 ? (room.ownerName || "Owner") : "+"))
-          .join("");
-        document.querySelectorAll(".game-pick-card").forEach(btn => {
-          btn.classList.toggle("selected", btn.dataset.gpick === pickedRoomGameName);
-        });
-        document.getElementById("gamePickerCard").classList.toggle("hidden", gameTableEntered);
-        document.getElementById("gameTableCard").classList.toggle("hidden", !gameTableEntered);
-        document.getElementById("activeGameTableName").textContent = pickedRoomGameName;
-
-        // Queue button + Live Chat Bubble Feed
-        const qBtn = document.getElementById("micQueueFloatBtn");
-        qBtn.classList.toggle("hidden", !room.micOrder && (room.micQueue || []).length === 0);
-        document.getElementById("mqBadgeCount").textContent = String((room.micQueue || []).length);
-
-        document.getElementById("gridOrderBtn").classList.toggle("active-order", Boolean(room.micOrder));
-
-        document.getElementById("stageChatFeed").innerHTML = room.chats
-          .slice(-4)
-          .map(c => `<div><span class="room-chat-bubble">${c.text}</span></div>`)
-          .join("");
-
-        const spkBtn = document.getElementById("speakerMuteBtn");
-        spkBtn.textContent = speakerMuted ? "🔇" : "🔊";
-        spkBtn.classList.toggle("muted-state", speakerMuted);
-
-        const micBtn = document.getElementById("micMuteBtn");
-        micBtn.textContent = micMuted ? "🎙️✕" : "🎙️";
-        micBtn.classList.toggle("muted-state", micMuted);
-
-        // Permanent Contribution / Members / Gifts Sheet
-        document.getElementById("rtTabContrib").classList.toggle("active", roomSheetTab === "contrib");
-        document.getElementById("rtTabMembers").classList.toggle("active", roomSheetTab === "members");
-        document.getElementById("rtTabGifts").classList.toggle("active", roomSheetTab === "gifts");
-
-        document.getElementById("rtViewContrib").classList.toggle("hidden", roomSheetTab !== "contrib");
-        document.getElementById("rtViewMembers").classList.toggle("hidden", roomSheetTab !== "members");
-        document.getElementById("rtViewGifts").classList.toggle("hidden", roomSheetTab !== "gifts");
-
-        document.getElementById("cpDaily").classList.toggle("active", contribPeriod === "daily");
-        document.getElementById("cpWeekly").classList.toggle("active", contribPeriod === "weekly");
-        document.getElementById("cpTotal").classList.toggle("active", contribPeriod === "total");
-
-        const contribEntries = Object.values(room.contributions || {})
-          .sort((a, b) => (b[contribPeriod] || 0) - (a[contribPeriod] || 0));
-
-        document.getElementById("roomContributionList").innerHTML = contribEntries.length
-          ? contribEntries.map((c, i) => {
-              const rank = i === 0 ? "👑 #1" : (i === 1 ? "🥈 #2" : (i === 2 ? "🥉 #3" : `#${i + 1}`));
-              return `
-                <div class="contrib-row">
-                  <div><strong>${rank} ${c.name}</strong> <span class="muted">(${c.userId})</span></div>
-                  <div class="gold">${c[contribPeriod] || 0} Gold</div>
-                </div>
-              `;
-            }).join("")
-          : "No contributions yet.";
-
-        const isOwnerMe = room.ownerId === user.id;
-        document.getElementById("roomMembersList").innerHTML = users.length
-          ? users.map(u => {
-              const isAdm = (room.adminIds || []).includes(u.id);
-              const roleBadge = u.id === room.ownerId ? "Owner" : (isAdm ? "Admin" : "Member");
-              const dotBtn = (isOwnerMe && u.id !== room.ownerId)
-                ? `<button type="button" class="row-three-dot-btn" onclick="openOwnerMemberAction('${u.id}')" title="Manage Member">•••</button>`
-                : "";
-              return `
-                <div class="member-dir-row">
-                  <span><strong>${u.name}</strong> (${u.id})</span>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <span class="badge">${roleBadge}</span>
-                    ${dotBtn}
-                  </div>
-                </div>
-              `;
-            }).join("")
-          : "No members yet.";
-
-        document.getElementById("comboBtn").textContent = `Combo x${comboCount}`;
-        document.getElementById("giftList").innerHTML = GIFTS.map((g, i) => `
-          <button type="button" class="gift-card ${i === selectedGiftIndex ? "selected" : ""}" onclick="selectGift(${i})">
-            <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;">
-              <span>
-                <img src="${g.img}" alt="${g.name}" style="width:18px;height:18px;object-fit:contain;vertical-align:middle;" onerror="this.parentElement.textContent='${g.icon}';" />
-              </span>
-              <span>${g.name}</span>
-            </div>
-            <div class="gold" style="font-size:12px;margin-top:3px;">${g.cost} Gold</div>
-            <div class="muted">Up to ${g.showMax} G</div>
-          </button>
-        `).join("");
-      }
-
-      document.getElementById("cRoomId").textContent = room.roomId;
-      const chatBox = document.getElementById("roomChatBox");
-      chatBox.innerHTML = room.chats.slice(-24).map(c => `<div class="chat-line">${c.text}</div>`).join("");
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      const remDays = user.vipActive && user.vipExpiresAt
-        ? Math.max(1, Math.ceil((user.vipExpiresAt - Date.now()) / (24 * 60 * 60 * 1000)))
-        : 0;
-      const vipLabel = user.vipActive ? `${user.vipTier} (${remDays}d left)` : "Inactive";
-
-      document.getElementById("mName").textContent = user.name;
-      document.getElementById("mVipBadge").innerHTML = user.vipActive && user.vipTier
-        ? `<span class="vip-pill">${user.vipTier}</span>`
-        : "";
-      document.getElementById("mId").textContent = user.id;
-      document.getElementById("mGold").textContent = `${user.gold} G`;
-      document.getElementById("mCharm").textContent = String(user.charm || 0);
-      document.getElementById("mVip").textContent = vipLabel;
-      document.getElementById("mGrowth").textContent = String(user.growthPts || 0);
-      document.getElementById("mUniqueId").textContent = user.uniqueId || "Reserved (Paid Slot Only)";
-
-      const myRels = rels.filter(r => r.aId === user.id || r.bId === user.id);
-      document.getElementById("myRelationsList").innerHTML = myRels.length
-        ? myRels.map(r => {
-            const otherName = r.aId === user.id ? r.bName : r.aName;
-            const otherId = r.aId === user.id ? r.bId : r.aId;
-            return `
-              <div class="rel-card">
-                <div><strong>${r.tag}</strong> with <strong>${otherName}</strong> (${otherId}) <span class="muted">• Permanent</span></div>
-                <button type="button" class="btn btn-danger btn-sm" onclick="breakPermanentRelation('${r.id}')">Break</button>
-              </div>
-            `;
-          }).join("")
-        : "No active permanent relationships.";
-
-      const sorted = [...users].sort((a, b) => (b.charm || 0) - (a.charm || 0) || (b.gold || 0) - (a.gold || 0));
-      document.getElementById("leaderboardList").innerHTML = sorted.length
-        ? sorted.slice(0, 5).map((u, idx) => `
-            <div class="row">
-              <span>#${idx + 1} <strong>${u.name}</strong> (${u.id})</span>
-              <span>Charm: <strong>${u.charm || 0}</strong> • <span class="gold">${u.gold || 0} G</span></span>
-            </div>
-          `).join("")
-        : "No members yet.";
-
-      document.getElementById("membersDirectoryList").innerHTML = users.length
-        ? users.map(u => `
-            <div class="row">
-              <span><strong>${u.name}</strong> • ID: <strong>${u.id}</strong>${u.uniqueId ? ` (UID ${u.uniqueId})` : ""}</span>
-              <span class="gold">${u.gold || 0} G</span>
-            </div>
-          `).join("")
-        : "No members yet.";
-
-      document.getElementById("myGiftsList").innerHTML = (user.gifts && user.gifts.length)
-        ? user.gifts.map(g => `<div class="req-item">🎁 ${g}</div>`).join("")
-        : "No gifts claimed yet.";
-
-      document.getElementById("wGold").textContent = `${user.gold} G`;
-      document.getElementById("wUpiId").textContent = cfg.upiId || "Not Set Yet";
-      document.getElementById("wQrRef").textContent = cfg.qrRef || "Editable in Admin";
-
-      const qrWrap = document.getElementById("wQrPreviewWrap");
-      const qrCandidate = cfg.qrRef && (cfg.qrRef.includes("/") || cfg.qrRef.includes("\\") || cfg.qrRef.endsWith(".png") || cfg.qrRef.endsWith(".jpg") || cfg.qrRef.endsWith(".jpeg") || cfg.qrRef.endsWith(".webp"))
-        ? cfg.qrRef
-        : "../ASSETS/images/qr.png";
-      qrWrap.classList.remove("hidden");
-      qrWrap.innerHTML = `
-        <img src="${qrCandidate}" alt="QR Code" class="qr-img" onerror="this.style.display='none'; document.getElementById('qrFallbackText').textContent='QR File not found yet — using UPI ID above';" />
-        <div class="muted" id="qrFallbackText" style="margin-top:4px;">Scan QR or pay to Admin UPI ID</div>
-      `;
-
-      document.getElementById("packList").innerHTML = cfg.packs.map((p, i) => `
-        <button type="button" class="pack-card ${i === selectedPackIndex ? "selected" : ""}" onclick="selectPack(${i})">
-          <div style="font-weight:700;font-size:13px;">${p.label}</div>
-          <div class="gold" style="font-size:13px;margin-top:2px;">${p.gold} Gold</div>
-          <div class="muted">₹${p.price}</div>
-        </button>
-      `).join("");
-
-      const myReqs = getRequests().filter(r => r.userId === user.id);
-      document.getElementById("myRequestsList").innerHTML = myReqs.length
-        ? myReqs.map(r => `<div class="req-item"><strong>${r.reqId}</strong> • ₹${r.price} (${r.gold} G) • UTR: ${r.utr}<br/><span>${r.status}</span></div>`).join("")
-        : "No requests yet.";
-    }
-
-    function renderAdminViews() {
-      const users = syncVipExpirations(getUsers());
-      const cfg = getConfig();
-      document.getElementById("aUserCount").textContent = String(users.length);
-
-      const reqs = getRequests();
-      const pending = reqs.filter(r => r.status === "Pending Admin Approval");
-      document.getElementById("adminPendingList").innerHTML = pending.length
-        ? pending.map(r => `
-            <div class="req-item">
-              <div><strong>${r.userName}</strong> (ID: ${r.userId}) • <strong>${r.gold} G</strong> (₹${r.price})</div>
-              <div class="muted">UTR: ${r.utr}</div>
-              <div class="btn-row">
-                <button class="btn btn-ok btn-sm" onclick="decideRequest('${r.reqId}', true)">Approve &amp; Release</button>
-                <button class="btn btn-danger btn-sm" onclick="decideRequest('${r.reqId}', false)">Reject</button>
-              </div>
-            </div>
-          `).join("")
-        : "No pending requests.";
-
-      document.getElementById("cfgUpiId").value = cfg.upiId || "";
-      document.getElementById("cfgQrRef").value = cfg.qrRef || "";
-      document.getElementById("p1Price").value = cfg.packs[0]?.price || 100;
-      document.getElementById("p1Gold").value = cfg.packs[0]?.gold || 100;
-      document.getElementById("p2Price").value = cfg.packs[1]?.price || 500;
-      document.getElementById("p2Gold").value = cfg.packs[1]?.gold || 550;
-    }
-
-    function logout() {
-      localStorage.removeItem(SESSION_KEY);
-      renderSession();
-    }
-
-    function renderSession() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const authSec = document.getElementById("authSection");
-      const memberSec = document.getElementById("memberSection");
-      const adminSec = document.getElementById("adminSection");
-      const badge = document.getElementById("modeBadge");
-
-      authSec.classList.add("hidden");
-      memberSec.classList.add("hidden");
-      adminSec.classList.add("hidden");
-
-      if (!session) {
-        authSec.classList.remove("hidden");
-        badge.textContent = "Lobby Ready";
-        return;
-      }
-
-      if (session.role === "admin") {
-        adminSec.classList.remove("hidden");
-        badge.textContent = "Admin • ID 000001";
-        renderAdminViews();
-        return;
-      }
-
-      memberSec.classList.remove("hidden");
-      badge.textContent = `Member • ${session.id}`;
-      renderMemberViews();
-    }
-
-    const vipSel = document.getElementById("vTierSelect");
-    for (let i = 1; i <= 11; i++) {
-      const opt = document.createElement("option");
-      opt.value = `VIP${i}`;
-      opt.textContent = `VIP${i}`;
-      vipSel.appendChild(opt);
-    }
-
-    migrateLegacyStorageOnce();
-    seedDefaultRooms();
-    renderSession();
-  </script>
-</body>
-</html>
+      showMsg("gameResultMsg
