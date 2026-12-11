@@ -65,7 +65,6 @@
       width: 30px;
       height: 30px;
       border-radius: 10px;
-      object-fit: cover;
       background: linear-gradient(135deg, var(--accent), var(--gold));
       display: flex;
       align-items: center;
@@ -74,6 +73,7 @@
       font-size: 13px;
       color: #0b0d17;
       border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -94,18 +94,6 @@
       border: 1px solid var(--border);
       font-weight: 600;
       white-space: nowrap;
-    }
-
-    .vip-pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 190, 46, 0.24), rgba(124, 92, 255, 0.28));
-      color: var(--gold);
-      border: 1px solid rgba(255, 190, 46, 0.4);
-      margin-left: 5px;
     }
 
     .home-hero-bar {
@@ -274,7 +262,6 @@
       justify-content: center;
       font-size: 24px;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
     .vr-top-bar {
@@ -1175,12 +1162,6 @@
       cursor: pointer;
     }
 
-    .tool-tile-btn.active-order {
-      border-color: var(--accent-2);
-      background: rgba(0, 210, 168, 0.16);
-      color: var(--accent-2);
-    }
-
     .gift-drawer-card {
       width: 100%;
       max-width: 460px;
@@ -1357,7 +1338,7 @@
       margin-bottom: 4px;
     }
 
-    input, select, textarea {
+    input, select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -1604,22 +1585,6 @@
       line-height: 1.35;
     }
 
-    .qr-preview-box {
-      margin-top: 8px;
-      background: var(--bg);
-      border: 1px dashed rgba(255, 190, 46, 0.35);
-      border-radius: 12px;
-      padding: 8px;
-      text-align: center;
-    }
-
-    .qr-img {
-      max-width: 130px;
-      max-height: 130px;
-      border-radius: 10px;
-      display: inline-block;
-    }
-
     .gift-pop {
       position: fixed;
       top: 24px;
@@ -1649,19 +1614,6 @@
       border-radius: 12px;
       padding: 9px;
       margin-top: 7px;
-      font-size: 12px;
-    }
-
-    .rel-card {
-      background: var(--bg);
-      border: 1px solid rgba(124, 92, 255, 0.35);
-      border-radius: 12px;
-      padding: 9px;
-      margin-top: 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
       font-size: 12px;
     }
 
@@ -1731,10 +1683,10 @@
     <div class="seat-action-sheet" onclick="event.stopPropagation()">
       <div class="seat-action-handle"></div>
       <div class="seat-action-header" id="saHeaderText">Seat # • Member</div>
-      <button type="button" class="seat-action-item" id="saSitBtn" onclick="saActionSit()">Sit</button>
+      <button type="button" class="seat-action-item" onclick="saActionSit()">Sit</button>
       <button type="button" class="seat-action-item" id="saCloseSeatBtn" onclick="saActionCloseSeat()">Close Seat</button>
       <button type="button" class="seat-action-item" id="saMuteBtn" onclick="saActionMute()">Mute</button>
-      <button type="button" class="seat-action-item" id="saInviteBtn" onclick="saActionInvite()">Invite</button>
+      <button type="button" class="seat-action-item" onclick="saActionInvite()">Invite</button>
       <button type="button" class="seat-action-item danger" onclick="closeSeatActionSheet()">Cancel</button>
     </div>
   </div>
@@ -1816,7 +1768,7 @@
       <div class="seat-action-handle"></div>
       <div class="seat-action-header" id="omaHeaderText">Member</div>
       <button type="button" class="seat-action-item" id="omaAdminBtn" onclick="omaToggleAdmin()">Make Admin</button>
-      <button type="button" class="seat-action-item danger" id="omaRemoveBtn" onclick="omaRemoveMember()">Remove from Room</button>
+      <button type="button" class="seat-action-item danger" onclick="omaRemoveMember()">Remove from Room</button>
       <button type="button" class="seat-action-item" onclick="closeOwnerMemberAction()">Cancel</button>
     </div>
   </div>
@@ -1843,7 +1795,7 @@
         <button type="button" class="tool-tile-btn" onclick="closeRoomToolbox(); setRoomMode('Games');">⚔️<br/>PK</button>
         <button type="button" class="tool-tile-btn" onclick="closeRoomToolbox(); exitToRoomLobby();">⏻<br/>Turn off</button>
         <button type="button" class="tool-tile-btn" onclick="closeRoomToolbox(); toggleSpeakerMute();">🎛️<br/>Sound Effect</button>
-        <button type="button" class="tool-tile-btn" id="gridOrderBtn" onclick="toggleMicOrderMode()">🎙️<br/>Order</button>
+        <button type="button" class="tool-tile-btn" onclick="toggleMicOrderMode()">🎙️<br/>Order</button>
         <button type="button" class="tool-tile-btn" onclick="closeRoomToolbox(); setRoomSheetTab('contrib');">⏱️<br/>Scoreboard</button>
       </div>
     </div>
@@ -1893,14 +1845,10 @@
     </div>
   </div>
 
-  <input type="file" id="coverPhotoFileInput" accept="image/*" class="hidden" onchange="handleCoverPhotoUpload(event)" />
-
   <div class="app-shell">
     <div class="brand">
       <div class="brand-left">
-        <div class="brand-logo" id="brandLogo">
-          <img src="../ASSETS/images/logo.png" alt="SGMplay" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.remove(); document.getElementById('brandLogo').textContent='SG';" />
-        </div>
+        <div class="brand-logo">SG</div>
         <div class="brand-title">SGMplay</div>
       </div>
       <div class="badge" id="modeBadge">Lobby Ready</div>
@@ -1909,9 +1857,9 @@
     <!-- AUTH SECTION -->
     <div id="authSection">
       <div class="tabs">
-        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
-        <button class="tab-btn" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
-        <button class="tab-btn" id="tabForgot" onclick="switchAuthTab('forgot')">Forgot</button>
+        <button type="button" class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button type="button" class="tab-btn" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+        <button type="button" class="tab-btn" id="tabForgot" onclick="switchAuthTab('forgot')">Forgot</button>
       </div>
 
       <form id="loginForm" onsubmit="handleLogin(event)">
@@ -1960,10 +1908,10 @@
           <div style="font-size:12px;font-weight:700;color:var(--gold);" id="dropTitle">Admin Gift Drop</div>
           <div class="muted" id="dropSub">+0 Gold</div>
         </div>
-        <button class="btn btn-ok btn-sm" onclick="claimGiftDrop()">Claim</button>
+        <button type="button" class="btn btn-ok btn-sm" onclick="claimGiftDrop()">Claim</button>
       </div>
 
-      <!-- 1. SGMPLAY HOME / GAMES TAB -->
+      <!-- 1. HOME / GAMES TAB -->
       <div id="mViewHome">
         <div class="home-hero-bar">
           <div class="hero-user">
@@ -1991,7 +1939,7 @@
           </button>
           <button type="button" class="circle-action" onclick="switchMemberTab('profile')">
             <div class="circle-badge" style="background:linear-gradient(135deg,#22c55e,#15803d);">👥</div>
-            <div style="font-size:11px;font-weight:700;">Friends</div>
+            <div style="font-size:11px;font-weight:700;">Members</div>
           </button>
         </div>
 
@@ -2003,20 +1951,20 @@
         <div class="recent-strip" id="recentlyPlayedBar"></div>
         <div id="selectedGamesList"></div>
 
-        <div class="panel" id="activeGameConsole">
+        <div class="panel">
           <div class="panel-title">
             <span>Play: <strong id="gActiveTitle">Jackaroo</strong> (2x Win)</span>
             <span>Gold: <span class="gold" id="gBalance">0 G</span></span>
           </div>
 
           <div class="field">
-            <label>Play Scope (Inside Room = Room Members Only, No Auto-Match)</label>
+            <label>Play Scope</label>
             <select id="gamePlayScope" onchange="renderGameScopeNote()">
-              <option value="room">Room Only (No Auto-Matching — Room Players)</option>
+              <option value="room">Room Only (Room Players)</option>
               <option value="lobby">Lobby Auto-Match</option>
             </select>
           </div>
-          <div class="muted" id="gameScopeNote">Room Only active: auto-matching disabled; only members in current room participate.</div>
+          <div class="muted" id="gameScopeNote">Room Only active.</div>
 
           <div class="field" style="margin-top:8px;">
             <label>Stake Gold</label>
@@ -2029,7 +1977,7 @@
 
           <div id="bingoDrawerBox" class="hidden" style="margin-top:8px;">
             <div class="row">
-              <span>Bingo Players in Room/Lobby: <strong id="bingoPlayerCount">1</strong></span>
+              <span>Bingo Players: <strong id="bingoPlayerCount">1</strong></span>
               <span>Called No.: <strong class="gold" id="bingoCalledNum">-</strong></span>
             </div>
             <div class="btn-row">
@@ -2065,7 +2013,7 @@
           <div class="create-room-banner" onclick="openCreateRoomPanel()">
             <div>
               <div style="font-size:13px;font-weight:800;color:#fff;" id="createBannerTitle">Create Voice Room</div>
-              <div class="muted" id="createBannerSub">One-time 2999 Gold • Room stays permanent on your ID</div>
+              <div class="muted" id="createBannerSub">One-time 2999 Gold • Permanent on your ID</div>
             </div>
             <div class="badge" id="createBannerBadge">2999 G +</div>
           </div>
@@ -2119,8 +2067,8 @@
             <div class="room-top-bar">
               <div style="display:flex;align-items:center;gap:5px;min-width:0;">
                 <button type="button" class="icon-circle-btn" onclick="exitToRoomLobby()" title="Back">&lt;</button>
-                <button type="button" class="room-level-badge" id="rLevelBadge" onclick="openRoomInfoModal()" title="Room Level &amp; Owner Info">Lv.1</button>
-                <button type="button" class="heart-action-btn" id="rHeartFollowJoinBtn" onclick="onHeartFollowJoinClick()" title="1st click: Follow • 2nd click: Join">♡›</button>
+                <button type="button" class="room-level-badge" id="rLevelBadge" onclick="openRoomInfoModal()" title="Room Info">Lv.1</button>
+                <button type="button" class="heart-action-btn" id="rHeartFollowJoinBtn" onclick="onHeartFollowJoinClick()">♡›</button>
                 <div class="room-header-chip">
                   <div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="rTitleLine">-</div>
                   <div class="muted" style="font-size:9px;">ID: <span id="rIdLine">-</span></div>
@@ -2134,7 +2082,7 @@
             </div>
 
             <div id="roomThreeDotSheet" class="menu-popover-sheet hidden">
-              <div style="font-size:12px;font-weight:800;">Room mode</div>
+              <div style="font-size:12px;font-weight:800;">Room mode (Owner/Admin)</div>
               <div class="menu-mode-grid">
                 <button type="button" class="menu-mode-btn active" data-rmode="Normal" onclick="setRoomMode('Normal')">🏠<br/>Normal</button>
                 <button type="button" class="menu-mode-btn" data-rmode="Auction" onclick="setRoomMode('Auction')">🔨<br/>Auction</button>
@@ -2151,11 +2099,9 @@
 
               <div style="font-size:12px;font-weight:800;margin-top:10px;">Room function</div>
               <div class="menu-func-grid">
-                <button type="button" class="menu-func-btn" onclick="funcInviteFriends()">👤+<br/>Invite Friends</button>
-                <button type="button" class="menu-func-btn" onclick="funcGiftSounds()">🎵<br/>Gift Sounds</button>
-                <button type="button" class="menu-func-btn" onclick="funcReportRoom()">🛡️<br/>Report Room</button>
+                <button type="button" class="menu-func-btn" onclick="funcInviteFriends()">👤+<br/>Invite</button>
+                <button type="button" class="menu-func-btn" onclick="funcGiftSounds()">🎵<br/>Sounds</button>
                 <button type="button" class="menu-func-btn" onclick="exitToRoomLobby()">🚪<br/>Exit</button>
-                <button type="button" class="menu-func-btn" id="funcVolumeBtn" onclick="toggleSpeakerMute()">🎚️<br/>Volume</button>
                 <button type="button" class="menu-func-btn" onclick="openRoomSettingsPage()">⚙️<br/>Settings</button>
               </div>
             </div>
@@ -2163,17 +2109,13 @@
             <div id="roomSettingsPanel" class="room-settings-page hidden">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">
                 <button type="button" class="btn btn-ghost btn-sm" style="color:#0f172a;background:#e2e8f0;" onclick="closeRoomSettingsPage()">&lt; Back</button>
-                <div style="font-size:15px;font-weight:800;">Settings</div>
-                <span style="font-size:10px;font-weight:700;color:#475569;">Admin/Owner</span>
+                <div style="font-size:15px;font-weight:800;">Room Settings</div>
+                <span style="font-size:10px;font-weight:700;color:#475569;">Owner/Admin</span>
               </div>
 
               <div class="rset-row" onclick="editRoomTitle()">
                 <span>Title</span>
                 <span class="rset-sub" id="rsetTitleSub">Edit &gt;</span>
-              </div>
-              <div class="rset-row" onclick="triggerCoverPhotoUpload()">
-                <span>Cover</span>
-                <span class="rset-sub">Upload &gt;</span>
               </div>
               <div class="rset-row" onclick="editRoomAnnouncement()">
                 <span>Announcement</span>
@@ -2183,57 +2125,9 @@
                 <span>Room Mode</span>
                 <span class="rset-sub" id="rsetModeSub">Normal &gt;</span>
               </div>
-              <div class="rset-row" onclick="cycleRoomBackground()">
-                <span>Room Background</span>
-                <span class="rset-sub" id="rsetBgSub">SGMplay &gt;</span>
-              </div>
-              <div class="rset-row" onclick="openPartnerSeatSubPage()">
-                <span>Partner Seat</span>
-                <span class="rset-sub" id="rsetPartnerSub">Enable Normal Seat &gt;</span>
-              </div>
-              <div class="rset-row" style="cursor:default;">
-                <span>High Quality Mode</span>
-                <input type="checkbox" id="rsetHqToggle" style="width:auto;" checked onchange="saveRoomSettingsState()" />
-              </div>
               <div class="rset-row" style="cursor:default;">
                 <span>Ban Text Chatting</span>
                 <input type="checkbox" id="rsetBanChatToggle" style="width:auto;" onchange="saveRoomSettingsState()" />
-              </div>
-              <div class="rset-row" style="cursor:default;">
-                <span>Ban Photo Chatting</span>
-                <input type="checkbox" id="rsetBanPhotoToggle" style="width:auto;" onchange="saveRoomSettingsState()" />
-              </div>
-              <div class="rset-row" style="cursor:default;">
-                <span>Ban Red Packet</span>
-                <input type="checkbox" id="rsetBanRedToggle" style="width:auto;" onchange="saveRoomSettingsState()" />
-              </div>
-              <div class="rset-row" style="cursor:default;">
-                <span>Password</span>
-                <span class="rset-sub">
-                  <button type="button" class="btn btn-ghost btn-sm" style="color:#0f172a;background:#e2e8f0;padding:3px 8px;" onclick="setRoomPasswordPrompt()">Set Pass</button>
-                  <input type="checkbox" id="rsetPassToggle" style="width:auto;" onchange="saveRoomSettingsState()" />
-                </span>
-              </div>
-              <div class="rset-row" onclick="showMsg('roomStatusMsg', 'Blocklist ready.'); closeRoomSettingsPage();">
-                <span>Blocklist</span>
-                <span class="rset-sub">&gt;</span>
-              </div>
-            </div>
-
-            <div id="partnerSeatSubPage" class="room-settings-page hidden">
-              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">
-                <button type="button" class="btn btn-ghost btn-sm" style="color:#0f172a;background:#e2e8f0;" onclick="closePartnerSeatSubPage()">&lt; Back</button>
-                <div style="font-size:15px;font-weight:800;">Partner Seat</div>
-                <span style="font-size:10px;font-weight:700;color:#475569;">Owner/Admin</span>
-              </div>
-
-              <div class="rset-row" style="cursor:default;">
-                <span>Partner Seat for Owner</span>
-                <input type="checkbox" id="psOwnerToggle" style="width:auto;" onchange="savePartnerSeatToggles()" />
-              </div>
-              <div class="rset-row" style="cursor:default;">
-                <span>Normal Partner Seat</span>
-                <input type="checkbox" id="psNormalToggle" style="width:auto;" checked onchange="savePartnerSeatToggles()" />
               </div>
             </div>
 
@@ -2246,90 +2140,56 @@
                   </div>
                   <div style="font-size:12px;font-weight:800;" id="normalOwnerName">-</div>
                 </div>
-
-                <div id="ownerPartnerSeatBox" class="hidden">
-                  <div class="seat-wrap-rel owner-w" onclick="onSeatTap(16)">
-                    <div class="seat-circle" id="ownerPartnerAvatar">💞</div>
-                    <div class="seat-mute-badge hidden" id="ownerPartnerMuteBadge">🎙️✕</div>
-                  </div>
-                  <div style="font-size:11px;font-weight:700;color:#ffd6e0;" id="ownerPartnerName">Partner</div>
-                </div>
               </div>
               <div class="seats-4x2" id="normalMainSeatsGrid"></div>
             </div>
 
             <div id="modeViewAuction" class="hidden">
-              <div class="row" style="border:none;padding:6px 0 2px;font-size:11px;">
-                <span>You can choose to switch the room mode</span>
-                <div class="btn-row" style="margin-top:0;gap:4px;">
-                  <button type="button" class="period-pill active" id="aucTabBidding" onclick="setAuctionSubMode('Bidding')">Bidding</button>
-                  <button type="button" class="period-pill" id="aucTabRel" onclick="setAuctionSubMode('Relationship Advancement')">Rel. Adv</button>
-                </div>
-              </div>
-
               <div class="auction-top-row">
                 <div>
                   <div class="auction-slot-box">💑</div>
-                  <div class="muted" id="aucRelLabel">No relationship set</div>
+                  <div class="muted">Relationship</div>
                 </div>
                 <div>
                   <div class="seat-wrap-rel owner-w" onclick="onSeatTap(2)">
                     <div class="seat-circle">+</div>
                   </div>
-                  <div class="muted" id="aucCenterLabel">Empty</div>
+                  <div class="muted">Auction Seat</div>
                 </div>
                 <div>
                   <div class="auction-slot-box">💎</div>
-                  <div class="muted" id="aucPriceLabel">No price set</div>
+                  <div class="muted">Bid Gold</div>
                 </div>
               </div>
-
-              <div style="text-align:center;font-size:11px;font-weight:800;color:var(--gold);margin-top:8px;">VIP</div>
-              <div class="auction-vip-strip" id="auctionVipSeats"></div>
               <div class="seats-6-row" id="auctionBottom6Seats"></div>
             </div>
 
             <div id="modeViewVideo" class="hidden">
               <div class="yt-stage-box">
-                <div style="font-size:14px;font-weight:800;color:#ff4d4d;">▶ YouTube</div>
-                <div style="font-size:12px;font-weight:700;margin-top:6px;" id="ytVideoTitle">Choose a YouTube video to watch and chat with friends in the whole room</div>
-                <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="promptAddYoutubeVideo()">Add video</button>
+                <div style="font-size:14px;font-weight:800;color:#ff4d4d;">▶ YouTube Stage</div>
+                <div style="font-size:12px;font-weight:700;margin-top:6px;" id="ytVideoTitle">Watch &amp; chat with room members</div>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="promptAddYoutubeVideo()">Set video</button>
               </div>
               <div class="seats-6-row" id="videoTop6Seats"></div>
-              <div class="seats-6-row" id="videoBottom6Seats"></div>
             </div>
 
             <div id="modeViewGames" class="hidden">
-              <div class="seats-6-row" id="gamesMiniTopRow"></div>
-
-              <div id="gamePickerCard" class="game-picker-sheet">
-                <div style="font-size:12px;font-weight:800;">Please select a game</div>
+              <div class="game-picker-sheet">
+                <div style="font-size:12px;font-weight:800;">Select Room Game</div>
                 <div class="game-icon-grid">
                   <button type="button" class="game-pick-card selected" data-gpick="Oh My Card" onclick="pickRoomGame('Oh My Card')">🃏<br/>Oh My Card</button>
                   <button type="button" class="game-pick-card" data-gpick="Jackaroo" onclick="pickRoomGame('Jackaroo')">🎲<br/>Jackaroo</button>
-                  <button type="button" class="game-pick-card" data-gpick="Crazy Alpaca" onclick="pickRoomGame('Crazy Alpaca')">🦙<br/>Crazy Alpaca</button>
+                  <button type="button" class="game-pick-card" data-gpick="Crazy Alpaca" onclick="pickRoomGame('Crazy Alpaca')">🦙<br/>Alpaca</button>
                   <button type="button" class="game-pick-card" data-gpick="Ludo" onclick="pickRoomGame('Ludo')">🎯<br/>Ludo</button>
                 </div>
-
-                <div style="font-size:11px;font-weight:700;color:#475569;margin-top:8px;">Please select a mode</div>
-                <div class="game-mode-chips">
-                  <button type="button" class="game-mode-chip active" onclick="selectGameSubMode(this)">Classic Free Free</button>
-                  <button type="button" class="game-mode-chip" onclick="selectGameSubMode(this)">Classic Junior 10 Gold</button>
-                  <button type="button" class="game-mode-chip" onclick="selectGameSubMode(this)">Classic Medium</button>
-                </div>
-
                 <button type="button" class="btn btn-primary btn-sm" style="margin-top:9px;width:100%;" onclick="confirmEnterGameTable()">Start Game Table</button>
               </div>
 
               <div id="gameTableCard" class="vs-arena-card hidden">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <div style="text-align:left;">
-                    <div style="font-size:13px;font-weight:900;" id="activeGameTableName">Oh My Card</div>
-                    <div style="font-size:10px;opacity:0.9;" id="activeGameTableSub">Classic Free Free</div>
-                  </div>
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="reopenGamePicker()">Change Game</button>
+                  <div style="font-size:13px;font-weight:900;" id="activeGameTableName">Oh My Card</div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="reopenGamePicker()">Change</button>
                 </div>
-
                 <div class="vs-slots-row">
                   <div>
                     <div class="vs-circle" id="vsLeftSlot">Empty</div>
@@ -2341,14 +2201,12 @@
                     <div style="font-size:10px;font-weight:700;">Player 2</div>
                   </div>
                 </div>
-
-                <button type="button" class="btn btn-primary" style="border-radius:999px;" onclick="funcInviteFriends()">Invite Friends</button>
                 <button type="button" class="btn btn-gold" style="border-radius:999px;" onclick="sitInGameTable()">Sit Down</button>
               </div>
             </div>
 
             <div class="system-notice-card">
-              🔔 <strong>system:</strong> Welcome to SGMplay Voice Room. Erotic, cursing and illegal contents are strictly forbidden in the voice room. Please report whenever you find any violations and abide by Regulations Of The Voice Room.
+              🔔 <strong>system:</strong> Welcome to SGMplay Voice Room. Respect room rules and members.
               <button type="button" class="queue-float-btn hidden" id="micQueueFloatBtn" onclick="openMicQueueModal()">🛋️ Queue (<span id="mqBadgeCount">0</span>)</button>
               <div class="room-chat-feed" id="stageChatFeed"></div>
             </div>
@@ -2359,7 +2217,6 @@
               <button type="button" class="emoji-pick-btn" onclick="insertEmojiToChat('❤️')">❤️</button>
               <button type="button" class="emoji-pick-btn" onclick="insertEmojiToChat('🔥')">🔥</button>
               <button type="button" class="emoji-pick-btn" onclick="insertEmojiToChat('🎉')">🎉</button>
-              <button type="button" class="emoji-pick-btn" onclick="insertEmojiToChat('👏')">👏</button>
             </div>
 
             <div class="room-bottom-bar">
@@ -2368,7 +2225,7 @@
               <input type="text" class="room-msg-input" id="stageChatInput" placeholder="Type..." onkeydown="if(event.key==='Enter') sendStageChat()" />
               <button type="button" class="media-icon-btn" onclick="toggleEmojiStrip()" title="Emoji">😊</button>
               <button type="button" class="media-icon-btn" style="background:linear-gradient(135deg,#ff4d8d,#ffbe2e);color:#12131a;border:none;" onclick="openGiftDrawerForTarget(null)" title="Gifts">🎁</button>
-              <button type="button" class="grid-box-btn" onclick="openRoomToolbox()" title="Room Tools & Order">⊞</button>
+              <button type="button" class="grid-box-btn" onclick="openRoomToolbox()" title="Room Tools">⊞</button>
             </div>
 
             <div id="roomStatusMsg" class="msg"></div>
@@ -2413,12 +2270,12 @@
       <div id="mViewChats" class="hidden">
         <div class="panel">
           <div class="panel-title">
-            <span>Room &amp; Member Chat</span>
+            <span>Room Chat</span>
             <span class="muted">Room #<strong id="cRoomId">-</strong></span>
           </div>
           <div class="chat-box" id="roomChatBox" style="max-height:260px;"></div>
           <div class="btn-row" style="margin-top:8px;">
-            <input type="text" id="chatInput" placeholder="Type message..." />
+            <input type="text" id="chatInput" placeholder="Type message..." onkeydown="if(event.key==='Enter') sendRoomChat()" />
             <button type="button" class="btn btn-primary btn-sm" onclick="sendRoomChat()">Send</button>
           </div>
         </div>
@@ -2428,18 +2285,16 @@
       <div id="mViewWallet" class="hidden">
         <div class="panel">
           <div class="panel-title">Gold Balance: <span class="gold" id="wGold">0 G</span></div>
-          <div class="muted">Select a pack, pay via UPI/QR below, then submit UTR. Gold releases after Admin approval.</div>
+          <div class="muted">Select a pack and submit UTR. Gold releases after Admin approval.</div>
           <div class="pack-grid" id="packList"></div>
           <div class="panel" style="margin-top:8px;background:var(--bg);">
             <div class="row"><span>Admin UPI ID</span><strong id="wUpiId">Not Set Yet</strong></div>
-            <div class="row"><span>QR Reference</span><strong id="wQrRef">Editable in Admin</strong></div>
-            <div id="wQrPreviewWrap" class="qr-preview-box hidden"></div>
           </div>
           <div class="field" style="margin-top:8px;">
             <label>UTR / Transaction Reference No.</label>
             <input type="text" id="utrInput" placeholder="Enter unique UTR after payment" />
           </div>
-          <button class="btn btn-primary" onclick="submitUtrRequest()">Submit Payment Request (Pending Release)</button>
+          <button type="button" class="btn btn-primary" onclick="submitUtrRequest()">Submit Payment Request</button>
           <div id="walletMsg" class="msg"></div>
         </div>
 
@@ -2452,49 +2307,11 @@
       <!-- 5. ME TAB -->
       <div id="mViewProfile" class="hidden">
         <div class="panel">
-          <div class="row"><span>Name</span><span><strong id="mName">-</strong><span id="mVipBadge"></span></span></div>
+          <div class="row"><span>Name</span><strong id="mName">-</strong></div>
           <div class="row"><span>Account ID</span><strong id="mId">-</strong></div>
           <div class="row"><span>Gold Balance</span><span class="gold" id="mGold">0 G</span></div>
           <div class="row"><span>Charm (5 Gold = 1)</span><strong id="mCharm">0</strong></div>
           <div class="row"><span>VIP Status</span><strong id="mVip">Inactive</strong></div>
-          <div class="row"><span>Growth Pts (100G = 1)</span><strong id="mGrowth">0</strong></div>
-          <div class="row"><span>Unique ID</span><strong id="mUniqueId">Reserved (Paid Slot Only)</strong></div>
-
-          <div class="field" style="margin-top:10px;">
-            <label>Test Spend Gold (Checks Active VIP Growth &amp; Charm)</label>
-            <input type="number" id="spendGoldInput" min="1" placeholder="e.g. 100" />
-          </div>
-          <button class="btn btn-ghost" onclick="testSpendGold()">Spend Gold</button>
-          <div id="vipMsg" class="msg"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title">Permanent Relationships</div>
-          <div class="muted">Permanent between both members unless either one breaks it.</div>
-          <div class="field" style="margin-top:8px;">
-            <label>Partner ID or Name</label>
-            <input type="text" id="relPartnerInput" placeholder="e.g. 100002 or partner name" />
-          </div>
-          <div class="field">
-            <label>Relationship Tag</label>
-            <select id="relTagSelect" onchange="toggleCustomRelInput()">
-              <option value="CP">CP</option>
-              <option value="BFF">BFF</option>
-              <option value="Bestie">Bestie</option>
-              <option value="Brother">Brother</option>
-              <option value="Bro">Bro</option>
-              <option value="Master">Master</option>
-              <option value="Apprentice">Apprentice</option>
-              <option value="Custom">Custom</option>
-            </select>
-          </div>
-          <div class="field hidden" id="relCustomWrap">
-            <label>Custom Relationship Label</label>
-            <input type="text" id="relCustomInput" placeholder="Enter custom tag" />
-          </div>
-          <button class="btn btn-primary" onclick="bindPermanentRelation()">Bind Permanent Tag</button>
-          <div id="relMsg" class="msg"></div>
-          <div id="myRelationsList" class="muted" style="margin-top:6px;">No active permanent relationships.</div>
         </div>
 
         <div class="panel">
@@ -2503,16 +2320,11 @@
         </div>
 
         <div class="panel">
-          <div class="panel-title">Registered Members Directory (Same Browser)</div>
+          <div class="panel-title">Registered Accounts (This Browser)</div>
           <div id="membersDirectoryList" class="muted">No members yet.</div>
         </div>
 
-        <div class="panel">
-          <div class="panel-title">Claimed Gifts Inventory</div>
-          <div id="myGiftsList" class="muted">No gifts claimed yet.</div>
-        </div>
-
-        <button class="btn btn-danger" onclick="logout()">Logout</button>
+        <button type="button" class="btn btn-danger" onclick="logout()">Logout</button>
       </div>
 
       <!-- 5-TAB BOTTOM BAR -->
@@ -2545,15 +2357,14 @@
       <div class="panel">
         <div class="row"><span>Role</span><strong>SGMplay Admin</strong></div>
         <div class="row"><span>Admin ID</span><strong>000001</strong></div>
-        <div class="row"><span>Admin Gmail</span><strong>Private / Hidden</strong></div>
         <div class="row"><span>Registered Members</span><strong id="aUserCount">0</strong></div>
       </div>
 
       <div class="tabs tabs-4">
-        <button class="tab-btn active" id="aTabGold" onclick="switchAdminTab('gold')">Gold/UTR</button>
-        <button class="tab-btn" id="aTabRates" onclick="switchAdminTab('rates')">UPI/Rates</button>
-        <button class="tab-btn" id="aTabVip" onclick="switchAdminTab('vip')">VIP/ID</button>
-        <button class="tab-btn" id="aTabDrop" onclick="switchAdminTab('drop')">Backup/Drop</button>
+        <button type="button" class="tab-btn active" id="aTabGold" onclick="switchAdminTab('gold')">Gold/UTR</button>
+        <button type="button" class="tab-btn" id="aTabRates" onclick="switchAdminTab('rates')">UPI/Rates</button>
+        <button type="button" class="tab-btn" id="aTabVip" onclick="switchAdminTab('vip')">VIP</button>
+        <button type="button" class="tab-btn" id="aTabDrop" onclick="switchAdminTab('drop')">Drop</button>
       </div>
 
       <div id="aViewGold">
@@ -2566,15 +2377,15 @@
           <div class="panel-title">Direct Gold Release / Deduct</div>
           <div class="field">
             <label>Member ID or Name</label>
-            <input type="text" id="gTargetId" placeholder="Type ID e.g. 100001 or name" />
+            <input type="text" id="gTargetId" placeholder="e.g. 100001 or 100002" />
           </div>
           <div class="field">
             <label>Gold Amount</label>
             <input type="number" id="gAmount" min="1" placeholder="e.g. 500" />
           </div>
           <div class="btn-row">
-            <button class="btn btn-ok" onclick="adminAdjustGold(true)">+ Release Gold</button>
-            <button class="btn btn-danger" onclick="adminAdjustGold(false)">- Deduct Gold</button>
+            <button type="button" class="btn btn-ok" onclick="adminAdjustGold(true)">+ Release Gold</button>
+            <button type="button" class="btn btn-danger" onclick="adminAdjustGold(false)">- Deduct Gold</button>
           </div>
           <div id="adminGoldMsg" class="msg"></div>
         </div>
@@ -2582,14 +2393,10 @@
 
       <div id="aViewRates" class="hidden">
         <div class="panel">
-          <div class="panel-title">Editable UPI &amp; QR Settings</div>
+          <div class="panel-title">UPI &amp; Pack Rates</div>
           <div class="field">
             <label>UPI ID</label>
             <input type="text" id="cfgUpiId" placeholder="e.g. sgmplay@upi" />
-          </div>
-          <div class="field">
-            <label>QR Image Path / Note</label>
-            <input type="text" id="cfgQrRef" placeholder="e.g. ../ASSETS/images/qr.png" />
           </div>
           <div class="field">
             <label>Pack 1 (₹ Price : Gold)</label>
@@ -2605,71 +2412,51 @@
               <input type="number" id="p2Gold" min="1" placeholder="Gold" />
             </div>
           </div>
-          <button class="btn btn-primary" onclick="savePricingConfig()">Save UPI &amp; Pack Rates</button>
+          <button type="button" class="btn btn-primary" onclick="savePricingConfig()">Save UPI &amp; Pack Rates</button>
           <div id="adminRatesMsg" class="msg"></div>
         </div>
       </div>
 
       <div id="aViewVip" class="hidden">
         <div class="panel">
-          <div class="panel-title">VIP Lifecycle (VIP1–VIP11) &amp; Paid Unique ID</div>
+          <div class="panel-title">VIP Tier Control</div>
           <div class="field">
             <label>Member ID or Name</label>
-            <input type="text" id="vTargetId" placeholder="Type ID e.g. 100001 or name" />
+            <input type="text" id="vTargetId" placeholder="e.g. 100001" />
           </div>
           <div class="field">
-            <label>VIP Tier (VIP1 – VIP11)</label>
+            <label>VIP Tier</label>
             <select id="vTierSelect"></select>
           </div>
           <div class="field">
-            <label>Validity Days (0 = Expire / Off)</label>
+            <label>Validity Days (0 = Off)</label>
             <input type="number" id="vDaysInput" min="0" value="30" />
           </div>
           <div class="btn-row">
-            <button class="btn btn-ok" onclick="adminSetVip(true)">Activate / Update VIP</button>
-            <button class="btn btn-danger" onclick="adminSetVip(false)">Disable VIP</button>
+            <button type="button" class="btn btn-ok" onclick="adminSetVip(true)">Activate VIP</button>
+            <button type="button" class="btn btn-danger" onclick="adminSetVip(false)">Disable VIP</button>
           </div>
-
-          <div class="field" style="margin-top:12px;">
-            <label>Assign Purchased Unique ID (Optional)</label>
-            <input type="text" id="vUniqueIdInput" placeholder="e.g. 88888" />
-          </div>
-          <button class="btn btn-ghost" onclick="adminAssignUniqueId()">Assign Unique ID</button>
           <div id="adminVipMsg" class="msg"></div>
         </div>
       </div>
 
       <div id="aViewDrop" class="hidden">
         <div class="panel">
-          <div class="panel-title">Permanent Member Data Backup &amp; Restore</div>
-          <div class="muted">Members' IDs, permanent rooms, and room contribution history stay saved in storage.</div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-ok btn-sm" onclick="downloadBackupJson()">Download Backup</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('restoreFileInput').click()">Restore File</button>
-            <input type="file" id="restoreFileInput" accept=".json" class="hidden" onchange="handleRestoreFile(event)" />
-          </div>
-          <div id="adminDropMsg" class="msg"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title">All-User Gift Drop (Global Claim)</div>
+          <div class="panel-title">All-User Gift Drop</div>
           <div class="field">
-            <label>Gift / Drop Title</label>
+            <label>Drop Title</label>
             <input type="text" id="dropTitleInput" placeholder="e.g. Festival Rose Drop" />
           </div>
           <div class="field">
             <label>Gold Reward per User</label>
             <input type="number" id="dropGoldInput" min="0" value="50" />
           </div>
-          <div class="field">
-            <label>Gift Item Name</label>
-            <input type="text" id="dropGiftInput" placeholder="e.g. Royal Rose" />
-          </div>
-          <button class="btn btn-primary" onclick="publishGiftDrop()">Drop Gift to All Users</button>
+          <button type="button" class="btn btn-primary" onclick="publishGiftDrop()">Drop Gift to All Users</button>
+          <div id="adminDropMsg" class="msg"></div>
         </div>
       </div>
 
-      <button class="btn btn-danger" onclick="logout()">Logout Admin</button>
+      <button type="button" class="btn btn-danger" onclick="logout()">Logout Admin</button>
     </div>
   </div>
 
@@ -2689,34 +2476,22 @@
     const DROP_KEY = "sgmplay_permanent_drop_v1";
     const ROOMS_KEY = "sgmplay_permanent_rooms_v1";
     const ACTIVE_ROOM_ID_KEY = "sgmplay_permanent_active_room_id_v1";
-    const RELS_KEY = "sgmplay_permanent_rels_v1";
 
     const SELECTED_GAMES = [
-      { id: "Jackaroo", name: "Jackaroo", subtitle: "Board & Dice • Win = 2x Gold", icon: "🎲", img: "../ASSETS/images/game_jackaroo.png", cardClass: "ribbon-card-jackaroo" },
-      { id: "UNO", name: "UNO", subtitle: "Fast Card Clash • Win = 2x Gold", icon: "🃏", img: "../ASSETS/images/game_uno.png", cardClass: "ribbon-card-uno" },
-      { id: "Bingo", name: "Bingo", subtitle: "Number Draw • Win = 2x Gold", icon: "🔢", img: "../ASSETS/images/game_bingo.png", cardClass: "ribbon-card-bingo" }
+      { id: "Jackaroo", name: "Jackaroo", subtitle: "Board & Dice • Win = 2x Gold", icon: "🎲", cardClass: "ribbon-card-jackaroo" },
+      { id: "UNO", name: "UNO", subtitle: "Fast Card Clash • Win = 2x Gold", icon: "🃏", cardClass: "ribbon-card-uno" },
+      { id: "Bingo", name: "Bingo", subtitle: "Number Draw • Win = 2x Gold", icon: "🔢", cardClass: "ribbon-card-bingo" }
     ];
 
     const GIFTS = [
-      { id: "cheer", name: "Cheer", icon: "📣", img: "../ASSETS/images/cheer.png", cost: 110, receiverGold: 19, receiverCharm: 22, actualReturnMax: 55, showMax: 550, chance: 0.45 },
-      { id: "cake", name: "Birthday Cake", icon: "🎂", img: "../ASSETS/images/cake.png", cost: 300, receiverGold: 55, receiverCharm: 60, actualReturnMax: 160, showMax: 1500, chance: 0.5 },
-      { id: "love_letter", name: "Love Letter", icon: "💌", img: "../ASSETS/images/love_letter.png", cost: 200, receiverGold: 36, receiverCharm: 40, actualReturnMax: 100, showMax: 1500, chance: 0.45 },
-      { id: "flower_basket", name: "Flower Basket", icon: "🧺", img: "../ASSETS/images/flower_basket.png", cost: 520, receiverGold: 95, receiverCharm: 104, actualReturnMax: 260, showMax: 1500, chance: 0.5 },
-      { id: "moon_pillow", name: "Moon Pillow", icon: "🌙", img: "../ASSETS/images/moon_pillow.png", cost: 120, receiverGold: 22, receiverCharm: 24, actualReturnMax: 60, showMax: 600, chance: 0.45 },
-      { id: "deepsea_treasure", name: "Deepsea Treasure", icon: "💎", img: "../ASSETS/images/deepsea_treasure.png", cost: 999, receiverGold: 180, receiverCharm: 200, actualReturnMax: 500, showMax: 1500, chance: 0.55 },
-      { id: "lemon_cocktail", name: "Lemon Cocktail", icon: "🍋", img: "../ASSETS/images/lemon_cocktail.png", cost: 188, receiverGold: 34, receiverCharm: 38, actualReturnMax: 94, showMax: 900, chance: 0.45 },
-      { id: "supporting_you", name: "Supporting You", icon: "💜", img: "../ASSETS/images/supporting_you.png", cost: 520, receiverGold: 95, receiverCharm: 104, actualReturnMax: 260, showMax: 1500, chance: 0.5 },
-      { id: "rakhi", name: "Rakhi", icon: "🧵", img: "../ASSETS/images/rakhi.png", cost: 150, receiverGold: 27, receiverCharm: 30, actualReturnMax: 75, showMax: 750, chance: 0.45 },
-      { id: "chocolate", name: "Chocolate", icon: "🍫", img: "../ASSETS/images/chocolate.png", cost: 120, receiverGold: 22, receiverCharm: 24, actualReturnMax: 60, showMax: 600, chance: 0.45 },
-      { id: "beer", name: "Beer", icon: "🍺", img: "../ASSETS/images/beer.png", cost: 120, receiverGold: 22, receiverCharm: 24, actualReturnMax: 60, showMax: 600, chance: 0.45 },
-      { id: "mojito", name: "Mojito", icon: "🍹", img: "../ASSETS/images/mojito.png", cost: 220, receiverGold: 40, receiverCharm: 44, actualReturnMax: 110, showMax: 1100, chance: 0.45 },
-      { id: "sailing_ship", name: "Sailing Ship", icon: "🚢", img: "../ASSETS/images/sailing_ship.png", cost: 200, receiverGold: 36, receiverCharm: 40, actualReturnMax: 100, showMax: 1000, chance: 0.45 },
-      { id: "finger_heart", name: "Finger Heart", icon: "🫰", img: "../ASSETS/images/finger_heart.png", cost: 90, receiverGold: 16, receiverCharm: 18, actualReturnMax: 45, showMax: 450, chance: 0.45 },
-      { id: "flame_wolf", name: "Flame Wolf", icon: "🐺", img: "../ASSETS/images/flame_wolf.png", cost: 999, receiverGold: 180, receiverCharm: 200, actualReturnMax: 500, showMax: 1500, chance: 0.55 },
-      { id: "ice_cola", name: "Ice Cola", icon: "🥤", img: "../ASSETS/images/ice_cola.png", cost: 150, receiverGold: 27, receiverCharm: 30, actualReturnMax: 75, showMax: 750, chance: 0.45 },
-      { id: "heart", name: "Heart", icon: "❤️", img: "../ASSETS/images/heart.png", cost: 520, receiverGold: 95, receiverCharm: 104, actualReturnMax: 260, showMax: 1500, chance: 0.5 },
-      { id: "big_white", name: "Big White", icon: "🤍", img: "../ASSETS/images/big_white.png", cost: 150, receiverGold: 27, receiverCharm: 30, actualReturnMax: 75, showMax: 750, chance: 0.45 },
-      { id: "samosa", name: "Samosa", icon: "🥟", img: "../ASSETS/images/samosa.png", cost: 120, receiverGold: 22, receiverCharm: 24, actualReturnMax: 60, showMax: 600, chance: 0.45 }
+      { id: "cheer", name: "Cheer", icon: "📣", cost: 110, receiverGold: 22, receiverCharm: 24 },
+      { id: "cake", name: "Birthday Cake", icon: "🎂", cost: 300, receiverGold: 60, receiverCharm: 65 },
+      { id: "love_letter", name: "Love Letter", icon: "💌", cost: 200, receiverGold: 40, receiverCharm: 45 },
+      { id: "flower_basket", name: "Flower Basket", icon: "🧺", cost: 520, receiverGold: 105, receiverCharm: 115 },
+      { id: "deepsea_treasure", name: "Deepsea Treasure", icon: "💎", cost: 999, receiverGold: 200, receiverCharm: 220 },
+      { id: "finger_heart", name: "Finger Heart", icon: "🫰", cost: 90, receiverGold: 18, receiverCharm: 20 },
+      { id: "heart", name: "Heart", icon: "❤️", cost: 520, receiverGold: 105, receiverCharm: 115 },
+      { id: "samosa", name: "Samosa", icon: "🥟", cost: 120, receiverGold: 24, receiverCharm: 26 }
     ];
 
     let selectedPackIndex = 0;
@@ -2728,7 +2503,6 @@
     let bingoBoardNums = generateBingoBoard();
     let bingoMarked = new Set();
     let comboCount = 1;
-    let giftFxEnabled = true;
 
     let vrTopTab = "All";
     let vrSubFilter = null;
@@ -2736,10 +2510,8 @@
     let vrInsideStage = false;
     let threeDotMenuOpen = false;
     let roomSettingsOpen = false;
-    let partnerSeatSubOpen = false;
     let emojiStripOpen = false;
     let qtyMenuOpen = false;
-    let auctionSubMode = "Bidding";
     let pickedRoomGameName = "Oh My Card";
     let gameTableEntered = false;
     let ytCustomTitle = "";
@@ -2752,34 +2524,6 @@
     let giftTargetUser = null;
     let ownerTargetMemberId = null;
 
-    function migrateLegacyStorageOnce() {
-      const legacyUserKeys = ["sgmplay_step5_users_v1", "sgmplay_step4_users_v1", "sgmplay_step3_users_v1"];
-      const currentUsers = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
-      const byEmail = new Map(currentUsers.map(u => [u.email, u]));
-      const byId = new Set(currentUsers.map(u => String(u.id)));
-      let added = false;
-
-      legacyUserKeys.forEach(k => {
-        const arr = JSON.parse(localStorage.getItem(k) || "[]");
-        arr.forEach(u => {
-          if (!u || !u.email || byEmail.has(u.email)) return;
-          let uid = String(u.id || "");
-          if (!uid || byId.has(uid)) {
-            let nextNum = 100001;
-            while (byId.has(String(nextNum))) nextNum++;
-            uid = String(nextNum);
-          }
-          byId.add(uid);
-          byEmail.set(u.email, { ...u, id: uid });
-          added = true;
-        });
-      });
-
-      if (added) {
-        localStorage.setItem(USERS_KEY, JSON.stringify(Array.from(byEmail.values())));
-      }
-    }
-
     function generateBingoBoard() {
       const pool = Array.from({ length: 75 }, (_, i) => i + 1);
       for (let i = pool.length - 1; i > 0; i--) {
@@ -2791,8 +2535,7 @@
 
     function defaultConfig() {
       return {
-        upiId: "",
-        qrRef: "Editable in Admin",
+        upiId: "sgmplay@upi",
         packs: [
           { label: "Starter Pack", price: 100, gold: 100 },
           { label: "Value Pack", price: 500, gold: 550 }
@@ -2839,19 +2582,10 @@
         level: Math.max(1, parseInt(level, 10) || 1),
         fans: Math.max(0, parseInt(fans, 10) || 0),
         mode: "Normal",
-        backgroundName: "SGMplay",
-        coverDataUrl: "",
-        ownerPartnerSeatEnabled: false,
-        normalPartnerSeatEnabled: true,
-        passwordCode: "",
         micOrder: false,
         micQueue: [],
         announcement: "Welcome to SGMplay Voice Room!",
-        highQuality: true,
         banTextChat: false,
-        banPhotoChat: false,
-        banRedPacket: false,
-        passwordEnabled: false,
         ownerId,
         ownerName,
         permanentPaid,
@@ -2907,18 +2641,9 @@
         ...(r || {}),
         mode: ["Normal", "Auction", "Video", "Games"].includes(r?.mode) ? r.mode : "Normal",
         tag: ["Friends", "Music", "Game", "Chats"].includes(r?.tag) ? r.tag : "Friends",
-        backgroundName: r?.backgroundName || "SGMplay",
-        coverDataUrl: r?.coverDataUrl || "",
-        ownerPartnerSeatEnabled: Boolean(r?.ownerPartnerSeatEnabled),
-        normalPartnerSeatEnabled: r?.normalPartnerSeatEnabled !== false,
-        passwordCode: r?.passwordCode || "",
         micOrder: Boolean(r?.micOrder),
         micQueue: Array.isArray(r?.micQueue) ? r.micQueue : [],
-        highQuality: r?.highQuality !== false,
         banTextChat: Boolean(r?.banTextChat),
-        banPhotoChat: Boolean(r?.banPhotoChat),
-        banRedPacket: Boolean(r?.banRedPacket),
-        passwordEnabled: Boolean(r?.passwordEnabled),
         ownerId: r?.ownerId || currentUser?.id || "100001",
         ownerName: r?.ownerName || currentUser?.name || "Room Owner",
         permanentPaid: Boolean(r?.permanentPaid),
@@ -2931,10 +2656,6 @@
         seats: createSeatsArray(r?.seats || []),
         chats: Array.isArray(r?.chats) ? r.chats : []
       };
-      if (merged.ownerId && !merged.seats[0].holderId) {
-        merged.seats[0].holderId = merged.ownerId;
-        merged.seats[0].holderName = merged.ownerName;
-      }
       if (merged.ownerId && !merged.activeRoomUserIds.includes(merged.ownerId)) {
         merged.activeRoomUserIds.push(merged.ownerId);
       }
@@ -3019,56 +2740,7 @@
       localStorage.setItem(DROP_KEY, JSON.stringify(drop));
     }
 
-    function getRelations() {
-      return JSON.parse(localStorage.getItem(RELS_KEY) || "[]");
-    }
-
-    function saveRelations(rels) {
-      localStorage.setItem(RELS_KEY, JSON.stringify(rels));
-    }
-
-    function syncVipExpirations(users) {
-      const now = Date.now();
-      let changed = false;
-      users.forEach(u => {
-        if (u.vipActive && u.vipExpiresAt && now >= u.vipExpiresAt) {
-          u.vipActive = false;
-          u.vipTier = null;
-          u.vipExpiresAt = null;
-          changed = true;
-        }
-      });
-      if (changed) saveUsers(users);
-      return users;
-    }
-
-    function playChime(type = "gift") {
-      if (!giftFxEnabled) return;
-      try {
-        const audioPath = type === "win" ? "../ASSETS/sounds/win.mp3" : "../ASSETS/sounds/gift.mp3";
-        const snd = new Audio(audioPath);
-        snd.volume = 0.35;
-        snd.play().catch(() => {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(type === "win" ? 780 : 660, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(type === "win" ? 1170 : 990, ctx.currentTime + 0.16);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.21);
-        });
-      } catch (_) {}
-    }
-
-    function triggerGiftPopup(icon, title, sub, soundType = "gift") {
-      playChime(soundType);
-      if (!giftFxEnabled) return;
+    function triggerGiftPopup(icon, title, sub) {
       const pop = document.getElementById("giftAnimationPop");
       document.getElementById("popIcon").textContent = icon;
       document.getElementById("popTitle").textContent = title;
@@ -3132,10 +2804,7 @@
         charm: 0,
         vipActive: false,
         vipTier: null,
-        vipExpiresAt: null,
-        growthPts: 0,
-        uniqueId: null,
-        gifts: []
+        vipExpiresAt: null
       };
 
       users.push(newUser);
@@ -3160,7 +2829,7 @@
         return;
       }
 
-      const users = syncVipExpirations(getUsers());
+      const users = getUsers();
       const user = users.find(u => u.email.toLowerCase() === email && u.pass === pass);
       if (!user) {
         showMsg("authMsg", "Invalid Gmail or password.", "err");
@@ -3171,7 +2840,6 @@
       vrInsideStage = false;
       threeDotMenuOpen = false;
       roomSettingsOpen = false;
-      partnerSeatSubOpen = false;
       switchMemberTab("home");
       renderSession();
     }
@@ -3179,8 +2847,12 @@
     function handleForgot(e) {
       e.preventDefault();
       const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
-      showMsg("authMsg", `If ${email} is registered, a reset link will be sent via Gmail.`);
-      e.target.reset();
+      const user = getUsers().find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        showMsg("authMsg", "No account found with this Gmail.", "err");
+        return;
+      }
+      showMsg("authMsg", `Account ID: ${user.id} • Password: ${user.pass}`);
     }
 
     function switchMemberTab(tab) {
@@ -3202,7 +2874,7 @@
     function openEventsInfo() {
       const drop = getDrop();
       if (drop && drop.active) {
-        triggerGiftPopup("🎁", drop.title, `+${drop.gold} Gold drop available`, "gift");
+        triggerGiftPopup("🎁", drop.title, `+${drop.gold} Gold drop available`);
       } else {
         switchMemberTab("wallet");
       }
@@ -3261,7 +2933,7 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       if (!session || session.role !== "member") return;
 
-      const users = syncVipExpirations(getUsers());
+      const users = getUsers();
       const user = users.find(u => u.id === session.id);
       if (!user) return;
 
@@ -3281,7 +2953,6 @@
         vrInsideStage = true;
         threeDotMenuOpen = false;
         roomSettingsOpen = false;
-        partnerSeatSubOpen = false;
         showMsg("roomStatusMsg", "Permanent room opened — koi extra Gold nahi laga.");
         renderMemberViews();
         return;
@@ -3315,7 +2986,6 @@
       vrInsideStage = true;
       threeDotMenuOpen = false;
       roomSettingsOpen = false;
-      partnerSeatSubOpen = false;
       showMsg("roomStatusMsg", "2999 Gold paid once — ye room ab hamesha aapki ID par permanent rahega.");
       renderMemberViews();
     }
@@ -3341,32 +3011,6 @@
       renderMemberViews();
     }
 
-    function enterRoomVerified(r, user) {
-      if (r.passwordEnabled && r.passwordCode && !isRoomOwnerOrAdmin(r, user.id)) {
-        const entered = prompt("Private Room: Enter room password:");
-        if (entered !== r.passwordCode) {
-          showMsg("lobbyStatusMsg", "Galat password — private room mein entry nahi mili.", "err");
-          return;
-        }
-      }
-
-      if (!r.joinedUserIds.includes(user.id)) r.joinedUserIds.push(user.id);
-      if (!r.activeRoomUserIds.includes(user.id)) r.activeRoomUserIds.push(user.id);
-      r.recentUserIds = [user.id, ...r.recentUserIds.filter(id => id !== user.id)];
-      if (!r.contributions[user.id]) {
-        r.contributions[user.id] = { userId: user.id, name: user.name, daily: 0, weekly: 0, total: 0 };
-      }
-      r.chats.push({ text: `🔔 system: ${user.name} (${user.id}) entered` });
-      saveRooms(getRooms(user).map(item => (item.roomId === r.roomId ? r : item)));
-      localStorage.setItem(ACTIVE_ROOM_ID_KEY, r.roomId);
-      vrInsideStage = true;
-      threeDotMenuOpen = false;
-      roomSettingsOpen = false;
-      partnerSeatSubOpen = false;
-      gameTableEntered = false;
-      renderMemberViews();
-    }
-
     function joinRoomById(roomId) {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
@@ -3375,7 +3019,21 @@
       const rooms = getRooms(user);
       const r = rooms.find(x => x.roomId === roomId);
       if (!r) return;
-      enterRoomVerified(r, user);
+
+      if (!r.joinedUserIds.includes(user.id)) r.joinedUserIds.push(user.id);
+      if (!r.activeRoomUserIds.includes(user.id)) r.activeRoomUserIds.push(user.id);
+      r.recentUserIds = [user.id, ...r.recentUserIds.filter(id => id !== user.id)];
+      if (!r.contributions[user.id]) {
+        r.contributions[user.id] = { userId: user.id, name: user.name, daily: 0, weekly: 0, total: 0 };
+      }
+      r.chats.push({ text: `🔔 system: ${user.name} (${user.id}) entered` });
+      saveRooms(rooms);
+      localStorage.setItem(ACTIVE_ROOM_ID_KEY, r.roomId);
+      vrInsideStage = true;
+      threeDotMenuOpen = false;
+      roomSettingsOpen = false;
+      gameTableEntered = false;
+      renderMemberViews();
     }
 
     function onHeartFollowJoinClick() {
@@ -3409,7 +3067,10 @@
       const users = getUsers();
       const room = getActiveRoom(user);
 
-      const activeIds = Array.from(new Set([...(room.activeRoomUserIds || []), ...room.seats.filter(s => s.holderId).map(s => s.holderId)]));
+      const activeIds = Array.from(new Set([
+        ...(room.activeRoomUserIds || []),
+        ...room.seats.filter(s => s.holderId).map(s => s.holderId)
+      ]));
       document.getElementById("riCoverAvatar").textContent = (room.title || "SG").slice(0, 2).toUpperCase();
       document.getElementById("riTitle").textContent = room.title;
       document.getElementById("riOwnerId").textContent = room.ownerId;
@@ -3441,12 +3102,12 @@
       document.getElementById("roomInfoModal").classList.add("hidden");
     }
 
+    // Leave active seat/session cleanly while keeping room active in storage for other IDs
     function exitToRoomLobby() {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       if (user) {
         const room = getActiveRoom(user);
-        room.activeRoomUserIds = (room.activeRoomUserIds || []).filter(id => id !== user.id || id === room.ownerId);
         room.seats.forEach(s => {
           if (s.seatNo !== 1 && s.holderId === user.id) {
             s.holderId = null;
@@ -3459,7 +3120,6 @@
       vrInsideStage = false;
       threeDotMenuOpen = false;
       roomSettingsOpen = false;
-      partnerSeatSubOpen = false;
       closeSeatActionSheet();
       closeMemberCardModal();
       closeRoomInfoModal();
@@ -3479,7 +3139,6 @@
 
     function openRoomSettingsPage() {
       threeDotMenuOpen = false;
-      partnerSeatSubOpen = false;
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
@@ -3499,38 +3158,13 @@
       renderMemberViews();
     }
 
-    function openPartnerSeatSubPage() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const user = getUsers().find(u => u.id === session?.id);
-      const room = getActiveRoom(user);
-      if (!isRoomOwnerOrAdmin(room, user?.id)) {
-        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin hi Partner Seat badal sakta hai.", "err");
-        return;
-      }
-      roomSettingsOpen = false;
-      partnerSeatSubOpen = true;
-      renderMemberViews();
-    }
-
-    function closePartnerSeatSubPage() {
-      partnerSeatSubOpen = false;
-      roomSettingsOpen = true;
-      renderMemberViews();
-    }
-
-    function savePartnerSeatToggles() {
+    function saveRoomSettingsState() {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
       const room = getActiveRoom(user);
       if (!isRoomOwnerOrAdmin(room, user?.id)) return;
 
-      room.ownerPartnerSeatEnabled = document.getElementById("psOwnerToggle").checked;
-      room.normalPartnerSeatEnabled = document.getElementById("psNormalToggle").checked;
-      if (!room.ownerPartnerSeatEnabled) {
-        room.seats[15].holderId = null;
-        room.seats[15].holderName = "";
-        room.seats[15].muted = false;
-      }
+      room.banTextChat = document.getElementById("rsetBanChatToggle").checked;
       saveActiveRoom(room);
       renderMemberViews();
     }
@@ -3547,71 +3181,6 @@
       const nextTitle = prompt("Enter room title:", room.title || "");
       if (nextTitle && nextTitle.trim()) {
         room.title = nextTitle.trim();
-        saveActiveRoom(room);
-        renderMemberViews();
-      }
-    }
-
-    function triggerCoverPhotoUpload() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const user = getUsers().find(u => u.id === session?.id);
-      const room = getActiveRoom(user);
-      if (!isRoomOwnerOrAdmin(room, user?.id)) {
-        showMsg("roomStatusMsg", "Sirf Room Owner ya Room Admin cover upload kar sakta hai.", "err");
-        return;
-      }
-      document.getElementById("coverPhotoFileInput").click();
-    }
-
-    function handleCoverPhotoUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-        const user = getUsers().find(u => u.id === session?.id);
-        const room = getActiveRoom(user);
-        if (!isRoomOwnerOrAdmin(room, user?.id)) return;
-        room.coverDataUrl = String(reader.result || "");
-        room.chats.push({ text: `🖼️ ${user?.name || "Admin"} updated room cover photo` });
-        saveActiveRoom(room);
-        showMsg("roomStatusMsg", "Room cover photo updated.");
-        renderMemberViews();
-      };
-      reader.readAsDataURL(file);
-      e.target.value = "";
-    }
-
-    function saveRoomSettingsState() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const user = getUsers().find(u => u.id === session?.id);
-      const room = getActiveRoom(user);
-      if (!isRoomOwnerOrAdmin(room, user?.id)) return;
-
-      room.highQuality = document.getElementById("rsetHqToggle").checked;
-      room.banTextChat = document.getElementById("rsetBanChatToggle").checked;
-      room.banPhotoChat = document.getElementById("rsetBanPhotoToggle").checked;
-      room.banRedPacket = document.getElementById("rsetBanRedToggle").checked;
-      room.passwordEnabled = document.getElementById("rsetPassToggle").checked;
-      if (room.passwordEnabled && !room.passwordCode) {
-        const code = prompt("Set room password:");
-        if (code && code.trim()) room.passwordCode = code.trim();
-        else room.passwordEnabled = false;
-      }
-      saveActiveRoom(room);
-      renderMemberViews();
-    }
-
-    function setRoomPasswordPrompt() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const user = getUsers().find(u => u.id === session?.id);
-      const room = getActiveRoom(user);
-      if (!isRoomOwnerOrAdmin(room, user?.id)) return;
-
-      const code = prompt("Enter room password (leave blank to clear):", room.passwordCode || "");
-      if (code !== null) {
-        room.passwordCode = code.trim();
-        room.passwordEnabled = Boolean(room.passwordCode);
         saveActiveRoom(room);
         renderMemberViews();
       }
@@ -3648,19 +3217,6 @@
       renderMemberViews();
     }
 
-    function cycleRoomBackground() {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const user = getUsers().find(u => u.id === session?.id);
-      const room = getActiveRoom(user);
-      if (!isRoomOwnerOrAdmin(room, user?.id)) return;
-
-      const bgs = ["SGMplay", "Royal Night", "Emerald Arena", "Neon Lounge"];
-      const idx = bgs.indexOf(room.backgroundName || "SGMplay");
-      room.backgroundName = bgs[(idx + 1) % bgs.length];
-      saveActiveRoom(room);
-      renderMemberViews();
-    }
-
     function setRoomMode(mode) {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const user = getUsers().find(u => u.id === session?.id);
@@ -3673,7 +3229,6 @@
       }
       room.mode = mode;
       roomSettingsOpen = false;
-      partnerSeatSubOpen = false;
       gameTableEntered = false;
       room.chats.push({ text: `🔔 system: Owner/Admin changed mode to ${mode}` });
       saveActiveRoom(room);
@@ -3694,16 +3249,6 @@
       renderMemberViews();
     }
 
-    function setAuctionSubMode(sub) {
-      auctionSubMode = sub;
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const user = getUsers().find(u => u.id === session?.id);
-      const room = getActiveRoom(user);
-      room.chats.push({ text: `🔔 system: Switched to ${sub} mode` });
-      saveActiveRoom(room);
-      renderMemberViews();
-    }
-
     function promptAddYoutubeVideo() {
       const title = prompt("Enter YouTube video title or link:");
       if (!title) return;
@@ -3719,12 +3264,6 @@
     function pickRoomGame(gameName) {
       pickedRoomGameName = gameName;
       renderMemberViews();
-    }
-
-    function selectGameSubMode(el) {
-      document.querySelectorAll(".game-mode-chip").forEach(c => c.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById("activeGameTableSub").textContent = el.textContent.trim();
     }
 
     function confirmEnterGameTable() {
@@ -3747,7 +3286,6 @@
         saveActiveRoom(room);
       }
       roomSettingsOpen = false;
-      partnerSeatSubOpen = false;
       gameTableEntered = false;
       switchMemberTab("room");
       vrInsideStage = true;
@@ -3777,14 +3315,8 @@
     }
 
     function funcGiftSounds() {
-      playChime("gift");
       threeDotMenuOpen = false;
-      showMsg("roomStatusMsg", "Gift sounds preview played.");
-    }
-
-    function funcReportRoom() {
-      threeDotMenuOpen = false;
-      showMsg("roomStatusMsg", "Room report submitted.");
+      triggerGiftPopup("🎵", "Gift Sound", "Sound effect active");
     }
 
     function toggleSpeakerMute() {
@@ -3816,7 +3348,7 @@
       }
       room.micOrder = !room.micOrder;
       room.chats.push({
-        text: `🔔 system: ${room.micOrder ? "Admin enabled Mic Request (Mic Order ON)" : "Mic Order turned OFF"}`
+        text: `🔔 system: ${room.micOrder ? "Admin enabled Mic Order" : "Mic Order turned OFF"}`
       });
       saveActiveRoom(room);
       closeRoomToolbox();
@@ -3846,7 +3378,7 @@
               ${isStaff ? `<button type="button" class="btn btn-ok btn-sm" onclick="approveQueueUser('${q.userId}')">Seat</button>` : `<span style="font-size:11px;color:#64748b;">Waiting</span>`}
             </div>
           `).join("")
-        : `<div style="text-align:center;padding:24px 8px;color:#64748b;">🛋️<br/>No one is queuing for the mic</div>`;
+        : `<div style="text-align:center;padding:20px 8px;color:#64748b;">No one is queuing for the mic</div>`;
 
       const actionWrap = document.getElementById("mqActionButtons");
       actionWrap.innerHTML = alreadyQueued
@@ -3869,7 +3401,6 @@
       const room = getActiveRoom(user);
       if (!room.micQueue.some(q => q.userId === user.id)) {
         room.micQueue.push({ userId: user.id, name: user.name });
-        room.chats.push({ text: `🔔 system: ${user.name} requested mic seat` });
         saveActiveRoom(room);
       }
       openMicQueueModal();
@@ -3894,7 +3425,7 @@
       if (!isRoomOwnerOrAdmin(room, me?.id)) return;
 
       const targetUser = getUsers().find(u => u.id === targetUserId);
-      const freeSeat = room.seats.find(s => s.seatNo > 1 && s.seatNo < 16 && !s.locked && !s.holderId);
+      const freeSeat = room.seats.find(s => s.seatNo > 1 && !s.locked && !s.holderId);
       if (!targetUser || !freeSeat) {
         showMsg("roomStatusMsg", "Koi empty seat available nahi hai.", "err");
         return;
@@ -3903,7 +3434,6 @@
       freeSeat.holderId = targetUser.id;
       freeSeat.holderName = targetUser.name;
       room.micQueue = room.micQueue.filter(q => q.userId !== targetUserId);
-      room.chats.push({ text: `🔔 system: ${targetUser.name} seated on Seat ${freeSeat.seatNo}` });
       saveActiveRoom(room);
       openMicQueueModal();
       renderMemberViews();
@@ -4092,6 +3622,7 @@
       renderMemberViews();
     }
 
+    // All accounts in the room (plus other registered IDs in this browser) appear as gift targets
     function getRoomPeerRecipients(room, meId, allUsers) {
       const candidateIds = Array.from(new Set([
         room.ownerId,
@@ -4158,8 +3689,8 @@
           : null;
         closeMemberCardModal();
       } else if (!giftTargetUser) {
-        const otherInRoom = getRoomPeerRecipients(room, me.id, allUsers)[0];
-        giftTargetUser = otherInRoom ? { id: otherInRoom.id, name: otherInRoom.name } : null;
+        const otherPeer = getRoomPeerRecipients(room, me.id, allUsers)[0];
+        giftTargetUser = otherPeer ? { id: otherPeer.id, name: otherPeer.name } : null;
       }
 
       drawerGiftQty = 1;
@@ -4210,7 +3741,7 @@
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       if (!session || session.role !== "member") return;
 
-      const users = syncVipExpirations(getUsers());
+      const users = getUsers();
       const sender = users.find(u => u.id === session.id);
       if (!sender) return;
 
@@ -4224,16 +3755,6 @@
 
       sender.gold -= totalCost;
       sender.charm = (sender.charm || 0) + Math.floor(totalCost / 5);
-      if (sender.vipActive) {
-        sender.growthPts = (sender.growthPts || 0) + Math.floor(totalCost / 100);
-      }
-
-      const safeMax = Math.min(gift.actualReturnMax * drawerGiftQty, Math.floor(totalCost * 0.54));
-      let luckyGold = 0;
-      if (Math.random() <= gift.chance && safeMax > 0) {
-        luckyGold = Math.floor(Math.random() * (safeMax + 1));
-        sender.gold += luckyGold;
-      }
 
       let receiverLabel = "Room";
       if (giftTargetUser?.id && giftTargetUser.id !== sender.id) {
@@ -4243,8 +3764,6 @@
           const gainedCharm = Math.max(1, gift.receiverCharm * drawerGiftQty);
           rec.gold = (rec.gold || 0) + gainedGold;
           rec.charm = (rec.charm || 0) + gainedCharm;
-          rec.gifts = rec.gifts || [];
-          rec.gifts.push(`${gift.name} x${drawerGiftQty} (from ${sender.name})`);
           receiverLabel = `${rec.name} (${rec.id})`;
         }
       }
@@ -4254,7 +3773,7 @@
       const room = getActiveRoom(sender);
       addPermanentContribution(room, sender, totalCost);
       room.chats.push({
-        text: `🎁 ${sender.name} (${sender.id}) sent ${gift.name} x${drawerGiftQty} to ${receiverLabel} (${totalCost} G)${luckyGold > 0 ? ` • Lucky +${luckyGold} G` : ""}`
+        text: `🎁 ${sender.name} (${sender.id}) sent ${gift.name} x${drawerGiftQty} to ${receiverLabel} (${totalCost} G)`
       });
       saveActiveRoom(room);
 
@@ -4262,8 +3781,7 @@
       triggerGiftPopup(
         gift.icon,
         `Sent ${gift.name} x${drawerGiftQty} to ${receiverLabel}!`,
-        luckyGold > 0 ? `Lucky Return: +${luckyGold} G` : `Contrib +${totalCost} G • Charm +${Math.floor(totalCost / 5)}`,
-        "gift"
+        `Contrib +${totalCost} G • Charm +${Math.floor(totalCost / 5)}`
       );
       renderMemberViews();
     }
@@ -4331,9 +3849,6 @@
       const seat = room.seats.find(s => s.seatNo === actionSeatNo);
       if (seat) {
         seat.muted = !seat.muted;
-        room.chats.push({
-          text: `🔔 system: ${seat.holderName || "Seat " + seat.seatNo} ${seat.muted ? "muted" : "unmuted"} by admin`
-        });
         saveActiveRoom(room);
       }
       closeSeatActionSheet();
@@ -4393,7 +3908,7 @@
 
       const room = getActiveRoom(user);
       if (room.banTextChat && !isRoomOwnerOrAdmin(room, user.id)) {
-        showMsg("roomStatusMsg", "Text chat is currently banned in this room.", "err");
+        showMsg("roomStatusMsg", "Text chat is banned in this room.", "err");
         return;
       }
 
@@ -4436,8 +3951,8 @@
       const roomPlayers = Math.min(4, Math.max(1, roomPlayerIds.size));
       document.getElementById("bingoPlayerCount").textContent = scope === "room" ? String(roomPlayers) : "4";
       document.getElementById("gameScopeNote").textContent = scope === "room"
-        ? `Room Only active (Room #${room.roomId}): auto-matching off; up to 4 room players compete.`
-        : "Lobby Auto-Match active: matched with lobby table.";
+        ? `Room Only active (Room #${room.roomId}): room players compete.`
+        : "Lobby Auto-Match active.";
     }
 
     function playCardBoardGame() {
@@ -4457,18 +3972,15 @@
         return;
       }
 
-      const scope = document.getElementById("gamePlayScope").value;
       const won = Math.random() >= 0.5;
       if (won) {
-        const payout = stake * 2;
         user.gold += stake;
         saveUsers(users);
-        playChime("win");
-        showMsg("gameResultMsg", `${selectedGame} (${scope === "room" ? "Room Only" : "Lobby"}): You WON 2x Gold (+${payout} G total payout)!`);
+        showMsg("gameResultMsg", `${selectedGame}: You WON 2x Gold (+${stake * 2} G payout)!`);
       } else {
         user.gold -= stake;
         saveUsers(users);
-        showMsg("gameResultMsg", `${selectedGame} (${scope === "room" ? "Room Only" : "Lobby"}): Round lost (-${stake} G stake).`, "err");
+        showMsg("gameResultMsg", `${selectedGame}: Round lost (-${stake} G stake).`, "err");
       }
 
       renderMemberViews();
@@ -4512,12 +4024,624 @@
         return;
       }
 
-      const payout = stake * 2;
       user.gold += stake;
       saveUsers(users);
-      playChime("win");
       bingoCalled = [];
       bingoMarked.clear();
       bingoBoardNums = generateBingoBoard();
       document.getElementById("bingoCalledNum").textContent = "-";
-      showMsg("gameResultMsg
+      showMsg("gameResultMsg", `Bingo! Won 2x Gold (+${stake * 2} G payout)!`);
+      renderMemberViews();
+    }
+
+    function selectPack(idx) {
+      selectedPackIndex = idx;
+      renderMemberViews();
+    }
+
+    function submitUtrRequest() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (!session || session.role !== "member") return;
+
+      const utr = document.getElementById("utrInput").value.trim();
+      if (!utr) {
+        showMsg("walletMsg", "Please enter a valid UTR number.", "err");
+        return;
+      }
+
+      const reqs = getRequests();
+      if (reqs.some(r => r.utr.toLowerCase() === utr.toLowerCase())) {
+        showMsg("walletMsg", "This UTR has already been submitted.", "err");
+        return;
+      }
+
+      const user = getUsers().find(u => u.id === session.id);
+      const pack = getConfig().packs[selectedPackIndex] || getConfig().packs[0];
+
+      reqs.push({
+        id: "REQ-" + Date.now(),
+        userId: user.id,
+        userName: user.name,
+        packLabel: pack.label,
+        price: pack.price,
+        gold: pack.gold,
+        utr,
+        status: "Pending"
+      });
+      saveRequests(reqs);
+      document.getElementById("utrInput").value = "";
+      showMsg("walletMsg", "Payment request submitted! Waiting for Admin approval.");
+      renderMemberViews();
+    }
+
+    function publishGiftDrop() {
+      const title = document.getElementById("dropTitleInput").value.trim() || "SGMplay Gift Drop";
+      const gold = Math.max(0, parseInt(document.getElementById("dropGoldInput").value, 10) || 0);
+      saveDrop({ id: "DROP-" + Date.now(), title, gold, active: true });
+      showMsg("adminDropMsg", `Gift drop "${title}" (+${gold} Gold) sent to all members.`);
+      renderMemberViews();
+    }
+
+    function claimGiftDrop() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (!session || session.role !== "member") return;
+
+      const drop = getDrop();
+      if (!drop || !drop.active) return;
+
+      const users = getUsers();
+      const user = users.find(u => u.id === session.id);
+      if (!user) return;
+
+      user.gold = (user.gold || 0) + (drop.gold || 0);
+      saveUsers(users);
+      triggerGiftPopup("🎁", drop.title, `+${drop.gold || 0} Gold claimed!`);
+      renderMemberViews();
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById("aTabGold").classList.toggle("active", tab === "gold");
+      document.getElementById("aTabRates").classList.toggle("active", tab === "rates");
+      document.getElementById("aTabVip").classList.toggle("active", tab === "vip");
+      document.getElementById("aTabDrop").classList.toggle("active", tab === "drop");
+
+      document.getElementById("aViewGold").classList.toggle("hidden", tab !== "gold");
+      document.getElementById("aViewRates").classList.toggle("hidden", tab !== "rates");
+      document.getElementById("aViewVip").classList.toggle("hidden", tab !== "vip");
+      document.getElementById("aViewDrop").classList.toggle("hidden", tab !== "drop");
+      renderAdminViews();
+    }
+
+    function approveRequest(reqId) {
+      const reqs = getRequests();
+      const req = reqs.find(r => r.id === reqId);
+      if (!req || req.status !== "Pending") return;
+
+      const users = getUsers();
+      const user = users.find(u => u.id === req.userId);
+      if (user) {
+        user.gold = (user.gold || 0) + req.gold;
+        saveUsers(users);
+      }
+
+      req.status = "Approved";
+      saveRequests(reqs);
+      renderAdminViews();
+    }
+
+    function rejectRequest(reqId) {
+      const reqs = getRequests();
+      const req = reqs.find(r => r.id === reqId);
+      if (!req || req.status !== "Pending") return;
+      req.status = "Rejected";
+      saveRequests(reqs);
+      renderAdminViews();
+    }
+
+    function findUserByIdOrName(users, query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return null;
+      return users.find(u => String(u.id).toLowerCase() === q) || users.find(u => String(u.name).toLowerCase() === q);
+    }
+
+    function adminAdjustGold(isAdd) {
+      const targetQuery = document.getElementById("gTargetId").value;
+      const amt = parseInt(document.getElementById("gAmount").value, 10);
+      if (!amt || amt <= 0) {
+        showMsg("adminGoldMsg", "Enter a valid positive Gold amount.", "err");
+        return;
+      }
+
+      const users = getUsers();
+      const user = findUserByIdOrName(users, targetQuery);
+      if (!user) {
+        showMsg("adminGoldMsg", "Member not found by ID or name.", "err");
+        return;
+      }
+
+      if (isAdd) {
+        user.gold = (user.gold || 0) + amt;
+        showMsg("adminGoldMsg", `Released +${amt} Gold to ${user.name} (ID: ${user.id}).`);
+      } else {
+        user.gold = Math.max(0, (user.gold || 0) - amt);
+        showMsg("adminGoldMsg", `Deducted ${amt} Gold from ${user.name} (ID: ${user.id}).`);
+      }
+      saveUsers(users);
+      renderAdminViews();
+    }
+
+    function savePricingConfig() {
+      const cfg = getConfig();
+      const upiId = document.getElementById("cfgUpiId").value.trim();
+      const p1Price = parseInt(document.getElementById("p1Price").value, 10);
+      const p1Gold = parseInt(document.getElementById("p1Gold").value, 10);
+      const p2Price = parseInt(document.getElementById("p2Price").value, 10);
+      const p2Gold = parseInt(document.getElementById("p2Gold").value, 10);
+
+      if (upiId) cfg.upiId = upiId;
+      if (p1Price > 0 && p1Gold > 0) cfg.packs[0] = { label: "Starter Pack", price: p1Price, gold: p1Gold };
+      if (p2Price > 0 && p2Gold > 0) cfg.packs[1] = { label: "Value Pack", price: p2Price, gold: p2Gold };
+
+      saveConfig(cfg);
+      showMsg("adminRatesMsg", "UPI and Gold pack rates saved.");
+      renderAdminViews();
+    }
+
+    function adminSetVip(enable) {
+      const targetQuery = document.getElementById("vTargetId").value;
+      const tier = document.getElementById("vTierSelect").value;
+      const days = parseInt(document.getElementById("vDaysInput").value, 10) || 0;
+
+      const users = getUsers();
+      const user = findUserByIdOrName(users, targetQuery);
+      if (!user) {
+        showMsg("adminVipMsg", "Member not found.", "err");
+        return;
+      }
+
+      if (!enable || days <= 0) {
+        user.vipActive = false;
+        user.vipTier = null;
+        user.vipExpiresAt = null;
+        showMsg("adminVipMsg", `VIP disabled for ${user.name} (ID: ${user.id}).`);
+      } else {
+        user.vipActive = true;
+        user.vipTier = tier;
+        user.vipExpiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
+        showMsg("adminVipMsg", `${tier} activated for ${user.name} (ID: ${user.id}) for ${days} days.`);
+      }
+      saveUsers(users);
+      renderAdminViews();
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      vrInsideStage = false;
+      threeDotMenuOpen = false;
+      roomSettingsOpen = false;
+      renderSession();
+    }
+
+    function renderSession() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      const authEl = document.getElementById("authSection");
+      const memberEl = document.getElementById("memberSection");
+      const adminEl = document.getElementById("adminSection");
+      const badgeEl = document.getElementById("modeBadge");
+
+      if (!session) {
+        authEl.classList.remove("hidden");
+        memberEl.classList.add("hidden");
+        adminEl.classList.add("hidden");
+        badgeEl.textContent = "Lobby Ready";
+        return;
+      }
+
+      if (session.role === "admin") {
+        authEl.classList.add("hidden");
+        memberEl.classList.add("hidden");
+        adminEl.classList.remove("hidden");
+        badgeEl.textContent = "Admin • 000001";
+        renderAdminViews();
+        return;
+      }
+
+      const user = getUsers().find(u => u.id === session.id);
+      if (!user) {
+        logout();
+        return;
+      }
+
+      authEl.classList.add("hidden");
+      memberEl.classList.remove("hidden");
+      adminEl.classList.add("hidden");
+      badgeEl.textContent = `${user.name} • ID ${user.id}`;
+      renderMemberViews();
+    }
+
+    function renderMemberViews() {
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (!session || session.role !== "member") return;
+
+      const allUsers = getUsers();
+      const user = allUsers.find(u => u.id === session.id);
+      if (!user) return;
+
+      const cfg = getConfig();
+      const drop = getDrop();
+      const room = getActiveRoom(user);
+
+      // Ensure logged-in member is recorded in active room members list
+      if (!room.activeRoomUserIds.includes(user.id)) {
+        room.activeRoomUserIds.push(user.id);
+        saveActiveRoom(room);
+      }
+
+      const initials = (user.name || "SG").slice(0, 2).toUpperCase();
+      document.getElementById("hAvatar").textContent = initials;
+      document.getElementById("hUserName").textContent = `${user.name} (ID: ${user.id})`;
+      document.getElementById("hGold").textContent = String(user.gold || 0);
+      document.getElementById("gBalance").textContent = `${user.gold || 0} G`;
+      document.getElementById("gActiveTitle").textContent = selectedGame;
+      document.getElementById("wGold").textContent = `${user.gold || 0} G`;
+      document.getElementById("mName").textContent = user.name;
+      document.getElementById("mId").textContent = user.id;
+      document.getElementById("mGold").textContent = `${user.gold || 0} G`;
+      document.getElementById("mCharm").textContent = String(user.charm || 0);
+      document.getElementById("mVip").textContent = user.vipActive ? `${user.vipTier} (Active)` : "Inactive";
+      document.getElementById("wUpiId").textContent = cfg.upiId || "Not Set Yet";
+      document.getElementById("cRoomId").textContent = room.roomId;
+
+      const dropBanner = document.getElementById("giftDropBanner");
+      if (drop && drop.active) {
+        dropBanner.classList.remove("hidden");
+        document.getElementById("dropTitle").textContent = drop.title;
+        document.getElementById("dropSub").textContent = `+${drop.gold} Gold drop`;
+      } else {
+        dropBanner.classList.add("hidden");
+      }
+
+      document.getElementById("recentlyPlayedBar").innerHTML =
+        `<span>Recently played:</span>` +
+        recentGames.map(g => `<button type="button" class="recent-tag" onclick="selectGame('${g}')">${g}</button>`).join("");
+
+      document.getElementById("selectedGamesList").innerHTML = SELECTED_GAMES.map(g => `
+        <div class="ribbon-game-card ${g.cardClass} ${selectedGame === g.id ? "selected" : ""}" onclick="selectGame('${g.id}')">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="ribbon-art-icon">${g.icon}</div>
+            <div>
+              <div style="font-size:15px;font-weight:900;color:#fff;">${g.name}</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.9);">${g.subtitle}</div>
+            </div>
+          </div>
+          <span class="badge" style="background:rgba(11,13,23,0.45);color:#fff;">Play</span>
+        </div>
+      `).join("");
+
+      renderGameScopeNote();
+      document.getElementById("bingoBoard").innerHTML = bingoBoardNums.map(num => `
+        <div class="bingo-cell ${bingoMarked.has(num) ? "marked" : ""}" onclick="toggleBingoCell(${num})">${num}</div>
+      `).join("");
+
+      // Voice Room Lobby vs Active Stage
+      document.getElementById("vrLobbyMode").classList.toggle("hidden", vrInsideStage);
+      document.getElementById("vrActiveStageMode").classList.toggle("hidden", !vrInsideStage);
+
+      const rooms = getRooms(user);
+      const ownedPerm = findOwnedPermanentRoom(rooms, user.id);
+      if (ownedPerm) {
+        document.getElementById("createBannerTitle").textContent = "My Permanent Voice Room";
+        document.getElementById("createBannerSub").textContent = "Paid once • Open anytime for 0 Gold";
+        document.getElementById("createBannerBadge").textContent = "Open Room";
+      } else {
+        document.getElementById("createBannerTitle").textContent = "Create Voice Room";
+        document.getElementById("createBannerSub").textContent = "One-time 2999 Gold • Permanent on your ID";
+        document.getElementById("createBannerBadge").textContent = "2999 G +";
+      }
+
+      document.getElementById("vrTopRelated").classList.toggle("active", vrTopTab === "Related");
+      document.getElementById("vrTopAll").classList.toggle("active", vrTopTab === "All");
+      document.getElementById("vrTopPopular").classList.toggle("active", vrTopTab === "Popular");
+
+      document.querySelectorAll("#vrSubFilterRow .sub-filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sub === vrSubFilter);
+      });
+      document.querySelectorAll("#vrCatRow .cat-chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.cat === vrCategory);
+      });
+
+      const searchQuery = (document.getElementById("vrSearchInput").value || "").trim().toLowerCase();
+      let filteredRooms = rooms.slice();
+      if (vrTopTab === "Popular") {
+        filteredRooms.sort((a, b) => (b.fans || 0) - (a.fans || 0));
+      }
+      if (vrSubFilter === "Recents") {
+        filteredRooms = filteredRooms.filter(r => r.recentUserIds.includes(user.id));
+      } else if (vrSubFilter === "I joined") {
+        filteredRooms = filteredRooms.filter(r => r.joinedUserIds.includes(user.id));
+      } else if (vrSubFilter === "Following") {
+        filteredRooms = filteredRooms.filter(r => r.followerUserIds.includes(user.id));
+      }
+      if (vrCategory !== "All") {
+        if (vrCategory === "PK") filteredRooms = filteredRooms.filter(r => r.mode === "Games" || r.tag === "PK");
+        else if (vrCategory === "Video") filteredRooms = filteredRooms.filter(r => r.mode === "Video" || r.tag === "Video");
+        else filteredRooms = filteredRooms.filter(r => r.tag === vrCategory);
+      }
+      if (searchQuery) {
+        filteredRooms = filteredRooms.filter(r =>
+          r.title.toLowerCase().includes(searchQuery) ||
+          String(r.roomId).toLowerCase().includes(searchQuery) ||
+          r.tag.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      document.getElementById("voiceRoomsList").innerHTML = filteredRooms.length
+        ? filteredRooms.map(r => {
+            const isFollowed = r.followerUserIds.includes(user.id);
+            const activeCnt = Math.max(1, Array.from(new Set([...(r.activeRoomUserIds || []), ...r.seats.filter(s => s.holderId).map(s => s.holderId)])).length);
+            return `
+              <div class="room-list-card">
+                <div class="room-card-left">
+                  <div class="room-thumb">${(r.title || "SG").slice(0, 2).toUpperCase()}</div>
+                  <div style="min-width:0;">
+                    <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.title}</div>
+                    <div class="muted">ID: ${r.roomId} • Owner: ${r.ownerName} (${r.ownerId}) • ${activeCnt} online</div>
+                    <span class="room-tag-pill">${r.tag}</span>
+                  </div>
+                </div>
+                <div class="btn-row" style="margin-top:0;flex-wrap:nowrap;">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="toggleFollowRoomById('${r.roomId}')">${isFollowed ? "♥" : "♡"}</button>
+                  <button type="button" class="btn btn-ok btn-sm" onclick="joinRoomById('${r.roomId}')">Join</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">No rooms match this filter.</div>`;
+
+      // Active Room Stage
+      const isFollowed = room.followerUserIds.includes(user.id);
+      const isJoined = room.joinedUserIds.includes(user.id);
+      const isStaff = isRoomOwnerOrAdmin(room, user.id);
+      const activeIds = Array.from(new Set([
+        ...(room.activeRoomUserIds || []),
+        ...room.seats.filter(s => s.holderId).map(s => s.holderId)
+      ]));
+
+      document.getElementById("rLevelBadge").textContent = `Lv.${room.level || 1}`;
+      const hjBtn = document.getElementById("rHeartFollowJoinBtn");
+      hjBtn.classList.toggle("followed", isFollowed);
+      hjBtn.textContent = isJoined ? "♥" : (isFollowed ? "♥›" : "♡›");
+      document.getElementById("rTitleLine").textContent = room.title;
+      document.getElementById("rIdLine").textContent = room.roomId;
+      document.getElementById("rOnlineCountBadge").textContent = String(Math.max(1, activeIds.length));
+
+      const stageCanvas = document.getElementById("roomStageCanvas");
+      stageCanvas.className = "stage-canvas " + ({
+        Normal: "stage-theme-normal",
+        Auction: "stage-theme-auction",
+        Video: "stage-theme-video",
+        Games: "stage-theme-games"
+      }[room.mode] || "stage-theme-normal");
+
+      document.getElementById("roomThreeDotSheet").classList.toggle("hidden", !threeDotMenuOpen);
+      document.getElementById("roomSettingsPanel").classList.toggle("hidden", !roomSettingsOpen);
+      document.querySelectorAll(".menu-mode-btn").forEach(b => b.classList.toggle("active", b.dataset.rmode === room.mode));
+      document.querySelectorAll(".menu-subtag-btn").forEach(b => b.classList.toggle("active", b.dataset.rtag === room.tag));
+
+      document.getElementById("rsetTitleSub").textContent = `${room.title} >`;
+      document.getElementById("rsetAnnounceSub").textContent = `${(room.announcement || "Edit").slice(0, 14)} >`;
+      document.getElementById("rsetModeSub").textContent = `${room.mode} >`;
+      document.getElementById("rsetBanChatToggle").checked = Boolean(room.banTextChat);
+
+      document.getElementById("modeViewNormal").classList.toggle("hidden", room.mode !== "Normal");
+      document.getElementById("modeViewAuction").classList.toggle("hidden", room.mode !== "Auction");
+      document.getElementById("modeViewVideo").classList.toggle("hidden", room.mode !== "Video");
+      document.getElementById("modeViewGames").classList.toggle("hidden", room.mode !== "Games");
+
+      document.getElementById("normalOwnerName").textContent = `${room.ownerName} (${room.ownerId})`;
+      document.getElementById("normalOwnerMuteBadge").classList.toggle("hidden", !room.seats[0].muted);
+
+      const mainSeats = room.seats.slice(1, 9);
+      document.getElementById("normalMainSeatsGrid").innerHTML = mainSeats.map(s => {
+        const icon = s.locked ? "🔒" : (s.holderId ? (s.holderName || "U").slice(0, 2).toUpperCase() : "+");
+        const label = s.locked ? "Closed" : (s.holderId ? `${s.holderName} (${s.holderId})` : `Seat ${s.seatNo}`);
+        return `
+          <div class="seat-cell">
+            <div class="seat-wrap-rel" onclick="onSeatTap(${s.seatNo})">
+              <div class="seat-circle">${icon}</div>
+              <div class="seat-mute-badge ${s.muted ? "" : "hidden"}">🎙️✕</div>
+            </div>
+            <div class="seat-name-txt">${label}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("auctionBottom6Seats").innerHTML = room.seats.slice(9, 15).map(s => `
+        <div class="seat-cell">
+          <div class="seat-wrap-rel mini-w" onclick="onSeatTap(${s.seatNo})">
+            <div class="seat-circle">${s.locked ? "🔒" : (s.holderId ? (s.holderName || "U").slice(0, 2).toUpperCase() : "+")}</div>
+          </div>
+          <div class="seat-name-txt">${s.holderId ? s.holderName : s.seatNo}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("ytVideoTitle").textContent = ytCustomTitle || "Watch & chat with room members";
+      document.getElementById("videoTop6Seats").innerHTML = room.seats.slice(1, 7).map(s => `
+        <div class="seat-cell">
+          <div class="seat-wrap-rel mini-w" onclick="onSeatTap(${s.seatNo})">
+            <div class="seat-circle">${s.holderId ? (s.holderName || "U").slice(0, 2).toUpperCase() : "+"}</div>
+          </div>
+          <div class="seat-name-txt">${s.holderId ? s.holderName : s.seatNo}</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".game-pick-card").forEach(c => c.classList.toggle("selected", c.dataset.gpick === pickedRoomGameName));
+      document.getElementById("gamePickerCard").classList.toggle("hidden", gameTableEntered);
+      document.getElementById("gameTableCard").classList.toggle("hidden", !gameTableEntered);
+      const p1 = room.seats[1]?.holderName || "Empty";
+      const p2 = room.seats[2]?.holderName || "Empty";
+      document.getElementById("vsLeftSlot").textContent = p1;
+      document.getElementById("vsRightSlot").textContent = p2;
+
+      const mqFloatBtn = document.getElementById("micQueueFloatBtn");
+      mqFloatBtn.classList.toggle("hidden", !(room.micOrder || isStaff));
+      document.getElementById("mqBadgeCount").textContent = String((room.micQueue || []).length);
+
+      document.getElementById("speakerMuteBtn").textContent = speakerMuted ? "🔇" : "🔊";
+      document.getElementById("speakerMuteBtn").classList.toggle("muted-state", speakerMuted);
+      document.getElementById("micMuteBtn").textContent = micMuted ? "🎙️✕" : "🎙️";
+      document.getElementById("micMuteBtn").classList.toggle("muted-state", micMuted);
+
+      const chatHtml = room.chats.slice(-8).map(c => `<div class="room-chat-bubble">${c.text}</div><br/>`).join("");
+      document.getElementById("stageChatFeed").innerHTML = chatHtml;
+      document.getElementById("roomChatBox").innerHTML = room.chats.map(c => `<div class="chat-line">${c.text}</div>`).join("") || `<div class="muted">No chat messages yet.</div>`;
+
+      // Room Bottom Sheet Tabs: Contribution / Members / Gifts
+      document.getElementById("rtTabContrib").classList.toggle("active", roomSheetTab === "contrib");
+      document.getElementById("rtTabMembers").classList.toggle("active", roomSheetTab === "members");
+      document.getElementById("rtTabGifts").classList.toggle("active", roomSheetTab === "gifts");
+      document.getElementById("rtViewContrib").classList.toggle("hidden", roomSheetTab !== "contrib");
+      document.getElementById("rtViewMembers").classList.toggle("hidden", roomSheetTab !== "members");
+      document.getElementById("rtViewGifts").classList.toggle("hidden", roomSheetTab !== "gifts");
+
+      document.getElementById("cpDaily").classList.toggle("active", contribPeriod === "daily");
+      document.getElementById("cpWeekly").classList.toggle("active", contribPeriod === "weekly");
+      document.getElementById("cpTotal").classList.toggle("active", contribPeriod === "total");
+
+      const entries = Object.values(room.contributions || {})
+        .map(item => ({ ...item, pts: item[contribPeriod] || 0 }))
+        .sort((a, b) => b.pts - a.pts);
+
+      document.getElementById("roomContributionList").innerHTML = entries.length
+        ? entries.map((e, i) => `
+            <div class="contrib-row">
+              <span>#${i + 1} <strong>${e.name}</strong> (ID: ${e.userId})</span>
+              <span class="gold">${e.pts} G</span>
+            </div>
+          `).join("")
+        : `<div class="muted">No contributions yet.</div>`;
+
+      // Show all accounts in the room (plus other accounts in this browser so you can easily switch or gift)
+      const roomMemberIds = Array.from(new Set([
+        room.ownerId,
+        ...(room.activeRoomUserIds || []),
+        ...room.seats.filter(s => s.holderId).map(s => s.holderId),
+        ...allUsers.map(u => u.id)
+      ])).filter(Boolean);
+
+      document.getElementById("roomMembersList").innerHTML = roomMemberIds.length
+        ? roomMemberIds.map(mid => {
+            const mu = allUsers.find(u => u.id === mid) || { id: mid, name: "Member" };
+            const isOwner = room.ownerId === mid;
+            const isAdm = (room.adminIds || []).includes(mid);
+            const roleBadge = isOwner ? "Owner" : (isAdm ? "Admin" : "Member");
+            const isMe = mu.id === user.id;
+
+            return `
+              <div class="member-dir-row">
+                <div>
+                  <strong>${mu.name}</strong> <span class="muted">(ID: ${mu.id})</span>
+                  <div class="muted">Role: ${roleBadge} • Charm: ${mu.charm || 0}</div>
+                </div>
+                <div class="btn-row" style="margin-top:0;">
+                  ${!isMe ? `<button type="button" class="btn btn-gold btn-sm" onclick="openGiftDrawerForTarget({ id: '${mu.id}', name: '${mu.name.replace(/'/g, "\\'")}' })">Gift</button>` : `<span class="badge">You</span>`}
+                  ${(room.ownerId === user.id && !isOwner) ? `<button type="button" class="row-three-dot-btn" onclick="openOwnerMemberAction('${mu.id}')">•••</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">No members yet.</div>`;
+
+      populateGiftRecipientControls(room, user, allUsers);
+      document.getElementById("comboBtn").textContent = `Combo x${comboCount}`;
+      document.getElementById("giftList").innerHTML = GIFTS.map((g, idx) => `
+        <button type="button" class="gift-card ${idx === selectedGiftIndex ? "selected" : ""}" onclick="selectGift(${idx})">
+          <div style="font-size:18px;">${g.icon}</div>
+          <div style="font-size:12px;font-weight:700;">${g.name}</div>
+          <div class="gold">${g.cost} Gold</div>
+        </button>
+      `).join("");
+
+      // Wallet Packs & Requests
+      document.getElementById("packList").innerHTML = cfg.packs.map((p, idx) => `
+        <button type="button" class="pack-card ${idx === selectedPackIndex ? "selected" : ""}" onclick="selectPack(${idx})">
+          <div style="font-size:12px;font-weight:700;">${p.label}</div>
+          <div class="gold">${p.gold} Gold</div>
+          <div class="muted">₹${p.price}</div>
+        </button>
+      `).join("");
+
+      const myReqs = getRequests().filter(r => r.userId === user.id);
+      document.getElementById("myRequestsList").innerHTML = myReqs.length
+        ? myReqs.map(r => `
+            <div class="req-item">
+              <div><strong>${r.packLabel}</strong> (${r.gold} Gold • ₹${r.price})</div>
+              <div class="muted">UTR: ${r.utr} • Status: <strong>${r.status}</strong></div>
+            </div>
+          `).join("")
+        : `<div class="muted">No top-up requests yet.</div>`;
+
+      // Leaderboard & Registered Accounts Directory
+      const ranked = allUsers.slice().sort((a, b) => (b.charm || 0) - (a.charm || 0) || (b.gold || 0) - (a.gold || 0));
+      document.getElementById("leaderboardList").innerHTML = ranked.length
+        ? ranked.map((u, idx) => `
+            <div class="row">
+              <span>#${idx + 1} <strong>${u.name}</strong> (ID: ${u.id})</span>
+              <span class="gold">Charm ${u.charm || 0} • ${u.gold || 0} G</span>
+            </div>
+          `).join("")
+        : `<div class="muted">No members yet.</div>`;
+
+      document.getElementById("membersDirectoryList").innerHTML = allUsers.length
+        ? allUsers.map(u => `
+            <div class="row">
+              <span><strong>${u.name}</strong> (${u.email})</span>
+              <span>ID: <strong>${u.id}</strong> • <span class="gold">${u.gold || 0} G</span></span>
+            </div>
+          `).join("")
+        : `<div class="muted">No members yet.</div>`;
+    }
+
+    function renderAdminViews() {
+      const users = getUsers();
+      const reqs = getRequests();
+      const cfg = getConfig();
+
+      document.getElementById("aUserCount").textContent = String(users.length);
+
+      const pending = reqs.filter(r => r.status === "Pending");
+      document.getElementById("adminPendingList").innerHTML = pending.length
+        ? pending.map(r => `
+            <div class="req-item">
+              <div><strong>${r.userName}</strong> (ID: ${r.userId}) • <span class="gold">${r.gold} Gold</span> (₹${r.price})</div>
+              <div class="muted">UTR: ${r.utr}</div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-ok btn-sm" onclick="approveRequest('${r.id}')">Approve &amp; Release</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">Reject</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="muted">No pending UTR requests.</div>`;
+
+      document.getElementById("cfgUpiId").value = cfg.upiId || "";
+      document.getElementById("p1Price").value = cfg.packs[0]?.price || 100;
+      document.getElementById("p1Gold").value = cfg.packs[0]?.gold || 100;
+      document.getElementById("p2Price").value = cfg.packs[1]?.price || 500;
+      document.getElementById("p2Gold").value = cfg.packs[1]?.gold || 550;
+
+      const tierSel = document.getElementById("vTierSelect");
+      if (!tierSel.options.length) {
+        for (let i = 1; i <= 11; i++) {
+          const opt = document.createElement("option");
+          opt.value = `VIP${i}`;
+          opt.textContent = `VIP${i}`;
+          tierSel.appendChild(opt);
+        }
+      }
+    }
+
+    seedDefaultRooms();
+    renderSession();
+  </script>
+</body>
+</html>
