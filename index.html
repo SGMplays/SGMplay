@@ -2694,6 +2694,53 @@
     </div>
   </div>
 
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+      signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAfQ6dvUEgkOpcRHM7TcL2kv3oxDX_YsiM",
+      authDomain: "sgmplay-831b7.firebaseapp.com",
+      projectId: "sgmplay-831b7",
+      storageBucket: "sgmplay-831b7.firebasestorage.app",
+      messagingSenderId: "964136608583",
+      appId: "1:964136608583:web:4e1d1cf6bbb8fbe6b56262",
+      measurementId: "G-D1JK136R9Z"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    window.firebaseAuthApi = { auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile };
+
+    onAuthStateChanged(auth, (firebaseUser) => {
+      if (!firebaseUser) {
+        localStorage.removeItem("sgmplay_permanent_session_v1");
+      } else {
+        const email = (firebaseUser.email || "").toLowerCase();
+        if (email === "satyamksnrk2023@gmail.com") {
+          localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "admin", id: "000001", uid: firebaseUser.uid }));
+        } else {
+          const key = "sgmplay_permanent_users_v1";
+          const users = JSON.parse(localStorage.getItem(key) || "[]");
+          let user = users.find(u => u.email === email);
+          if (!user) {
+            const used = new Set(users.map(u => String(u.id)));
+            let id = 100001 + users.length;
+            while (used.has(String(id))) id++;
+            user = { id: String(id), name: firebaseUser.displayName || email.split("@")[0], email, gold: 0, charm: 0, vipActive: false, vipTier: null, vipExpiresAt: null, growthPts: 0, uniqueId: null, gifts: [], firebaseUid: firebaseUser.uid };
+            users.push(user);
+          } else { user.firebaseUid = firebaseUser.uid; delete user.pass; }
+          localStorage.setItem(key, JSON.stringify(users));
+          localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "member", id: user.id, uid: firebaseUser.uid }));
+        }
+      }
+      if (typeof window.renderSession === "function") window.renderSession();
+    });
+  </script>
+
   <script>
     const ADMIN_CONFIG = {
       id: "000001",
@@ -2776,6 +2823,7 @@
     function migrateLegacyStorageOnce() {
       const legacyUserKeys = ["sgmplay_step5_users_v1", "sgmplay_step4_users_v1", "sgmplay_step3_users_v1"];
       const currentUsers = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      currentUsers.forEach(u => { if (u) delete u.pass; });
       const byEmail = new Map(currentUsers.map(u => [u.email, u]));
       const byId = new Set(currentUsers.map(u => String(u.id)));
       let added = false;
@@ -3118,7 +3166,7 @@
       return String(nextNum);
     }
 
-    function handleSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
       const name = document.getElementById("signupName").value.trim();
       const email = document.getElementById("signupEmail").value.trim().toLowerCase();
@@ -3128,71 +3176,91 @@
         showMsg("authMsg", "This Gmail is reserved for private admin access.", "err");
         return;
       }
-
-      const users = getUsers();
-      if (users.some(u => u.email === email)) {
-        showMsg("authMsg", "Account with this Gmail already exists. Please login.", "err");
+      if (!window.firebaseAuthApi) {
+        showMsg("authMsg", "Firebase is loading. Please try again in a moment.", "err");
         return;
       }
-
-      const newUser = {
-        id: generateStandardId(users),
-        name,
-        email,
-        pass,
-        gold: 0,
-        charm: 0,
-        vipActive: false,
-        vipTier: null,
-        vipExpiresAt: null,
-        growthPts: 0,
-        uniqueId: null,
-        gifts: []
-      };
-
-      users.push(newUser);
-      saveUsers(users);
-      showMsg("authMsg", `Account created! ID: ${newUser.id} with starting Gold: 0.`);
-      e.target.reset();
-      switchAuthTab("login");
+      try {
+        const api = window.firebaseAuthApi;
+        const credential = await api.createUserWithEmailAndPassword(api.auth, email, pass);
+        await api.updateProfile(credential.user, { displayName: name });
+        const users = getUsers();
+        const newUser = {
+          id: generateStandardId(users), name, email, firebaseUid: credential.user.uid,
+          gold: 0, charm: 0, vipActive: false, vipTier: null, vipExpiresAt: null,
+          growthPts: 0, uniqueId: null, gifts: []
+        };
+        users.push(newUser);
+        saveUsers(users);
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", id: newUser.id, uid: credential.user.uid }));
+        e.target.reset();
+        renderSession();
+      } catch (error) {
+        const messages = {
+          "auth/email-already-in-use": "This Gmail already has an account. Please login.",
+          "auth/weak-password": "Password must be at least 6 characters.",
+          "auth/invalid-email": "Please enter a valid email address."
+        };
+        showMsg("authMsg", messages[error.code] || error.message || "Signup failed. Please try again.", "err");
+      }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const pass = document.getElementById("loginPass").value;
-
-      if (email === ADMIN_CONFIG.email.toLowerCase()) {
-        if (!pass) {
-          showMsg("authMsg", "Please enter admin password.", "err");
-          return;
+      if (!window.firebaseAuthApi) {
+        showMsg("authMsg", "Firebase is loading. Please try again in a moment.", "err");
+        return;
+      }
+      try {
+        const api = window.firebaseAuthApi;
+        const credential = await api.signInWithEmailAndPassword(api.auth, email, pass);
+        const firebaseUser = credential.user;
+        if (email === ADMIN_CONFIG.email.toLowerCase()) {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "admin", id: ADMIN_CONFIG.id, uid: firebaseUser.uid }));
+        } else {
+          const users = getUsers();
+          let user = users.find(u => u.email === email);
+          if (!user) {
+            user = { id: generateStandardId(users), name: firebaseUser.displayName || email.split("@")[0], email, firebaseUid: firebaseUser.uid, gold: 0, charm: 0, vipActive: false, vipTier: null, vipExpiresAt: null, growthPts: 0, uniqueId: null, gifts: [] };
+            users.push(user);
+          } else { user.firebaseUid = firebaseUser.uid; delete user.pass; }
+          saveUsers(users);
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", id: user.id, uid: firebaseUser.uid }));
         }
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "admin", id: ADMIN_CONFIG.id }));
+        vrInsideStage = false;
+        threeDotMenuOpen = false;
+        roomSettingsOpen = false;
+        partnerSeatSubOpen = false;
+        if (email !== ADMIN_CONFIG.email.toLowerCase()) switchMemberTab("home");
         renderSession();
-        return;
+      } catch (error) {
+        const messages = {
+          "auth/invalid-credential": "Invalid Gmail or password.",
+          "auth/user-not-found": "Account not found. Please sign up first.",
+          "auth/wrong-password": "Incorrect password.",
+          "auth/invalid-email": "Please enter a valid email address."
+        };
+        showMsg("authMsg", messages[error.code] || error.message || "Login failed. Please try again.", "err");
       }
-
-      const users = syncVipExpirations(getUsers());
-      const user = users.find(u => u.email === email && u.pass === pass);
-      if (!user) {
-        showMsg("authMsg", "Invalid Gmail or password.", "err");
-        return;
-      }
-
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", id: user.id }));
-      vrInsideStage = false;
-      threeDotMenuOpen = false;
-      roomSettingsOpen = false;
-      partnerSeatSubOpen = false;
-      switchMemberTab("home");
-      renderSession();
     }
 
-    function handleForgot(e) {
+    async function handleForgot(e) {
       e.preventDefault();
       const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
-      showMsg("authMsg", `If ${email} is registered, a reset link will be sent via Gmail.`);
-      e.target.reset();
+      if (!window.firebaseAuthApi) {
+        showMsg("authMsg", "Firebase is loading. Please try again.", "err");
+        return;
+      }
+      try {
+        const api = window.firebaseAuthApi;
+        await api.sendPasswordResetEmail(api.auth, email);
+        showMsg("authMsg", `Password reset link sent to ${email}. Please check your inbox.`);
+        e.target.reset();
+      } catch (error) {
+        showMsg("authMsg", error.code === "auth/user-not-found" ? "No account found with this Gmail." : (error.message || "Could not send reset email."), "err");
+      }
     }
 
     function switchMemberTab(tab) {
@@ -5177,11 +5245,15 @@
       document.getElementById("p2Gold").value = cfg.packs[1]?.gold || 550;
     }
 
-    function logout() {
+    async function logout() {
+      try {
+        if (window.firebaseAuthApi) await window.firebaseAuthApi.signOut(window.firebaseAuthApi.auth);
+      } catch (error) { console.error("Firebase sign-out error:", error); }
       localStorage.removeItem(SESSION_KEY);
       renderSession();
     }
 
+    window.renderSession = renderSession;
     function renderSession() {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const authSec = document.getElementById("authSection");
