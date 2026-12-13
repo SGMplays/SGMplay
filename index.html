@@ -2710,7 +2710,7 @@
       signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile
     } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
     import {
-      getFirestore, doc, runTransaction, serverTimestamp
+      getFirestore, doc, runTransaction, serverTimestamp, collection, onSnapshot, setDoc
     } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -2759,28 +2759,66 @@
       });
     }
 
+    // Shared in-memory member directory. The UI reads this cache; Firestore is the source of truth.
+    let cloudUsersCache = [];
+    let stopUsersListener = null;
+
+    function subscribeToAllMembers() {
+      if (stopUsersListener) stopUsersListener();
+      stopUsersListener = onSnapshot(collection(db, "users"), (snapshot) => {
+        cloudUsersCache = snapshot.docs.map((item) => ({
+          ...item.data(), firebaseUid: item.id, id: String(item.data().id || "")
+        }));
+        window.__sgmCloudUsersReady = true;
+        window.dispatchEvent(new CustomEvent("sgmplay:members-updated"));
+        if (typeof window.renderSession === "function") window.renderSession();
+      }, (error) => {
+        console.error("SGMplay members sync failed:", error);
+        window.__sgmCloudUsersError = error.message || "Could not load shared members.";
+      });
+    }
+
+    async function saveCurrentMemberToCloud(user) {
+      const current = auth.currentUser;
+      if (!current || !user || user.firebaseUid !== current.uid) return;
+      const safeProfile = { ...user };
+      delete safeProfile.pass;
+      delete safeProfile.password;
+      delete safeProfile.firebaseUid;
+      await setDoc(doc(db, "users", current.uid), safeProfile, { merge: true });
+    }
+
     window.firebaseAuthApi = {
       auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      sendPasswordResetEmail, signOut, updateProfile, ensureMemberProfile
+      sendPasswordResetEmail, signOut, updateProfile, ensureMemberProfile,
+      subscribeToAllMembers, saveCurrentMemberToCloud,
+      getCloudUsers: () => cloudUsersCache,
+      setCloudUserCache: (user) => {
+        if (!user) return;
+        cloudUsersCache = [user, ...cloudUsersCache.filter(u => u.firebaseUid !== user.firebaseUid)];
+      },
+      setCloudUsersCache: (users) => {
+        if (Array.isArray(users)) cloudUsersCache = users.filter(Boolean);
+      }
     };
 
     onAuthStateChanged(auth, async (firebaseUser) => {
       if (!firebaseUser) {
+        if (stopUsersListener) stopUsersListener();
+        stopUsersListener = null;
+        cloudUsersCache = [];
+        window.__sgmCloudUsersReady = false;
         localStorage.removeItem("sgmplay_permanent_session_v1");
       } else {
+        subscribeToAllMembers();
         const email = (firebaseUser.email || "").toLowerCase();
         if (email === "satyamksnrk2023@gmail.com") {
           localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "admin", id: "000001", uid: firebaseUser.uid }));
         } else {
           try {
             const profile = await ensureMemberProfile(firebaseUser);
-            const key = "sgmplay_permanent_users_v1";
-            const users = JSON.parse(localStorage.getItem(key) || "[]");
             const cleanProfile = { ...profile, id: String(profile.id), firebaseUid: firebaseUser.uid };
-            const index = users.findIndex(u => u.firebaseUid === firebaseUser.uid || u.email === email);
-            if (index >= 0) users[index] = { ...users[index], ...cleanProfile };
-            else users.push(cleanProfile);
-            localStorage.setItem(key, JSON.stringify(users));
+            cloudUsersCache = [cleanProfile, ...cloudUsersCache.filter(u => u.firebaseUid !== firebaseUser.uid)];
             localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "member", id: cleanProfile.id, uid: firebaseUser.uid }));
           } catch (error) {
             console.error("SGMplay cloud profile setup failed:", error);
@@ -3121,11 +3159,24 @@
     }
 
     function getUsers() {
-      return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      // Never read the member directory from localStorage. Firestore onSnapshot fills this cache.
+      const api = window.firebaseAuthApi;
+      return api && typeof api.getCloudUsers === "function" ? api.getCloudUsers() : [];
     }
 
     function saveUsers(users) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      // Keep only an in-memory optimistic view; persist the signed-in member's own profile to Firestore.
+      const api = window.firebaseAuthApi;
+      if (!api) return;
+      api.setCloudUsersCache(users);
+      const currentUid = api.auth.currentUser?.uid;
+      const currentUser = Array.isArray(users) ? users.find(u => u && u.firebaseUid === currentUid) : null;
+      if (currentUser) {
+        api.saveCurrentMemberToCloud(currentUser).catch(error => {
+          console.error("SGMplay member profile save failed:", error);
+          window.__sgmCloudUsersError = error.message || "Could not save member profile.";
+        });
+      }
     }
 
     function getRequests() {
@@ -3246,12 +3297,8 @@
         const credential = await api.createUserWithEmailAndPassword(api.auth, email, pass);
         await api.updateProfile(credential.user, { displayName: name });
         const cloudProfile = await api.ensureMemberProfile(credential.user);
-        const users = getUsers();
         const newUser = { ...cloudProfile, id: String(cloudProfile.id), name, email, firebaseUid: credential.user.uid };
-        const existingIndex = users.findIndex(u => u.firebaseUid === credential.user.uid || u.email === email);
-        if (existingIndex >= 0) users[existingIndex] = { ...users[existingIndex], ...newUser };
-        else users.push(newUser);
-        saveUsers(users);
+        api.setCloudUserCache(newUser);
         localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", id: newUser.id, uid: credential.user.uid }));
         e.target.reset();
         renderSession();
@@ -3281,14 +3328,8 @@
           localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "admin", id: ADMIN_CONFIG.id, uid: firebaseUser.uid }));
         } else {
           const cloudProfile = await api.ensureMemberProfile(firebaseUser);
-          const users = getUsers();
-          let user = users.find(u => u.firebaseUid === firebaseUser.uid || u.email === email);
-          user = { ...(user || {}), ...cloudProfile, id: String(cloudProfile.id), firebaseUid: firebaseUser.uid };
-          delete user.pass;
-          const existingIndex = users.findIndex(u => u.firebaseUid === firebaseUser.uid || u.email === email);
-          if (existingIndex >= 0) users[existingIndex] = user;
-          else users.push(user);
-          saveUsers(users);
+          const user = { ...cloudProfile, id: String(cloudProfile.id), firebaseUid: firebaseUser.uid };
+          api.setCloudUserCache(user);
           localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", id: user.id, uid: firebaseUser.uid }));
         }
         vrInsideStage = false;
@@ -5373,7 +5414,7 @@
       vipSel.appendChild(opt);
     }
 
-    migrateLegacyStorageOnce();
+    // Member directory now comes from Firestore; legacy local member cache is intentionally not loaded.
     seedDefaultRooms();
     renderSession();
   </script>
