@@ -2709,6 +2709,9 @@
       getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
       signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile
     } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import {
+      getFirestore, doc, runTransaction, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAfQ6dvUEgkOpcRHM7TcL2kv3oxDX_YsiM",
@@ -2722,9 +2725,46 @@
 
     const firebaseApp = initializeApp(firebaseConfig);
     const auth = getAuth(firebaseApp);
-    window.firebaseAuthApi = { auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile };
+    const db = getFirestore(firebaseApp);
 
-    onAuthStateChanged(auth, (firebaseUser) => {
+    // Allocates exactly one permanent SGMplay ID per Firebase UID.
+    // The counter and profile are written atomically to prevent duplicate IDs.
+    async function ensureMemberProfile(firebaseUser) {
+      const profileRef = doc(db, "users", firebaseUser.uid);
+      const counterRef = doc(db, "meta", "counters");
+      return await runTransaction(db, async (tx) => {
+        const profileSnap = await tx.get(profileRef);
+        if (profileSnap.exists()) return profileSnap.data();
+
+        const counterSnap = await tx.get(counterRef);
+        if (!counterSnap.exists()) throw new Error("SGMplay ID counter is missing: meta/counters.");
+        const rawCounter = counterSnap.data().nextUserId;
+        const nextId = Number(rawCounter);
+        if (!Number.isSafeInteger(nextId) || nextId < 100001) {
+          throw new Error("Invalid nextUserId in meta/counters. Please check the counter field.");
+        }
+
+        const profile = {
+          id: String(nextId),
+          name: firebaseUser.displayName || (firebaseUser.email || "Member").split("@")[0],
+          email: (firebaseUser.email || "").toLowerCase(),
+          firebaseUid: firebaseUser.uid,
+          gold: 0, charm: 0, vipActive: false, vipTier: null,
+          vipExpiresAt: null, growthPts: 0, uniqueId: null, gifts: [],
+          createdAt: serverTimestamp()
+        };
+        tx.update(counterRef, { nextUserId: String(nextId + 1) });
+        tx.set(profileRef, profile);
+        return profile;
+      });
+    }
+
+    window.firebaseAuthApi = {
+      auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      sendPasswordResetEmail, signOut, updateProfile, ensureMemberProfile
+    };
+
+    onAuthStateChanged(auth, async (firebaseUser) => {
       if (!firebaseUser) {
         localStorage.removeItem("sgmplay_permanent_session_v1");
       } else {
@@ -2732,18 +2772,20 @@
         if (email === "satyamksnrk2023@gmail.com") {
           localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "admin", id: "000001", uid: firebaseUser.uid }));
         } else {
-          const key = "sgmplay_permanent_users_v1";
-          const users = JSON.parse(localStorage.getItem(key) || "[]");
-          let user = users.find(u => u.email === email);
-          if (!user) {
-            const used = new Set(users.map(u => String(u.id)));
-            let id = 100001 + users.length;
-            while (used.has(String(id))) id++;
-            user = { id: String(id), name: firebaseUser.displayName || email.split("@")[0], email, gold: 0, charm: 0, vipActive: false, vipTier: null, vipExpiresAt: null, growthPts: 0, uniqueId: null, gifts: [], firebaseUid: firebaseUser.uid };
-            users.push(user);
-          } else { user.firebaseUid = firebaseUser.uid; delete user.pass; }
-          localStorage.setItem(key, JSON.stringify(users));
-          localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "member", id: user.id, uid: firebaseUser.uid }));
+          try {
+            const profile = await ensureMemberProfile(firebaseUser);
+            const key = "sgmplay_permanent_users_v1";
+            const users = JSON.parse(localStorage.getItem(key) || "[]");
+            const cleanProfile = { ...profile, id: String(profile.id), firebaseUid: firebaseUser.uid };
+            const index = users.findIndex(u => u.firebaseUid === firebaseUser.uid || u.email === email);
+            if (index >= 0) users[index] = { ...users[index], ...cleanProfile };
+            else users.push(cleanProfile);
+            localStorage.setItem(key, JSON.stringify(users));
+            localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "member", id: cleanProfile.id, uid: firebaseUser.uid }));
+          } catch (error) {
+            console.error("SGMplay cloud profile setup failed:", error);
+            window.__sgmCloudProfileError = error.message || "Could not create cloud profile.";
+          }
         }
       }
       if (typeof window.renderSession === "function") window.renderSession();
@@ -3203,13 +3245,12 @@
         const api = window.firebaseAuthApi;
         const credential = await api.createUserWithEmailAndPassword(api.auth, email, pass);
         await api.updateProfile(credential.user, { displayName: name });
+        const cloudProfile = await api.ensureMemberProfile(credential.user);
         const users = getUsers();
-        const newUser = {
-          id: generateStandardId(users), name, email, firebaseUid: credential.user.uid,
-          gold: 0, charm: 0, vipActive: false, vipTier: null, vipExpiresAt: null,
-          growthPts: 0, uniqueId: null, gifts: []
-        };
-        users.push(newUser);
+        const newUser = { ...cloudProfile, id: String(cloudProfile.id), name, email, firebaseUid: credential.user.uid };
+        const existingIndex = users.findIndex(u => u.firebaseUid === credential.user.uid || u.email === email);
+        if (existingIndex >= 0) users[existingIndex] = { ...users[existingIndex], ...newUser };
+        else users.push(newUser);
         saveUsers(users);
         localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", id: newUser.id, uid: credential.user.uid }));
         e.target.reset();
@@ -3220,7 +3261,7 @@
           "auth/weak-password": "Password must be at least 6 characters.",
           "auth/invalid-email": "Please enter a valid email address."
         };
-        showMsg("authMsg", messages[error.code] || error.message || "Signup failed. Please try again.", "err");
+        showMsg("authMsg", window.__sgmCloudProfileError || messages[error.code] || error.message || "Signup failed. Please try again.", "err");
       }
     }
 
@@ -3239,12 +3280,14 @@
         if (email === ADMIN_CONFIG.email.toLowerCase()) {
           localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "admin", id: ADMIN_CONFIG.id, uid: firebaseUser.uid }));
         } else {
+          const cloudProfile = await api.ensureMemberProfile(firebaseUser);
           const users = getUsers();
-          let user = users.find(u => u.email === email);
-          if (!user) {
-            user = { id: generateStandardId(users), name: firebaseUser.displayName || email.split("@")[0], email, firebaseUid: firebaseUser.uid, gold: 0, charm: 0, vipActive: false, vipTier: null, vipExpiresAt: null, growthPts: 0, uniqueId: null, gifts: [] };
-            users.push(user);
-          } else { user.firebaseUid = firebaseUser.uid; delete user.pass; }
+          let user = users.find(u => u.firebaseUid === firebaseUser.uid || u.email === email);
+          user = { ...(user || {}), ...cloudProfile, id: String(cloudProfile.id), firebaseUid: firebaseUser.uid };
+          delete user.pass;
+          const existingIndex = users.findIndex(u => u.firebaseUid === firebaseUser.uid || u.email === email);
+          if (existingIndex >= 0) users[existingIndex] = user;
+          else users.push(user);
           saveUsers(users);
           localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", id: user.id, uid: firebaseUser.uid }));
         }
@@ -3261,7 +3304,7 @@
           "auth/wrong-password": "Incorrect password.",
           "auth/invalid-email": "Please enter a valid email address."
         };
-        showMsg("authMsg", messages[error.code] || error.message || "Login failed. Please try again.", "err");
+        showMsg("authMsg", window.__sgmCloudProfileError || messages[error.code] || error.message || "Login failed. Please try again.", "err");
       }
     }
 
