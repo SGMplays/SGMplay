@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SGMplay — Social Voice & Gaming</title>
+  <!-- Seat-rule patch: owner permanently occupies Seat 1; Auction has a fixed corner host display. -->
   <style>
     :root {
       --bg: #0b0d17;
@@ -2286,16 +2287,24 @@
                 </div>
               </div>
 
+              <div class="auction-owner-corner" style="display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:8px 0 4px;padding:8px;border:1px solid rgba(255,190,46,.35);border-radius:12px;background:rgba(255,190,46,.07);">
+                <div class="seat-cell" style="min-width:72px;">
+                  <div class="seat-wrap-rel owner-w" style="margin:auto;cursor:default;">
+                    <div class="seat-circle" id="auctionOwnerAvatar">👑</div>
+                  </div>
+                  <div class="seat-name-txt" id="auctionOwnerName">Room Owner</div>
+                  <div style="font-size:9px;color:var(--gold);font-weight:800;">HOST • FIXED</div>
+                </div>
+                <div style="font-size:10px;color:var(--muted);">Owner bidding seat</div>
+              </div>
               <div class="auction-top-row">
                 <div>
                   <div class="auction-slot-box">💑</div>
                   <div class="muted" id="aucRelLabel">No relationship set</div>
                 </div>
                 <div>
-                  <div class="seat-wrap-rel owner-w" onclick="onSeatTap(2)">
-                    <div class="seat-circle">+</div>
-                  </div>
-                  <div class="muted" id="aucCenterLabel">Empty</div>
+                  <div class="auction-slot-box">🔨</div>
+                  <div class="muted" id="aucCenterLabel">Auction</div>
                 </div>
                 <div>
                   <div class="auction-slot-box">💎</div>
@@ -2998,9 +3007,19 @@
         seats: createSeatsArray(r?.seats || []),
         chats: Array.isArray(r?.chats) ? r.chats : []
       };
-      if (merged.ownerId && !merged.seats[0].holderId) {
+      // Seat 1 is the permanent host seat in every room mode, including Auction.
+      // Auction host bids from the dedicated corner host display; it is not a movable seat.
+      if (merged.ownerId) {
+        merged.seats.forEach((seat, index) => {
+          if (seat.holderId === merged.ownerId && index !== 0) {
+            seat.holderId = null;
+            seat.holderName = "";
+            seat.muted = false;
+          }
+        });
         merged.seats[0].holderId = merged.ownerId;
         merged.seats[0].holderName = merged.ownerName;
+        merged.seats[0].locked = false;
       }
       return merged;
     }
@@ -3921,7 +3940,7 @@
 
       const targetUser = getUsers().find(u => u.id === targetUserId);
       const freeSeat = room.seats.find(s => s.seatNo > 1 && s.seatNo < 16 && !s.locked && !s.holderId);
-      if (!targetUser || !freeSeat) {
+      if (!targetUser || targetUser.id === room.ownerId || !freeSeat) {
         showMsg("roomStatusMsg", "Koi empty seat available nahi hai.", "err");
         return;
       }
@@ -3943,6 +3962,17 @@
       const room = getActiveRoom(user);
       const seat = room.seats.find(s => s.seatNo === seatNo);
       if (!seat) return;
+
+      // The owner is permanently seated in Seat 1. In Auction, the owner uses
+      // the dedicated corner host position and can bid without changing seats.
+      if (seatNo === 1 || seat.holderId === room.ownerId) {
+        if (user.id === room.ownerId) {
+          showMsg("roomStatusMsg", room.mode === "Auction" ? "Auction host seat fixed hai. Aap yahin se bidding kar sakte hain." : "Owner ki first seat permanent hai; ise change nahi kiya ja sakta.", "err");
+        } else {
+          showMsg("roomStatusMsg", "Ye owner ki reserved seat hai.", "err");
+        }
+        return;
+      }
 
       if (seat.holderId) {
         openMemberCardModal(seatNo);
@@ -4237,6 +4267,11 @@
       const room = getActiveRoom(user);
       const seat = room.seats.find(s => s.seatNo === actionSeatNo);
       if (user && seat && !seat.locked) {
+        if (user.id === room.ownerId || seat.seatNo === 1 || seat.holderId === room.ownerId) {
+          showMsg("roomStatusMsg", "Owner ki seat permanent hai. Owner kisi doosri seat par nahi baith sakta.", "err");
+          closeSeatActionSheet();
+          return;
+        }
         room.seats.forEach(s => {
           if (s.holderId === user.id) {
             s.holderId = null;
@@ -5009,6 +5044,10 @@
           .join("");
 
         // Auction Mode
+        const auctionOwnerAvatar = document.getElementById("auctionOwnerAvatar");
+        const auctionOwnerName = document.getElementById("auctionOwnerName");
+        if (auctionOwnerAvatar) auctionOwnerAvatar.textContent = (room.ownerName || "Owner").slice(0, 2).toUpperCase();
+        if (auctionOwnerName) auctionOwnerName.textContent = room.ownerName || "Room Owner";
         document.getElementById("aucTabBidding").classList.toggle("active", auctionSubMode === "Bidding");
         document.getElementById("aucTabRel").classList.toggle("active", auctionSubMode !== "Bidding");
         document.getElementById("aucRelLabel").textContent = auctionSubMode === "Bidding" ? "No relationship set" : "Advancement ready";
