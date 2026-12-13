@@ -3169,9 +3169,12 @@
     function saveRooms(rooms) {
       const api = window.firebaseAuthApi;
       if (api && typeof api.saveRoomsToCloud === "function") {
-        api.saveRoomsToCloud(rooms).catch(error => {
+        api.saveRoomsToCloud(rooms).then(() => {
+          window.__sgmCloudRoomsError = "";
+        }).catch(error => {
           console.error("SGMplay room save failed:", error);
           window.__sgmCloudRoomsError = error.message || "Could not save rooms to Firebase.";
+          showMsg("roomStatusMsg", "Room update cloud par save nahi hua: " + window.__sgmCloudRoomsError, "err");
         });
       }
     }
@@ -3611,15 +3614,58 @@
       renderMemberViews();
     }
 
-    function joinRoomById(roomId) {
-      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-      const user = getUsers().find(u => u.id === session?.id);
-      if (!user) return;
+    const joiningRoomIds = new Set();
 
-      const rooms = getRooms(user);
-      const r = rooms.find(x => x.roomId === roomId);
-      if (!r) return;
-      enterRoomVerified(r, user);
+    function waitForCloudData(kind, timeoutMs = 8000) {
+      const ready = () => kind === "rooms"
+        ? Boolean(window.firebaseAuthApi?.areCloudRoomsReady?.())
+        : Boolean(window.__sgmCloudUsersReady);
+      if (ready()) return Promise.resolve(true);
+      return new Promise(resolve => {
+        let finished = false;
+        const eventName = kind === "rooms" ? "sgmplay:rooms-updated" : "sgmplay:members-updated";
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          window.removeEventListener(eventName, check);
+          resolve(ready());
+        };
+        const check = () => { if (ready()) done(); };
+        const timer = setTimeout(done, timeoutMs);
+        window.addEventListener(eventName, check);
+        check();
+      });
+    }
+
+    async function joinRoomById(roomId) {
+      const key = String(roomId || "");
+      if (!key || joiningRoomIds.has(key)) return;
+      joiningRoomIds.add(key);
+      const joinButtons = [...document.querySelectorAll(`button[onclick*="joinRoomById('${key}')"]`)];
+      joinButtons.forEach(button => { button.disabled = true; button.dataset.joining = "1"; });
+      try {
+        await Promise.all([waitForCloudData("members"), waitForCloudData("rooms")]);
+        const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        const user = getUsers().find(u => u.id === session?.id);
+        if (!user) {
+          showMsg("lobbyStatusMsg", "Account abhi load ho raha hai. Kuch seconds baad dobara try karein.", "err");
+          return;
+        }
+        const rooms = getRooms(user);
+        const r = rooms.find(x => String(x.roomId) === key);
+        if (!r) {
+          showMsg("lobbyStatusMsg", "Room cloud se load nahi hua. Page refresh karke dobara try karein.", "err");
+          return;
+        }
+        enterRoomVerified(r, user);
+      } catch (error) {
+        console.error("SGMplay room join failed:", error);
+        showMsg("lobbyStatusMsg", error.message || "Room join nahi ho paya. Dobara try karein.", "err");
+      } finally {
+        joiningRoomIds.delete(key);
+        joinButtons.forEach(button => { button.disabled = false; delete button.dataset.joining; });
+      }
     }
 
     // Heart-arrow button: 1st click = Follow room; 2nd click (already followed) = Join room
@@ -5431,12 +5477,26 @@
       document.getElementById("p2Gold").value = cfg.packs[1]?.gold || 550;
     }
 
+    let logoutInProgress = false;
     async function logout() {
+      if (logoutInProgress) return;
+      logoutInProgress = true;
+      const logoutButtons = [...document.querySelectorAll('button[onclick="logout()"]')];
+      logoutButtons.forEach(button => { button.disabled = true; });
       try {
-        if (window.firebaseAuthApi) await window.firebaseAuthApi.signOut(window.firebaseAuthApi.auth);
-      } catch (error) { console.error("Firebase sign-out error:", error); }
-      localStorage.removeItem(SESSION_KEY);
-      renderSession();
+        if (window.firebaseAuthApi?.auth?.currentUser) {
+          await window.firebaseAuthApi.signOut(window.firebaseAuthApi.auth);
+        }
+        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem("sgmplay_permanent_session_v1");
+        renderSession();
+      } catch (error) {
+        console.error("Firebase sign-out error:", error);
+        showMsg("authMsg", error.message || "Logout nahi ho paya. Internet check karke dobara try karein.", "err");
+      } finally {
+        logoutInProgress = false;
+        logoutButtons.forEach(button => { button.disabled = false; });
+      }
     }
 
     window.renderSession = renderSession;
