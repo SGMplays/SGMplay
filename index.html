@@ -2759,9 +2759,13 @@
       });
     }
 
-    // Shared in-memory member directory. The UI reads this cache; Firestore is the source of truth.
+    // Shared in-memory member directory and room directory. Firestore is the source of truth.
     let cloudUsersCache = [];
+    let cloudRoomsCache = [];
+    let cloudRoomsReady = false;
+    let roomMigrationStarted = false;
     let stopUsersListener = null;
+    let stopRoomsListener = null;
 
     function subscribeToAllMembers() {
       if (stopUsersListener) stopUsersListener();
@@ -2778,6 +2782,48 @@
       });
     }
 
+    function subscribeToRooms() {
+      if (stopRoomsListener) stopRoomsListener();
+      stopRoomsListener = onSnapshot(collection(db, "rooms"), async (snapshot) => {
+        cloudRoomsCache = snapshot.docs.map((item) => ({
+          ...item.data(), roomId: String(item.data().roomId || item.id)
+        }));
+        cloudRoomsReady = true;
+
+        // One-time migration: copy existing rooms from this browser only if the cloud is empty.
+        // Existing local room data is not deleted.
+        if (snapshot.empty && !roomMigrationStarted) {
+          roomMigrationStarted = true;
+          try {
+            const legacyRooms = JSON.parse(localStorage.getItem("sgmplay_permanent_rooms_v1") || "[]");
+            if (Array.isArray(legacyRooms) && legacyRooms.length) {
+              await Promise.all(legacyRooms.filter(r => r && r.roomId).map(r =>
+                setDoc(doc(db, "rooms", String(r.roomId)), { ...r, roomId: String(r.roomId), updatedAt: serverTimestamp() }, { merge: true })
+              ));
+            }
+          } catch (error) {
+            console.error("SGMplay legacy room migration failed:", error);
+            window.__sgmCloudRoomsError = error.message || "Could not migrate existing rooms.";
+          }
+        }
+        window.dispatchEvent(new CustomEvent("sgmplay:rooms-updated"));
+        if (typeof window.renderSession === "function") window.renderSession();
+      }, (error) => {
+        console.error("SGMplay room sync failed:", error);
+        window.__sgmCloudRoomsError = error.message || "Could not load shared rooms.";
+      });
+    }
+
+    async function saveRoomsToCloud(rooms) {
+      if (!auth.currentUser || !Array.isArray(rooms)) return;
+      const validRooms = rooms.filter(r => r && r.roomId);
+      await Promise.all(validRooms.map(r =>
+        setDoc(doc(db, "rooms", String(r.roomId)), {
+          ...r, roomId: String(r.roomId), updatedAt: serverTimestamp()
+        }, { merge: true })
+      ));
+    }
+
     async function saveCurrentMemberToCloud(user) {
       const current = auth.currentUser;
       if (!current || !user || user.firebaseUid !== current.uid) return;
@@ -2791,7 +2837,9 @@
     window.firebaseAuthApi = {
       auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword,
       sendPasswordResetEmail, signOut, updateProfile, ensureMemberProfile,
-      subscribeToAllMembers, saveCurrentMemberToCloud,
+      subscribeToAllMembers, subscribeToRooms, saveCurrentMemberToCloud,
+      saveRoomsToCloud, getCloudRooms: () => cloudRoomsCache,
+      areCloudRoomsReady: () => cloudRoomsReady,
       getCloudUsers: () => cloudUsersCache,
       setCloudUserCache: (user) => {
         if (!user) return;
@@ -2805,12 +2853,17 @@
     onAuthStateChanged(auth, async (firebaseUser) => {
       if (!firebaseUser) {
         if (stopUsersListener) stopUsersListener();
+        if (stopRoomsListener) stopRoomsListener();
         stopUsersListener = null;
+        stopRoomsListener = null;
         cloudUsersCache = [];
+        cloudRoomsCache = [];
+        cloudRoomsReady = false;
         window.__sgmCloudUsersReady = false;
         localStorage.removeItem("sgmplay_permanent_session_v1");
       } else {
         subscribeToAllMembers();
+        subscribeToRooms();
         const email = (firebaseUser.email || "").toLowerCase();
         if (email === "satyamksnrk2023@gmail.com") {
           localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "admin", id: "000001", uid: firebaseUser.uid }));
@@ -3105,12 +3158,22 @@
     }
 
     function getRooms(currentUser = null) {
-      const raw = seedDefaultRooms();
-      return raw.map(r => normalizeRoom(r, currentUser));
+      const api = window.firebaseAuthApi;
+      if (api && typeof api.areCloudRoomsReady === "function" && api.areCloudRoomsReady()) {
+        return api.getCloudRooms().map(r => normalizeRoom(r, currentUser));
+      }
+      // Temporary first-load fallback while Firebase listeners connect.
+      return seedDefaultRooms().map(r => normalizeRoom(r, currentUser));
     }
 
     function saveRooms(rooms) {
-      localStorage.setItem(ROOMS_KEY, JSON.stringify(rooms));
+      const api = window.firebaseAuthApi;
+      if (api && typeof api.saveRoomsToCloud === "function") {
+        api.saveRoomsToCloud(rooms).catch(error => {
+          console.error("SGMplay room save failed:", error);
+          window.__sgmCloudRoomsError = error.message || "Could not save rooms to Firebase.";
+        });
+      }
     }
 
     function getActiveRoom(currentUser = null) {
