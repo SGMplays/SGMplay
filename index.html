@@ -2439,17 +2439,22 @@
         </div>
       </div>
 
-      <!-- 3. CHATS TAB -->
+      <!-- 3. CHATS TAB: Friends, requests and private messages -->
       <div id="mViewChats" class="hidden">
         <div class="panel">
-          <div class="panel-title">
-            <span>Room &amp; Member Chat</span>
-            <span class="muted">Room #<strong id="cRoomId">-</strong></span>
+          <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Chats</span><button type="button" class="btn btn-sm" onclick="toggleFriendSearch()" aria-label="Search member">＋</button>
           </div>
-          <div class="chat-box" id="roomChatBox" style="max-height:260px;"></div>
-          <div class="btn-row" style="margin-top:8px;">
-            <input type="text" id="chatInput" placeholder="Type message..." />
-            <button type="button" class="btn btn-primary btn-sm" onclick="sendRoomChat()">Send</button>
+          <div id="friendSearchPanel" class="hidden" style="margin:10px 0;">
+            <div class="btn-row"><input id="friendSearchId" inputmode="numeric" placeholder="Enter Member ID"/><button class="btn btn-primary btn-sm" onclick="searchFriendById()">Search</button></div>
+            <div id="friendSearchResult" class="muted" style="margin-top:10px;"></div>
+          </div>
+          <div id="incomingFriendRequests" style="margin:8px 0;"></div>
+          <div id="friendList" class="muted">No friends yet.</div>
+          <div id="directChatPanel" class="hidden" style="margin-top:12px;">
+            <div class="panel-title"><span id="directChatTitle">Chat</span><button class="btn btn-sm" onclick="closeDirectChat()">Back</button></div>
+            <div id="directChatMessages" class="chat-box" style="max-height:280px;"></div>
+            <div class="btn-row" style="margin-top:8px;"><input id="directChatInput" placeholder="Message..."/><button class="btn btn-primary btn-sm" onclick="sendDirectChatMessage()">Send</button></div>
           </div>
         </div>
       </div>
@@ -2710,7 +2715,7 @@
       signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile
     } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
     import {
-      getFirestore, doc, runTransaction, serverTimestamp, collection, onSnapshot, setDoc
+      getFirestore, doc, runTransaction, serverTimestamp, collection, onSnapshot, setDoc, getDocs, query, where, updateDoc, addDoc, limit
     } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -2834,11 +2839,80 @@
       await setDoc(doc(db, "users", current.uid), safeProfile, { merge: true });
     }
 
+    let stopFriendRequests = null;
+    let stopFriendships = null;
+    let stopDirectMessages = null;
+    let cloudFriendRequests = [];
+    let cloudFriendships = [];
+    let cloudDirectMessages = [];
+
+    function subscribeToSocial(uid) {
+      [stopFriendRequests, stopFriendships, stopDirectMessages].forEach(fn => { if (fn) fn(); });
+      stopFriendRequests = onSnapshot(query(collection(db, "friendRequests"), where("toUid", "==", uid)), snap => {
+        cloudFriendRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.dispatchEvent(new CustomEvent("sgmplay:social-updated"));
+        if (typeof window.renderMemberViews === "function") window.renderMemberViews();
+      }, err => { console.error("Friend request listener:", err); window.__sgmSocialError = err.message; });
+      stopFriendships = onSnapshot(query(collection(db, "friendships"), where("memberUids", "array-contains", uid)), snap => {
+        cloudFriendships = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.dispatchEvent(new CustomEvent("sgmplay:social-updated"));
+        if (typeof window.renderMemberViews === "function") window.renderMemberViews();
+      }, err => { console.error("Friend list listener:", err); window.__sgmSocialError = err.message; });
+    }
+
+    async function sendCloudFriendRequest(target) {
+      const me = auth.currentUser;
+      if (!me || !target?.firebaseUid || target.firebaseUid === me.uid) throw new Error("Invalid friend account.");
+      const requestId = `${me.uid}_${target.firebaseUid}`;
+      const myProfile = cloudUsersCache.find(u => u.firebaseUid === me.uid);
+      const reverse = await getDocs(query(collection(db, "friendRequests"), where("fromUid", "==", target.firebaseUid), where("toUid", "==", me.uid), limit(1)));
+      if (!reverse.empty) throw new Error("This user has already sent you a request. Check incoming requests.");
+      await setDoc(doc(db, "friendRequests", requestId), {
+        fromUid: me.uid, toUid: target.firebaseUid, fromMemberId: String(myProfile?.id || ""),
+        toMemberId: String(target.id), status: "pending", createdAt: serverTimestamp()
+      });
+    }
+
+    async function respondCloudFriendRequest(requestId, accept) {
+      const ref = doc(db, "friendRequests", requestId);
+      const snap = await getDocs(query(collection(db, "friendRequests"), where("toUid", "==", auth.currentUser.uid), where("status", "==", "pending")));
+      const item = snap.docs.find(d => d.id === requestId);
+      if (!item) throw new Error("Request is no longer available.");
+      const data = item.data();
+      if (accept) {
+        const memberUids = [data.fromUid, data.toUid].sort();
+        await setDoc(doc(db, "friendships", memberUids.join("_")), { memberUids, createdAt: serverTimestamp() });
+      }
+      await updateDoc(ref, { status: accept ? "accepted" : "ignored", respondedAt: serverTimestamp() });
+    }
+
+    async function sendDirectMessage(friendUid, message) {
+      const me = auth.currentUser;
+      const clean = String(message || "").trim();
+      if (!me || !clean || !cloudFriendships.some(f => f.memberUids?.includes(friendUid))) throw new Error("You can message accepted friends only.");
+      const pair = [me.uid, friendUid].sort().join("_");
+      await addDoc(collection(db, "directMessages"), { pair, memberUids: [me.uid, friendUid].sort(), fromUid: me.uid, toUid: friendUid, text: clean, createdAt: serverTimestamp() });
+    }
+
+    function subscribeToDirectMessages(friendUid) {
+      if (stopDirectMessages) stopDirectMessages();
+      const uid = auth.currentUser?.uid;
+      if (!uid || !friendUid) { cloudDirectMessages = []; return; }
+      const pair = [uid, friendUid].sort().join("_");
+      stopDirectMessages = onSnapshot(query(collection(db, "directMessages"), where("pair", "==", pair), limit(100)), snap => {
+        cloudDirectMessages = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0));
+        window.dispatchEvent(new CustomEvent("sgmplay:dm-updated"));
+      }, err => { console.error("Direct message listener:", err); window.__sgmSocialError = err.message; });
+    }
+
     window.firebaseAuthApi = {
       auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword,
       sendPasswordResetEmail, signOut, updateProfile, ensureMemberProfile,
       subscribeToAllMembers, subscribeToRooms, saveCurrentMemberToCloud,
       saveRoomsToCloud, getCloudRooms: () => cloudRoomsCache,
+      subscribeToSocial, sendCloudFriendRequest, respondCloudFriendRequest, sendDirectMessage,
+      subscribeToDirectMessages, getFriendRequests: () => cloudFriendRequests,
+      getFriendships: () => cloudFriendships, getDirectMessages: () => cloudDirectMessages,
       areCloudRoomsReady: () => cloudRoomsReady,
       getCloudUsers: () => cloudUsersCache,
       setCloudUserCache: (user) => {
@@ -2856,6 +2930,9 @@
         if (stopRoomsListener) stopRoomsListener();
         stopUsersListener = null;
         stopRoomsListener = null;
+        [stopFriendRequests, stopFriendships, stopDirectMessages].forEach(fn => { if (fn) fn(); });
+        stopFriendRequests = stopFriendships = stopDirectMessages = null;
+        cloudFriendRequests = []; cloudFriendships = []; cloudDirectMessages = [];
         cloudUsersCache = [];
         cloudRoomsCache = [];
         cloudRoomsReady = false;
@@ -2864,6 +2941,7 @@
       } else {
         subscribeToAllMembers();
         subscribeToRooms();
+        subscribeToSocial(firebaseUser.uid);
         const email = (firebaseUser.email || "").toLowerCase();
         if (email === "satyamksnrk2023@gmail.com") {
           localStorage.setItem("sgmplay_permanent_session_v1", JSON.stringify({ role: "admin", id: "000001", uid: firebaseUser.uid }));
@@ -3320,6 +3398,10 @@
       window.__popTimer = setTimeout(() => pop.classList.remove("show"), 2200);
     }
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
     function showMsg(elId, text, type = "ok") {
       const el = document.getElementById(elId);
       if (!el) return;
@@ -3431,6 +3513,66 @@
         showMsg("authMsg", error.code === "auth/user-not-found" ? "No account found with this Gmail." : (error.message || "Could not send reset email."), "err");
       }
     }
+
+    let activeDirectFriendUid = null;
+    function toggleFriendSearch() { document.getElementById("friendSearchPanel").classList.toggle("hidden"); }
+
+    function searchFriendById() {
+      const id = document.getElementById("friendSearchId").value.trim();
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      const me = getUsers().find(u => u.id === session?.id);
+      const target = getUsers().find(u => String(u.id) === id);
+      const out = document.getElementById("friendSearchResult");
+      if (!id) { out.textContent = "Enter a Member ID."; return; }
+      if (!target) { out.textContent = "Member not found. Wait for member list to sync and try again."; return; }
+      if (target.firebaseUid === me?.firebaseUid) { out.textContent = "This is your own account."; return; }
+      const pending = window.firebaseAuthApi?.getFriendRequests?.() || [];
+      const already = (window.firebaseAuthApi?.getFriendships?.() || []).some(f => f.memberUids?.includes(target.firebaseUid));
+      const outgoing = pending.some(r => r.fromUid === me?.firebaseUid && r.toUid === target.firebaseUid && r.status === "pending");
+      out.innerHTML = `<div class="panel"><strong>${escapeHtml(target.name || "Member")}</strong><div class="muted">ID: ${escapeHtml(target.id)} · Charms: ${Number(target.charm || 0)}</div>${already ? '<span>Already friends</span>' : outgoing ? '<span>Request sent</span>' : `<button class="btn btn-primary btn-sm" onclick="sendFriendRequest('${String(target.firebaseUid).replace(/'/g, "\\'")}')">Add Friend</button>`}</div>`;
+    }
+
+    async function sendFriendRequest(uid) {
+      try { await window.firebaseAuthApi.sendCloudFriendRequest(getUsers().find(u => u.firebaseUid === uid)); document.getElementById("friendSearchResult").textContent = "Friend request sent."; }
+      catch (e) { document.getElementById("friendSearchResult").textContent = e.message || "Could not send request."; }
+    }
+
+    async function handleFriendRequest(requestId, accept) {
+      try { await window.firebaseAuthApi.respondCloudFriendRequest(requestId, accept); renderSocialChats(); }
+      catch (e) { showMsg("authMsg", e.message || "Could not update request.", "err"); }
+    }
+
+    function openDirectChat(uid) {
+      const friend = getUsers().find(u => u.firebaseUid === uid); if (!friend) return;
+      activeDirectFriendUid = uid;
+      document.getElementById("directChatPanel").classList.remove("hidden");
+      document.getElementById("directChatTitle").textContent = `${friend.name} · ID ${friend.id}`;
+      window.firebaseAuthApi.subscribeToDirectMessages(uid);
+      renderDirectMessages();
+    }
+    function closeDirectChat() { activeDirectFriendUid = null; document.getElementById("directChatPanel").classList.add("hidden"); }
+    async function sendDirectChatMessage() {
+      const input = document.getElementById("directChatInput"); const value = input.value.trim(); if (!value || !activeDirectFriendUid) return;
+      input.disabled = true; try { await window.firebaseAuthApi.sendDirectMessage(activeDirectFriendUid, value); input.value = ""; } catch (e) { alert(e.message || "Message send failed"); } finally { input.disabled = false; }
+    }
+    function renderDirectMessages() {
+      const box = document.getElementById("directChatMessages"); if (!box) return;
+      const me = window.firebaseAuthApi?.auth?.currentUser?.uid;
+      box.innerHTML = (window.firebaseAuthApi?.getDirectMessages?.() || []).map(m => `<div class="chat-line" style="text-align:${m.fromUid === me ? 'right' : 'left'}">${escapeHtml(m.text || "")}</div>`).join("") || '<div class="muted">No messages yet.</div>';
+      box.scrollTop = box.scrollHeight;
+    }
+    function renderSocialChats() {
+      const api = window.firebaseAuthApi; if (!api) return;
+      const uid = api.auth.currentUser?.uid; if (!uid) return;
+      const users = getUsers();
+      const requests = api.getFriendRequests().filter(r => r.toUid === uid && r.status === "pending");
+      document.getElementById("incomingFriendRequests").innerHTML = requests.map(r => { const sender = users.find(u => u.firebaseUid === r.fromUid); return `<div class="panel"><strong>${escapeHtml(sender?.name || 'Member')} · ID ${escapeHtml(sender?.id || r.fromMemberId || '')}</strong><div class="btn-row"><button class="btn btn-primary btn-sm" onclick="handleFriendRequest('${r.id}',true)">Add Friend</button><button class="btn btn-sm" onclick="handleFriendRequest('${r.id}',false)">Ignore</button></div></div>`; }).join("");
+      const friends = api.getFriendships().map(f => users.find(u => u.firebaseUid === f.memberUids.find(x => x !== uid))).filter(Boolean);
+      document.getElementById("friendList").innerHTML = friends.map(f => `<div class="panel" style="display:flex;justify-content:space-between;align-items:center;"><span><strong>${escapeHtml(f.name)}</strong><div class="muted">ID ${escapeHtml(f.id)} · Charms ${Number(f.charm || 0)}</div></span><button class="btn btn-primary btn-sm" onclick="openDirectChat('${f.firebaseUid}')">Chat</button></div>`).join("") || (requests.length ? "No friends yet." : "No friends yet.");
+      renderDirectMessages();
+    }
+    window.addEventListener("sgmplay:social-updated", renderSocialChats);
+    window.addEventListener("sgmplay:dm-updated", renderDirectMessages);
 
     function switchMemberTab(tab) {
       document.getElementById("mViewHome").classList.toggle("hidden", tab !== "home");
@@ -4719,6 +4861,7 @@
       }
 
       const rels = getRelations();
+      renderSocialChats();
       const existingIdx = rels.findIndex(r =>
         (r.aId === me.id && r.bId === partner.id) || (r.aId === partner.id && r.bId === me.id)
       );
@@ -5089,7 +5232,6 @@
       const drop = getDrop();
       const rooms = getRooms(user);
       const room = getActiveRoom(user);
-      saveActiveRoom(room);
       const rels = getRelations();
 
       const banner = document.getElementById("giftDropBanner");
@@ -5489,6 +5631,9 @@
         }
         localStorage.removeItem(SESSION_KEY);
         localStorage.removeItem("sgmplay_permanent_session_v1");
+        localStorage.removeItem(ACTIVE_ROOM_ID_KEY);
+        vrInsideStage = false;
+        activeDirectFriendUid = null;
         renderSession();
       } catch (error) {
         console.error("Firebase sign-out error:", error);
@@ -5500,6 +5645,7 @@
     }
 
     window.renderSession = renderSession;
+    window.renderMemberViews = renderMemberViews;
     function renderSession() {
       const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
       const authSec = document.getElementById("authSection");
